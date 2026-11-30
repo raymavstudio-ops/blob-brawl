@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#5ec2ff">
+<meta name="theme-color" content="#e3f4ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -25,20 +25,20 @@ if(/^#[A-Za-z]{4}$/.test(location.hash))location.replace('brawl/'+location.hash.
   /* tokens */
   --ink:#1d1b3a;--card:#fffdf6;--dim:#5d5a80;--bg:#5ec2ff;
   --yellow:#ffd23f;--pink:#ff6fb5;--blue:#4cc9ff;--green:#86cf72;--orange:#ffa23f;--purple:#b98cff;--red:#ff6b6b;
-  --bw:3px;--r-sm:12px;--r:18px;--r-lg:26px;
-  --sh:0 5px 0 var(--ink);--sh-lg:0 8px 0 var(--ink);--sh-sm:0 3px 0 var(--ink);
+  --bw:2px;--r-sm:12px;--r:18px;--r-lg:26px;
+  --sh:0 3px 0 rgba(29,27,58,.22);--sh-lg:0 5px 0 rgba(29,27,58,.2);--sh-sm:0 2px 0 rgba(29,27,58,.2);
   --spring:cubic-bezier(.3,1.6,.5,1);--ease:cubic-bezier(.2,.8,.2,1);
-  --f-head:'Lilita One',Impact,sans-serif;--f-body:'Fredoka',system-ui,sans-serif;
+  --f-head:'Lilita One',Impact,sans-serif; /* logo + card names ONLY */--f-body:'Fredoka',system-ui,sans-serif;
   --safe-t:env(safe-area-inset-top,0px);--safe-r:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 /* buttons: sticker look, pressed = sink 4px */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;font:400 18px var(--f-head);color:var(--ink);background:var(--yellow);
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;font:700 18px var(--f-body);color:var(--ink);background:var(--yellow);
   border:var(--bw) solid var(--ink);border-radius:var(--r-sm);box-shadow:var(--sh);cursor:pointer;text-decoration:none;user-select:none;-webkit-user-select:none;
   transition:transform .14s var(--ease),box-shadow .14s var(--ease),filter .14s}
-@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink);filter:brightness(1.05)}}
-.btn:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 var(--ink);filter:none}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:var(--sh-lg);filter:brightness(1.04)}}
+.btn:active{transform:translateY(4px) scale(.97);box-shadow:0 0 0 transparent;filter:none}
 .btn:focus-visible,.chip:focus-visible,.ib:focus-visible,.tab:focus-visible,.row:focus-visible,.go:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
 .btn-pink{background:var(--pink);color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
 .btn-blue{background:var(--blue)}.btn-green{background:var(--green)}.btn-white{background:#fff}
@@ -46,24 +46,25 @@ button{font:inherit;color:inherit}
 .btn-xl{min-height:60px;padding:10px 30px;font-size:28px;border-radius:var(--r);box-shadow:var(--sh-lg)}
 .btn-icon{width:44px;padding:0;font-size:22px}
 /* sticker card */
-.sticker{background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
+.sticker{background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
 /* pills + badges */
 .pill{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:1px 9px;font:600 12px var(--f-body);line-height:1.2;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
-.pill-new{background:var(--pink);color:#fff;font-family:var(--f-head);font-weight:400;letter-spacing:.5px}
+.pill-new{background:var(--pink);color:#fff;font-weight:700;letter-spacing:.5px}
 .pill-save{background:#dff7c4}.pill-ok{background:var(--green)}.pill-blue{background:#cdeeff}.pill-yellow{background:#fff0a8}
 @keyframes shine{0%,80%,100%{transform:none}88%{transform:rotate(-5deg) scale(1.1)}94%{transform:rotate(4deg) scale(1.1)}}
-/* chips / filter tabs */
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 16px;font:400 17px var(--f-head);color:var(--ink);background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);cursor:pointer;flex:none;
-  transition:transform .14s var(--spring),background .14s,box-shadow .14s}
-.chip:active{transform:translateY(3px) scale(.96);box-shadow:0 0 0 var(--ink)}
-.chip[aria-selected=true]{background:var(--yellow);transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+/* chips / filter tabs: quiet text pills, 44px tap height, small visual pill */
+.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:600 14px var(--f-body);color:var(--dim);background:none;border:0;cursor:pointer;flex:none;white-space:nowrap;transition:color .14s}
+.chip:before{content:'';position:absolute;left:0;right:0;top:7px;bottom:7px;border-radius:999px;background:rgba(255,255,255,.55);border:var(--bw) solid transparent;z-index:-1;transition:background .14s,border-color .14s}
+.chip{z-index:0;isolation:isolate}
+.chip:active{transform:scale(.96)}
+.chip[aria-selected=true]{color:var(--ink);font-weight:700}.chip[aria-selected=true]:before{background:#fff;border-color:var(--ink)}
 /* modal / sheet */
 .ba-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(29,27,58,.55);
   padding:max(12px,var(--safe-t)) max(12px,var(--safe-r)) max(12px,var(--safe-b)) max(12px,var(--safe-l))}
 .ba-modal.on{display:flex;animation:fade .18s ease both}
 .sheet{display:flex;flex-direction:column;width:min(540px,100%);max-height:100%;background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;animation:spring .38s var(--spring) both}
 .sheet-head{display:flex;align-items:center;gap:10px;padding:10px 12px 8px 18px;border-bottom:3px dashed rgba(29,27,58,.2)}
-.sheet-head h3{flex:1;margin:0;font:400 26px/1 var(--f-head)}
+.sheet-head h3{flex:1;margin:0;font:700 22px/1 var(--f-body)}
 .sheet-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 18px;-webkit-overflow-scrolling:touch}
 .sheet-foot{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:10px 14px 14px;border-top:3px dashed rgba(29,27,58,.2)}
 @keyframes fade{from{opacity:0}}
@@ -71,9 +72,15 @@ button{font:inherit;color:inherit}
 @keyframes slideup{from{transform:translateY(60%);opacity:0}}
 @media(max-width:600px) and (orientation:portrait){.ba-modal{align-items:flex-end}.sheet{border-bottom-left-radius:0;border-bottom-right-radius:0;animation-name:slideup;animation-timing-function:var(--ease)}}
 /* tabs (underline = sticker tabs) */
-.tabs{display:flex;gap:6px}.tab{flex:1;min-height:44px;font:400 17px var(--f-head);background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);cursor:pointer;color:var(--dim);transition:background .14s,transform .14s var(--spring)}
+.tabs{display:flex;gap:6px}.tab{flex:1;min-height:44px;font:700 17px var(--f-body);background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);cursor:pointer;color:var(--dim);transition:background .14s,transform .14s var(--spring)}
 .tab[aria-selected=true]{background:var(--blue);color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
 .tabpanel[hidden]{display:none}
+/* tab bar: evenly spaced, underline marks the active tab */
+.tabbar{display:flex;max-width:600px;border-bottom:2px solid rgba(29,27,58,.12)}
+.tabbar .t{flex:1 1 0;min-width:0;position:relative;min-height:44px;padding:0 4px;background:none;border:0;cursor:pointer;font:600 15px var(--f-body);color:var(--dim);transition:color .15s}
+.tabbar .t:after{content:'';position:absolute;left:16%;right:16%;bottom:-2px;height:4px;border-radius:4px 4px 0 0;background:var(--pink);transform:scaleX(0);transition:transform .2s var(--ease)}
+.tabbar .t[aria-selected=true]{color:var(--ink);font-weight:700}.tabbar .t[aria-selected=true]:after{transform:scaleX(1)}
+@media(max-width:420px){.tabbar .t{font-size:13px}}
 /* progress / xp bar */
 .bar{height:16px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;overflow:hidden}
 .bar>i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(var(--green),#6bc93a);border-right:3px solid var(--ink);border-radius:0 999px 999px 0;transition:width .5s var(--ease)}
@@ -85,13 +92,13 @@ button{font:inherit;color:inherit}
 @keyframes toastout{to{transform:translateY(20px);opacity:0}}
 /* switch rows + segmented control */
 .row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 2px;background:none;border:0;border-bottom:2px dashed rgba(29,27,58,.15);text-align:left;cursor:pointer;font:600 16px var(--f-body)}
-.row b{display:block;font:400 19px/1.1 var(--f-head)}.row small{display:block;font-size:13px;color:var(--dim);font-weight:500}
+.row b{display:block;font:700 19px/1.1 var(--f-body)}.row small{display:block;font-size:13px;color:var(--dim);font-weight:500}
 .row>span:first-child{flex:1}
 .sw{flex:none;width:58px;height:34px;border:var(--bw) solid var(--ink);border-radius:999px;background:#d9d6ee;position:relative;transition:background .18s}
 .sw:after{content:'';position:absolute;left:2px;top:2px;width:24px;height:24px;border:var(--bw) solid var(--ink);border-radius:50%;background:#fff;transition:transform .22s var(--spring)}
 [aria-checked=true] .sw{background:var(--green)}[aria-checked=true] .sw:after{transform:translateX(24px)}
 .seg{display:flex;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);overflow:hidden;background:#fff;flex:none}
-.seg button{min-height:44px;min-width:56px;padding:0 10px;border:0;background:none;font:400 16px var(--f-head);cursor:pointer;color:var(--dim)}
+.seg button{min-height:44px;min-width:56px;padding:0 10px;border:0;background:none;font:700 16px var(--f-body);cursor:pointer;color:var(--dim)}
 .seg button+button{border-left:var(--bw) solid var(--ink)}.seg button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
 /* inputs */
 .field{min-height:44px;width:100%;padding:6px 14px;font:600 17px var(--f-body);color:var(--ink);background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);box-shadow:inset 0 3px 0 rgba(29,27,58,.1)}
@@ -101,186 +108,156 @@ body.rm *,body.rm *:before,body.rm *:after{animation:none!important;transition-d
 /*KIT:CSS:END*/
 
 /* ===================== HUB LAYOUT ===================== */
-:root{--cw:168px;--ah:94px;--pad:16px}
+:root{--cw:190px;--ah:92px;--pad:16px;--gap:16px;--bg:#e3f4ff}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-weight:600;overflow:hidden;position:fixed;inset:0;width:100%}
 body{-webkit-user-select:none;user-select:none;transition:opacity .22s ease,transform .22s ease}
 input{-webkit-user-select:text;user-select:text}
-#sky{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#4db8ff 0%,#8ad6ff 55%,#d4f3ff 100%);z-index:0}
-#sky .cloud{position:absolute;left:0;width:150px;height:46px;background:#fff;border-radius:999px;opacity:.85;animation:drift 150s linear infinite;animation-delay:calc(var(--d)*-1s);top:var(--y)}
+#sky{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#d3eeff,#f1faff 75%);z-index:0}
+#sky .cloud{position:absolute;left:0;width:130px;height:38px;background:#fff;border-radius:999px;opacity:.7;animation:drift 220s linear infinite;animation-delay:calc(var(--d)*-1s);top:var(--y)}
 #sky .cloud:before,#sky .cloud:after{content:'';position:absolute;background:#fff;border-radius:50%}
-#sky .cloud:before{width:70px;height:70px;left:22px;top:-32px}#sky .cloud:after{width:52px;height:52px;left:78px;top:-20px}
+#sky .cloud:before{width:56px;height:56px;left:20px;top:-26px}#sky .cloud:after{width:42px;height:42px;left:64px;top:-16px}
 @keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
-#sky .hill{position:absolute;left:-15%;right:-15%;bottom:-26vh;height:46vh;background:#7cc47e;border-top:4px solid var(--ink);border-radius:50%}
-#sky .hill.h2{left:30%;right:-40%;bottom:-30vh;background:#68b36d}
 body.q-low #sky .cloud{display:none}
 body.q-low *{animation-duration:0s!important}
-body.leaving{opacity:0;transform:scale(.96)}
+body.leaving{opacity:0;transform:scale(.97)}
 #app{position:fixed;inset:0;z-index:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth;
-  padding:var(--safe-t) var(--safe-r) max(20px,var(--safe-b)) var(--safe-l)}
-.wrap{width:100%;max-width:1500px;margin:0 auto;padding:0 var(--pad)}
-/* top bar */
-.top{position:sticky;top:0;z-index:20;padding:max(10px,0px) 0 8px;background:linear-gradient(rgba(94,194,255,.96) 70%,rgba(94,194,255,0))}
-.top .wrap{display:flex;align-items:center;gap:8px}
-.search{flex:1;min-width:0;position:relative}
-.search .field{padding-left:42px;padding-right:44px;border-radius:999px;box-shadow:var(--sh-sm)}
-.search .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
-.search .clr{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;display:none}
+  padding:var(--safe-t) var(--safe-r) max(24px,var(--safe-b)) var(--safe-l)}
+.wrap{width:100%;max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+/* top bar: logo, search, menu */
+.top{position:sticky;top:0;z-index:20;padding:12px 0 6px;background:linear-gradient(var(--bg) 78%,rgba(227,244,255,0))}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.logo{margin:0;font-family:var(--f-head);font-weight:400;font-size:26px;line-height:1;color:var(--ink);white-space:nowrap;flex:none}.logo span{color:var(--pink)}
+.search{flex:0 1 460px;min-width:0;position:relative;margin-left:auto}
+.search .field{padding-left:42px;padding-right:44px;border-radius:999px;box-shadow:none;background:rgba(255,255,255,.85)}
+.search .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;opacity:.7}
+.search .clr{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;font-size:18px;cursor:pointer;display:none;color:var(--dim)}
 .search.has .clr{display:block}
-.profile{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 14px 2px 3px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);cursor:pointer;font:400 16px var(--f-head);max-width:200px}
-.profile .av{width:36px;height:36px;flex:none;border:var(--bw) solid var(--ink);border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font:400 18px var(--f-head);color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
-.profile .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.profile:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.profile{flex:none;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:#fff;border:var(--bw) solid var(--ink);border-radius:50%;box-shadow:var(--sh-sm);cursor:pointer;transition:transform .14s var(--ease)}
+.profile:active{transform:scale(.94)}
+.av{width:34px;height:34px;flex:none;border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font:700 17px var(--f-body);color:#fff}
 body.lefty .top .wrap{flex-direction:row-reverse}
-/* hero */
-.hero{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:4px 0 12px}.hero .cont,.hero .welcome{flex:0 1 560px;min-width:0}
-.welcome{font-size:16px;color:var(--ink);background:rgba(255,255,255,.75);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:8px 14px;line-height:1.3}
-.more{margin:14px 0 8px}.more summary{list-style:none;display:flex;width:max-content;margin:0 auto}.more summary::-webkit-details-marker{display:none}.more[open] summary{margin-bottom:12px}
-.favbtn[aria-pressed=true]{background:var(--yellow);color:#ff9a1f}
-.brand{display:flex;align-items:center;gap:10px}
-h1{margin:0;font:400 clamp(36px,4.6vw,64px)/.9 var(--f-head);color:var(--yellow);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);}
-h1 span{color:var(--pink)}
-@keyframes bob{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-5px)}}
-#installBtn{display:none}
-body.can-install #installBtn{display:inline-flex}
-@keyframes wig{0%,86%,100%{transform:none}90%{transform:rotate(-4deg) scale(1.05)}95%{transform:rotate(4deg) scale(1.05)}}
-/* continue card */
-.cont{--tw:clamp(64px,8vw,96px);display:grid;grid-template-columns:var(--tw) minmax(0,1fr);gap:6px 14px;align-items:center;padding:12px;position:relative;overflow:hidden;border-width:var(--bw);border-radius:var(--r);box-shadow:var(--sh)}
-.cont .tile{grid-row:span 2;width:var(--tw);aspect-ratio:1;border:4px solid var(--ink);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,6vw,66px);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:var(--sh-sm);position:relative;overflow:hidden}
-.cont .tile:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 12deg,transparent 12deg 24deg)}
-.cont .tile b{position:relative;filter:drop-shadow(0 3px 0 rgba(29,27,58,.35))}
-.cont .lbl{font:400 14px var(--f-head);letter-spacing:.6px;color:var(--pink);text-transform:uppercase}
-.cont .nm{font:400 clamp(26px,3.6vw,38px)/1 var(--f-head)}
-.cont .ds{font-size:14px;color:var(--dim);line-height:1.25}
-.cont .act{grid-column:1/-1;min-width:0;padding-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cont .btn-xl{flex:1}
-@keyframes pulse{0%,100%{transform:none}50%{transform:scale(1.03)}}
-.cont .btn-xl:active{animation:none}
-.hint{font-size:13px;color:var(--dim);flex-basis:100%}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-/* filter chips */
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 calc(var(--pad)*-1);padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:none;scroll-snap-type:x proximity}
-.chips::-webkit-scrollbar{display:none}.chips .chip{scroll-snap-align:start}
-/* shelves */
-.empty h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:400 clamp(22px,2.4vw,30px)/1 var(--f-head);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));gap:14px;padding:6px 2px 14px}
-.count{font-size:13px;color:var(--ink);opacity:.7;margin:0 0 6px}
-/* game card */
-.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;min-width:0;
-  animation:pop .4s var(--ease) both;animation-delay:calc(var(--i,0)*25ms);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+/* continue strip */
+#cont:empty{display:none}
+.cont{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;margin:6px 0 4px;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh)}
+.cont .tile{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;font-size:26px;border:var(--bw) solid var(--ink);border-radius:14px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),var(--c1)}
+.cont .tx{flex:1;min-width:0}.cont .lbl{font-size:12px;color:var(--dim)}.cont .nm{font:700 17px/1.15 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cont .btn{flex:none;min-width:96px}
+/* tabs */
+.tabbar{margin:4px 0 6px}#favNote:empty{display:none}#favNote{margin:2px 0 4px}
+/* grid + cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));gap:var(--gap);padding:8px 2px 20px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;min-width:0;
+  animation:pop .35s var(--ease) both;animation-delay:calc(var(--i,0)*20ms);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
 .still .card{animation:none}
-@keyframes pop{from{transform:translateY(12px);opacity:0}}
-@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}}
-.card:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 var(--ink)}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+@media(hover:hover){.card:hover{transform:translateY(-2px);box-shadow:var(--sh-lg)}}
+.card:active{transform:scale(.98);box-shadow:0 0 0 transparent}
 .card .go{position:absolute;inset:0;z-index:1;border-radius:inherit}
-.art{height:var(--ah);display:flex;align-items:center;justify-content:center;font-size:calc(var(--ah)*.56);border-bottom:var(--bw) solid var(--ink);position:relative;overflow:hidden;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(160deg,var(--c1),var(--c2))}
-.art .em{position:relative;filter:drop-shadow(0 3px 0 rgba(29,27,58,.35));line-height:1}
-.ib{position:absolute;top:0;z-index:2;width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.ib span{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 17px/1 var(--f-head);box-shadow:0 2px 0 var(--ink);transition:transform .18s var(--spring),background .15s}
-.ib:active span{transform:scale(.85)}
-.ib.star{left:0}.ib.info{right:0}
-.ib.star[aria-pressed=true] span{background:var(--yellow);color:var(--ink);transform:scale(1.08)}
-.ib.star span{color:#b8b3d6;font-size:18px}.ib.star[aria-pressed=true] span{color:#ff9a1f}
-.card .body{padding:8px 11px 11px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
-.card .name{font:400 20px/1.1 var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .desc{font-size:13px;line-height:1.25;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.empty{padding:24px 0 12px;text-align:center}
-.empty .big{font-size:56px;animation:float 3s ease-in-out infinite}
-.empty p{margin:6px auto 12px;max-width:360px;font-size:16px;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:8px 14px;box-shadow:var(--sh-sm)}
-/* news + foot */
-.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:12px 0 10px;align-items:start}
-.news{padding:14px 16px}
-.news h2{margin:0 0 6px;font:400 24px/1 var(--f-head)}
-.news ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;line-height:1.3}
-.news li{display:flex;gap:8px;align-items:flex-start}.news li b{font:400 13px var(--f-head);background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 6px;flex:none;margin-top:1px}
-.tipbox{padding:14px 16px;font-size:15px;line-height:1.35}
-.tipbox h2{margin:0 0 6px;font:400 24px/1 var(--f-head)}
-.foot{text-align:center;font-size:13px;line-height:1.5;color:var(--ink);padding:6px 0}
-.foot a,.foot button{color:inherit}
-/* detail sheet */
-.dsheet{width:min(780px,100%)}
-.dsheet .dgrid{display:grid;grid-template-columns:min(230px,34%) 1fr;min-height:0;flex:1}
-.dsheet .dart{display:flex;align-items:center;justify-content:center;font-size:96px;background:linear-gradient(135deg,var(--c1),var(--c2));border-right:4px solid var(--ink);position:relative;overflow:hidden}
-.dsheet .dart:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 12deg,transparent 12deg 24deg)}
-.dsheet .dart b{position:relative;filter:drop-shadow(0 6px 0 rgba(29,27,58,.45));animation:float 3s ease-in-out infinite}
+.art{height:var(--ah);display:flex;align-items:center;justify-content:center;font-size:calc(var(--ah)*.56);border-bottom:var(--bw) solid var(--ink);position:relative;background:linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.52)),var(--c1)}
+.art .em{filter:drop-shadow(0 2px 0 rgba(29,27,58,.22));line-height:1}
+.card .body{padding:11px 14px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.card .name{font-family:var(--f-head);font-weight:400;font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .name .fv{color:#f5a623;font-size:14px;margin-left:5px}
+.card .desc{font-size:13px;line-height:1.3;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .meta{margin-top:6px}
+.empty{padding:28px 0 12px;text-align:center}
+.empty .big{font-size:48px}
+.empty h2{margin:6px 0;font:700 22px var(--f-body)}
+.empty p{margin:6px auto 14px;max-width:360px;font-size:15px;color:var(--dim)}
+/* more */
+.more{margin:8px 0}.more summary{list-style:none;display:flex;width:max-content;margin:0 auto}.more summary::-webkit-details-marker{display:none}.more[open] summary{margin-bottom:14px}
+.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:0 0 12px;align-items:start}
+.news,.tipbox{padding:16px 18px}
+.news h2,.tipbox h2{margin:0 0 8px;font:700 18px var(--f-body)}
+.news ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;line-height:1.35}
+.news li{display:flex;gap:8px;align-items:flex-start}.news li b{font:700 12px var(--f-body);background:var(--pink);color:#fff;border-radius:8px;padding:1px 7px;flex:none;margin-top:1px}
+.tipbox{font-size:14px;line-height:1.4}
+.foot{text-align:center;font-size:13px;line-height:1.6;color:var(--dim);padding:6px 0 4px}
+/* menu sheet */
+.menu{padding-top:6px;padding-bottom:10px}
+.menu .row>span:first-child{flex:none}.menu .row>span:nth-child(2){flex:1}
+.menu .mi{width:34px;text-align:center;font-size:22px}
+.menu .av{width:34px;height:34px}
+#installBtn{display:none}body.can-install #installBtn{display:flex}
+/* game info page */
+.dsheet{width:min(940px,100%);height:min(100%,660px)}
+.dsheet .dgrid{display:grid;grid-template-columns:min(260px,34%) 1fr;min-height:0;flex:1}
+.dsheet .dart{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 16px;text-align:center;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)),var(--c1);border-right:var(--bw) solid var(--ink);overflow:auto}
+.dsheet .dem{font-size:84px;line-height:1;filter:drop-shadow(0 4px 0 rgba(29,27,58,.22))}
+.dsheet .dtitle{margin:0;font-family:var(--f-head);font-weight:400;font-size:28px;line-height:1.1}
+.dsheet .facts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .dsheet .dmain{display:flex;flex-direction:column;min-height:0;min-width:0}
-.dsheet .sheet-body{display:flex;flex-direction:column;gap:10px}
-.dsheet .dd{font-size:16px;line-height:1.35;margin:0}
-.dsheet ul{margin:0;padding-left:20px;font-size:16px;line-height:1.45}
-.dsheet .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.dsheet .sheet-head{padding:8px 12px}
+.dsheet .sheet-body{display:flex;flex-direction:column;gap:16px;padding:14px 20px 18px}
+.dsheet .pitch{margin:0;font:700 19px/1.3 var(--f-body)}
+.dsheet .dd,.dsheet p{font-size:15px;line-height:1.5;margin:0}
+.dsheet h4{margin:0 0 6px;font:700 12px var(--f-body);color:var(--dim);text-transform:uppercase;letter-spacing:.8px}
+.dsheet ul{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.dsheet li+li{margin-top:2px}
+.dsheet .how p+p{margin-top:6px}
 .dsheet .pill{font-size:13px;min-height:26px}
 body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
 .joinrow{display:flex;gap:8px;flex-wrap:wrap}
 .joinrow .field{flex:1 1 120px}
 .joinrow select.field{flex:1 1 160px}
-.code{letter-spacing:6px;text-transform:uppercase;text-align:center;font:400 26px var(--f-head);flex:0 1 150px!important}
-.lbl2{font:400 15px var(--f-head);margin:12px 0 4px;color:var(--dim)}
+.code{letter-spacing:6px;text-transform:uppercase;text-align:center;font:700 24px var(--f-body);flex:0 1 150px!important}
+.lbl2{font:700 14px var(--f-body);margin:12px 0 4px;color:var(--dim)}
 .recentrooms{display:flex;gap:6px;flex-wrap:wrap}
 /* ----- responsive ----- */
-@media(max-width:820px){.hero{flex-direction:column;align-items:stretch}.hero .cont,.hero .welcome{flex:none}.brand{justify-content:space-between}.lower{grid-template-columns:1fr}.profile .nm{display:none}.profile{padding:2px 3px}}
-@media(max-width:520px) and (orientation:portrait){.top .wrap{flex-wrap:wrap}.search{order:2;flex:1 0 100%}#joinBtn{flex:1}.top{padding-bottom:4px}}
-@media(orientation:portrait) and (max-width:600px){:root{--cw:152px;--ah:88px;--pad:14px}.dsheet .dgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.dsheet .dart{height:110px;font-size:64px;border-right:0;border-bottom:4px solid var(--ink)}}
+@media(max-width:820px){.lower{grid-template-columns:1fr}}
+@media(max-width:520px){.logo{font-size:21px}.top .wrap{gap:10px}}
+@media(orientation:portrait) and (max-width:600px){:root{--cw:150px;--ah:84px;--pad:14px;--gap:12px}.dsheet{height:100%}.dsheet .dgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.dsheet .dart{flex-direction:row;justify-content:flex-start;text-align:left;padding:12px 14px;border-right:0;border-bottom:var(--bw) solid var(--ink)}.dsheet .dem{font-size:48px}.dsheet .dtitle{font-size:24px}.dsheet .facts{justify-content:flex-start}.dsheet .dsub{min-width:0}}
 @media(max-height:480px) and (orientation:landscape){
-  :root{--cw:146px;--ah:60px;--pad:12px}
-  .top{position:static;background:none;padding:6px 0 4px}
-  .hero{display:flex;align-items:center;gap:10px;padding:0 0 4px}
-  .brand{flex:none;flex-direction:row;gap:8px}.brand h1{font-size:30px;-webkit-text-stroke:2px var(--ink);text-shadow:0 3px 0 var(--ink);line-height:.95;text-align:left}
-  .hero{flex-direction:row;align-items:center;gap:10px;padding-bottom:4px}.brand{flex:none}.welcome{display:none}#installBtn .it{display:none}.card .tg,.count{display:none}#installBtn{padding:0;width:44px;min-height:44px;font-size:22px}.cont{flex:1;min-width:0}
-  .cont{--tw:48px;grid-template-columns:var(--tw) minmax(0,1fr) auto;padding:6px 8px;gap:0 10px;border-width:3px;border-radius:18px;box-shadow:var(--sh-sm)}
-  .cont .tile{border-width:3px;border-radius:12px;font-size:26px;grid-row:1}
-  .cont .lbl{font-size:12px}.cont .nm{font-size:20px}.cont .ds,.cont .hint{display:none}
-  .cont .act{grid-column:3;grid-row:1}.cont .btn-xl{min-height:44px;font-size:20px;padding:4px 18px;box-shadow:var(--sh);flex:none;animation:none}
-  .cont .act .btn-icon{display:none}
-  .card .desc{display:none}.card .body{padding:5px 8px 8px}.card .name{font-size:17px}.card .meta{margin-top:2px}
-  .lower{grid-template-columns:1fr 1fr}.chips{padding-bottom:4px}
-  .sheet-head h3{font-size:22px}.sheet-body{padding:8px 14px}
-  .dsheet .dart{font-size:64px}.dsheet .dgrid{grid-template-columns:150px 1fr}.dsheet .dd{font-size:15px}.dsheet ul{font-size:15px;line-height:1.35}
+  :root{--cw:190px;--ah:62px;--pad:14px;--gap:14px}
+  .top{position:static;padding-top:8px;background:none}
+  .card .body{padding:8px 12px 10px}.card .name{font-size:18px}
+  .sheet-head h3{font-size:20px}.sheet-body{padding:8px 14px}
+  .dsheet{height:100%}.dsheet .dgrid{grid-template-columns:150px 1fr}.dsheet .dart{padding:10px;gap:6px}.dsheet .dem{font-size:52px}.dsheet .dtitle{font-size:22px}.dsheet .sheet-body{gap:12px;padding:10px 14px}.dsheet .pitch{font-size:16px}.dsheet .dd,.dsheet p,.dsheet ul{font-size:14px;line-height:1.4}
   .sheet-foot{padding:8px 12px 10px}
 }
-@media(min-width:1000px) and (min-height:600px){:root{--cw:196px;--ah:112px;--pad:28px}}
-@media(min-width:1600px){:root{--cw:226px;--ah:128px}}
-@media(max-width:360px){.card .desc{display:none}}
+@media(min-width:1000px) and (min-height:600px){:root{--cw:210px;--ah:108px;--pad:28px;--gap:18px}}
+@media(min-width:1600px){:root{--cw:232px;--ah:120px}}
 </style>
 </head>
 <body>
-<div id="sky"><i class="cloud" style="--y:7vh;--d:10"></i><i class="cloud" style="--y:22vh;--d:48;transform:scale(.7)"></i><i class="cloud" style="--y:14vh;--d:75"></i><i class="hill"></i><i class="hill h2"></i></div>
+<div id="sky"><i class="cloud" style="--y:10vh;--d:30"></i><i class="cloud" style="--y:26vh;--d:130"></i></div>
 
 <div id="app">
   <header class="top"><div class="wrap">
-    <div class="search" id="searchBox"><span class="mag" aria-hidden="true">🔍</span><input class="field" id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off" enterkeyhint="search" maxlength="40"><button class="clr" id="qClr" aria-label="Clear search">✕</button></div>
-    <button class="btn btn-white btn-icon favbtn" id="favBtn" aria-pressed="false" aria-label="Show favourites only">☆</button>
-    <button class="btn btn-blue btn-sm" id="joinBtn" aria-haspopup="dialog">🔗 <span class="jt">Join</span></button>
-    <button class="profile" id="profBtn" aria-haspopup="dialog" aria-label="Profile"><span class="av" id="av">P</span><span class="nm" id="pname">Player</span></button>
-    <button class="btn btn-white btn-icon" id="setBtn" aria-haspopup="dialog" aria-label="Settings">⚙️</button>
+    <h1 class="logo">Blob <span>Arcade</span></h1>
+    <div class="search" id="searchBox"><span class="mag" aria-hidden="true">🔍</span><input class="field" id="q" type="search" placeholder="Search" aria-label="Search games" autocomplete="off" enterkeyhint="search" maxlength="40"><button class="clr" id="qClr" aria-label="Clear search">✕</button></div>
+    <button class="profile" id="menuBtn" aria-haspopup="dialog" aria-label="Menu"><span class="av" id="av">P</span></button>
   </div></header>
 
   <main class="wrap">
-    <section class="hero">
-      <div class="brand">
-        <h1>BLOB<span> ARCADE</span></h1>
-        <button class="btn btn-pink btn-sm" id="installBtn">📲 <span class="it">ADD TO HOME SCREEN</span></button>
-      </div>
-      <div id="cont"></div>
-    </section>
-
-    <nav class="chips" id="chips" role="tablist" aria-label="Game categories"></nav>
+    <div id="cont"></div>
+    <nav class="tabbar" id="chips" role="tablist" aria-label="Game categories"></nav>
+    <div id="favNote"></div>
     <div id="content"></div>
-
     <details class="more"><summary class="btn btn-white btn-sm">More ▾</summary>
     <div class="lower">
-      <section class="news sticker"><h2>📰 What's new</h2><ul id="newsList"></ul></section>
-      <section class="tipbox sticker"><h2>💡 Tips</h2><div>Long-press (or tap <b>i</b>) on any game for how to play. Tap <b>★</b> to pin favourites. Use <b>Join</b> when a friend sends you a code.</div></section>
+      <section class="news sticker"><h2>What's new</h2><ul id="newsList"></ul></section>
+      <section class="tipbox sticker"><h2>Tips</h2><div>Tap any game to see how to play it, then hit PLAY. Open the menu for Favourites, Join, Settings and Add to Home Screen.</div></section>
     </div>
     <div class="foot">
       Blob Arcade · made for friends, no ads, no accounts<br>
-      Fonts: Lilita One &amp; Fredoka (Google Fonts) · Multiplayer by PeerJS · 3D games by three.js<br>
-      Tip: Share → Add to Home Screen for a full-screen app
+      Fonts: Lilita One &amp; Fredoka (Google Fonts) · Multiplayer by PeerJS · 3D games by three.js
     </div></details>
   </main>
 </div>
 
 <!-- shared sheets -->
 <div class="ba-modal" id="mDetail" role="dialog" aria-modal="true" aria-labelledby="dName"><div class="sheet dsheet" id="dSheet"></div></div>
+<div class="ba-modal" id="mMenu" role="dialog" aria-modal="true" aria-labelledby="menuT"><div class="sheet">
+  <div class="sheet-head"><h3 id="menuT">Menu</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
+  <div class="sheet-body menu">
+    <button class="row" data-m="prof"><span class="av" id="mAv">P</span><span><b id="mName">Player</b><small>View profile</small></span></button>
+    <button class="row" data-m="fav"><span class="mi">★</span><span><b>Favourites</b><small id="mFavSub">Show only my favourites</small></span></button>
+    <button class="row" data-m="join"><span class="mi">🔗</span><span><b>Join a friend</b><small>Enter a room code</small></span></button>
+    <button class="row" data-m="set"><span class="mi">⚙️</span><span><b>Settings</b><small>Sound, vibration, motion, layout</small></span></button>
+    <button class="row" id="installBtn"><span class="mi">📲</span><span><b>Add to Home Screen</b><small>Play full screen like an app</small></span></button>
+  </div>
+</div></div>
 <div class="ba-modal" id="mSet" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="sheet">
   <div class="sheet-head"><h3 id="setT">⚙️ Settings</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
   <div class="sheet-body" id="setBody"></div>
@@ -314,40 +291,205 @@ body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
    sv: regex (string) matching that game's save keys in localStorage (read-only, optional)
    ===================================================================== */
 const GAMES=[
-{id:'brawl',name:'Blob Brawl',emoji:'💥',c:['#4cc9ff','#2f8bff'],tags:['versus','quick'],players:'2–4',desc:'Blaster shootout, tag and lights-out hide & seek.',how:['Pick a mode (shootout, tag or lights-out hide & seek), host a room and share the code.','Keep moving: standing still gets you tagged.'],long:false,isNew:false,feat:true},
-{id:'kart',name:'Blob Kart',emoji:'🏎️',c:['#ffa23f','#ff7a2f'],tags:['versus','quick'],players:'1–4',desc:'Drift, boost and throw items across wild race tracks.',how:['Race around the track, drift through corners to charge a boost and use items on rivals.','Drift early, release late for the biggest boost.'],long:false,isNew:false,feat:true},
-{id:'smash',name:'Blob Smash',emoji:'👊',c:['#ff9f43','#ff6b3d'],tags:['versus','quick'],players:'1–4 + bots',desc:'Punch rivals off floating stages. Higher damage, farther launch.',how:['Hit rivals to raise their damage, then launch them off the stage.','The more damage a blob has, the farther it flies. Stay on the platform!'],long:false,isNew:true,feat:true},
-{id:'royale',name:'Blob Royale',emoji:'👑',c:['#7bd36b','#3fb86a'],tags:['versus'],players:'1–4 + bots',desc:'16 blobs drop in, loot up and outlast the storm.',how:['Land, grab loot and stay inside the shrinking storm circle. Last blob standing wins.','Move toward the circle early, fights near the edge are risky.'],long:false,isNew:true,feat:true},
-{id:'squad',name:'Blob Squad',emoji:'🛡️',c:['#ff7a6b','#ff4f6d'],tags:['coop','quick'],players:'1–4',desc:'Team up against monster waves and giant bosses.',how:['Fight off waves of monsters together and take down the boss.','Stick close to your squad so you can revive each other.'],long:false,isNew:false,feat:true},
-{id:'critters',name:'Critter Quest',emoji:'🐾',c:['#8be04e','#4fc16b'],tags:['adventure','coop'],players:'1–4',desc:'Explore together, catch critters, level up and battle friends.',how:['Explore the world, catch critters and level them up, then battle friends.','Progress is saved in slots on this device.'],long:true,isNew:false,feat:true,sv:'^critterquest_save'},
-{id:'kingdom',name:'Blob Kingdom',emoji:'🏰',c:['#7ed957','#35b86a'],tags:['adventure','coop','sim'],players:'1–4',desc:'Gather, craft and build a base. Survive the night.',how:['Gather resources, craft tools and build a base before night falls.','Your character is saved on your own device.'],long:true,isNew:false,feat:true,sv:'^bk_slot_'},
-{id:'sumo',name:'Blob Sumo',emoji:'🥋',c:['#ff6fb5','#ff4f9a'],tags:['versus','quick'],players:'1–4',desc:'Charge, slam and knock everyone off the arena.',how:['Charge into rivals and knock them off the arena. Last blob on the platform wins.','Time your charge, missing leaves you open.'],long:false,isNew:false},
-{id:'prophunt',name:'Prop Hunt',emoji:'📦',c:['#b98cff','#8f6bff'],tags:['versus','quick'],players:'2–4',desc:'Hide as a lamp or a bush. The seeker has to find you.',how:['Hiders disguise as props; the seeker has to find them before time runs out.','Hiders: stay still once you blend in.'],long:false,isNew:false},
-{id:'golf',name:'Blob Golf',emoji:'⛳',c:['#5fd3a0','#3bb88a'],tags:['versus','quick'],players:'1–4',desc:'Nine wacky holes with windmills, loops and jump pads.',how:['Aim and shoot your ball through nine wacky holes with the fewest strokes.','Use the jump pads and watch the windmills.'],long:false,isNew:false},
-{id:'party',name:'Blob Party',emoji:'🎲',c:['#ffd23f','#ffb21f'],tags:['versus','quick'],players:'1–4',desc:'Board game with coins, stars and quick minigames.',how:['Roll the dice, collect coins and stars, and win the minigames.','The player with the most stars at the end wins.'],long:false,isNew:false},
-{id:'hotbomb',name:'Hot Bomb',emoji:'💣',c:['#ff9447','#ff6a3d'],tags:['versus','quick'],players:'1–4',desc:'Bump to pass the bomb before it blows.',how:['Bump into someone to pass the bomb before the timer runs out.','Don\'t get cornered.'],long:false,isNew:false},
-{id:'tanks',name:'Tank Bounce',emoji:'🎯',c:['#7fb2ff','#4f8cff'],tags:['versus','quick'],players:'1–4',desc:'Toy tanks and ricochet shots in a maze.',how:['Drive your toy tank around the maze and bounce shots off the walls to hit rivals.','Ricochets are your friend: shoot around corners.'],long:false,isNew:false},
-{id:'doodle',name:'Doodle Guess',emoji:'✏️',c:['#ffb3d9','#ff8fc4'],tags:['versus','quick'],players:'2–8',desc:'Draw the word while friends race to guess it.',how:['Take turns drawing a secret word while everyone else races to guess it.','Fast guesses score the most points.'],long:false,isNew:false},
-{id:'kitchen',name:'Blob Kitchen',emoji:'🍳',c:['#ff8a65','#ff6b4a'],tags:['coop','quick'],players:'1–4',desc:'Cook, chop and serve orders together before time runs out.',how:['Chop, cook and serve the orders before time runs out. Share the jobs with your team.','Call out who does what.'],long:false,isNew:false},
-{id:'wobble',name:'Blob Wobble',emoji:'🤪',c:['#6ec6ff','#4aa8ff'],tags:['coop','quick'],players:'1–4',desc:'Floppy jelly blobs carry, stack and climb through co-op puzzle courses.',how:['Work together to carry, stack and climb through puzzle courses and earn stars.','Stars you earn are saved on this device.'],long:false,isNew:true,sv:'^bw_save'},
-{id:'heist',name:'Blob Heist',emoji:'💎',c:['#9b6bff','#7a4bff'],tags:['versus','coop'],players:'1–4 + bots',desc:'Sneak past lasers and cameras to steal the gem, or guard it.',how:['Thieves sneak past lasers and cameras to grab the gem; guards try to stop them.','Patience beats speed.'],long:false,isNew:true},
-{id:'among',name:'Among Blobs',emoji:'🕵️',c:['#ff7a8a','#ff4f6a'],tags:['versus'],players:'1–8 + bots',desc:'Do tasks, spot the saboteur, call meetings and vote them out.',how:['Crew do tasks; the saboteur secretly sabotages. Call meetings and vote them out.','Watch who wanders off alone.'],long:false,isNew:true},
-{id:'delvers',name:'Dungeon Delvers',emoji:'⚔️',c:['#9b7bff','#6b4bff'],tags:['adventure','coop'],players:'1–4',desc:'Co-op dungeon runs with loot, classes and bosses.',how:['Pick a class, delve into dungeons together, collect loot and defeat bosses.','Your hero and loot are saved on this device.'],long:true,isNew:false,sv:'^dd_save_'},
-{id:'cards',name:'Card Clash',emoji:'🃏',c:['#ff8fa3','#ff6b88'],tags:['adventure'],players:'1–4',desc:'Build a deck, climb the acts and beat the bosses.',how:['Build a deck, play cards in turn-based fights and climb through the acts.','Add cards that work together.'],long:true,isNew:false,sv:'^cardclash\\.v1\\.'},
-{id:'starship',name:'Starship Crew',emoji:'🚀',c:['#6a5cff','#4b3cff'],tags:['coop','adventure'],players:'1–4',desc:'Crew one ship: fly, shoot, shield and repair.',how:['Each crew member takes a station: fly, shoot, shield or repair.','Talk to your crew, one dropped job sinks the ship.'],long:true,isNew:false,sv:'^ssc_slots'},
-{id:'farm',name:'Blob Farm',emoji:'🌾',c:['#a6e35c','#7fcb3f'],tags:['sim','coop'],players:'1–4',desc:'Grow crops, raise animals and build your town.',how:['Plant crops, raise animals and sell goods to grow your town together.','Water every day, and sell before items spoil.'],long:true,isNew:false,sv:'^bf_slot_'},
-{id:'tycoon',name:'Blob Tycoon',emoji:'🎡',c:['#ffb84d','#ff9a2f'],tags:['sim','coop'],players:'1–4',desc:'Build a theme park together and keep guests happy.',how:['Build rides and shops, set prices and keep your guests happy.','Watch the happiness meter.'],long:true,isNew:false,sv:'^bt_slot_'},
-{id:'fishing',name:'Blob Fishing',emoji:'🎣',c:['#5ec8e8','#3aa7d8'],tags:['sim','coop'],players:'1–4',desc:'Cast, reel in big catches and upgrade your gear.',how:['Cast, reel in catches, sell them and upgrade your gear.','Bigger gear reaches rarer fish.'],long:true,isNew:false,sv:'^blobfish_slot'},
-{id:'tactics',name:'Blob Tactics',emoji:'♟️',c:['#8fb8ff','#6a95ff'],tags:['adventure'],players:'1–2',desc:'Command squads in turn-based battles on floating islands.',how:['Move and attack with your squad in turn-based battles on floating islands.','Use height and chokepoints.'],long:true,isNew:false,sv:'^bt_slot\\d'},
-{id:'ranch',name:'Monster Ranch',emoji:'🥚',c:['#ffa0c0','#ff7fa8'],tags:['sim','adventure'],players:'1–4',desc:'Hatch eggs, raise monsters and battle with friends.',how:['Hatch eggs, raise and train monsters, then battle friends.','Feed and rest your monsters regularly.'],long:true,isNew:false,sv:'^mr_slot_'},
-{id:'pirates',name:'Pirate Seas',emoji:'🏴‍☠️',c:['#3fb6d8','#2a8fc0'],tags:['adventure','coop'],players:'1–4',desc:'Sail with your crew, trade, fight the Kraken and find treasure.',how:['Sail the seas with your crew, trade goods, fight and hunt for treasure.','Upgrade your ship before the Kraken.'],long:true,isNew:false,sv:'^pirates_slot_'},
-{id:'survival',name:'Blob Survival',emoji:'🏕️',c:['#6fbf73','#3fa05a'],tags:['adventure','coop','sim'],players:'1–4',desc:'Gather, craft and build a base, then survive the monster nights together.',how:['Gather, craft and build a base, then survive the monster nights.','Build walls and a campfire before dark.'],long:true,isNew:true,sv:'^bs_slot_'},
-{id:'supermarket',name:'Blob Supermarket',emoji:'🛒',c:['#ffd166','#ffb83f'],tags:['sim','coop'],players:'1–4',desc:'Stock shelves, set prices, run the checkout and grow your store.',how:['Stock shelves, set prices and run the checkout to grow your store.','Keep popular items in stock.'],long:true,isNew:true,sv:'^sm_slot_'},
-{id:'mining',name:'Blob Mining',emoji:'⛏️',c:['#b08968','#8d6a4a'],tags:['sim','adventure'],players:'1–4',desc:'Dig deeper, sell ore, upgrade your gear and beat the cave bosses.',how:['Dig deeper, sell ore, upgrade your gear and beat the cave bosses.','Go back up to sell before your bag is full.'],long:true,isNew:true,sv:'^mn_slot_'},
-{id:'cleaning',name:'Blob Cleaning',emoji:'🧽',c:['#5ec8e8','#45b0e0'],tags:['sim','coop'],players:'1–4',desc:'Power-wash muddy cars, graffiti and haunted houses until they sparkle.',how:['Power-wash muddy cars, graffiti and haunted houses until they sparkle.','Work in sweeps so you do not miss any spot.'],long:true,isNew:true,sv:'^cl_slot_'}
+{id:'brawl',name:'Blob Brawl',emoji:'💥',c:['#4cc9ff','#2f8bff'],tags:['versus','quick'],players:'2–4',desc:'Blaster shootout, tag and lights-out hide & seek.',feat:true,
+ pitch:'Blast, tag and hide with up to 4 friends.',
+ about:'The original Blob Arcade game. Pick a mode, share the invite link and fight it out with blasters, tag and hide & seek. Bots fill any empty seat.',
+ touch:'Left stick moves, drag on the right to aim and fire.',keys:'WASD move · mouse aim and fire.',
+ modes:'Blaster (free-for-all shootout, gun levels 1–5)|Glow Tag (one player is IT)|Lights Out (night hide & seek with infection)',
+ feats:'Three game modes|Your gun levels up as you score|Bots fill empty slots|Play with up to 4 friends online',
+ tips:'Keep moving, standing still gets you tagged.|Pick up gems to level your gun faster.',long:false,isNew:false},
+{id:'kart',name:'Blob Kart',emoji:'🏎️',c:['#ffa23f','#ff7a2f'],tags:['versus','quick'],players:'1–4',desc:'Career cups, garage upgrades and drift-boost racing.',feat:true,sv:'^(kt_s\\d|kt_cur)',
+ pitch:'Cartoon kart racing with a full career, garage and time trials.',
+ about:'Drift through corners to charge boosts, grab items and bonk your rivals. Play the career mode to win cups and coins, spend them in the garage, chase ghosts in time trial, or race friends online.',
+ touch:'Drag on the left side to steer, pull down to brake. Tap GAS just as the lights go green for a rocket start.',keys:'W or up gas · left/right or A/D steer · Space drift · Shift or E use item.',
+ modes:'Career: 8 cups of 4 races|Time Trial with ghosts|Battle and Knockout (solo)|Versus with 1–4 friends online',
+ feats:'8 tracks plus variants|15 items|Garage upgrades paid with coins|Drift boosts and rocket start|Optional steering assist',
+ tips:'Drift early and release late for the biggest boost.|Win races to earn coins for garage upgrades.',
+ saveNote:'Career progress, garage and ghosts are saved on this device.',long:false,isNew:false},
+{id:'smash',name:'Blob Smash',emoji:'👊',c:['#ff9f43','#ff6b3d'],tags:['versus','quick'],players:'1–4 + bots',desc:'Punch rivals off floating stages. Higher damage, farther launch.',feat:true,
+ pitch:'A platform brawler: more damage means a bigger launch.',
+ about:'Choose from six fighters with their own specials and knock everyone off one of six floating stages. The more damage a blob has, the farther it flies. Bots fill empty slots.',
+ touch:'On-screen stick to move and jump, buttons to punch and use specials. Hold UP or DOWN with a special to aim it.',keys:'Move and jump with WASD or arrows, attack and special keys are shown in game.',
+ modes:'Stock battle: last blob standing|Coin battle: most coins wins, hits spill coins|Online with friends, bots fill the rest',
+ feats:'6 fighters with unique specials (dash strike, goo spitter, spring launch, bomb lobber)|6 stages|Damage-based launching|Extra air jumps for some fighters',
+ tips:'Stay on the platform and use your recovery move to climb back.|Hold UP or DOWN while using a special to change its direction.',long:false,isNew:true},
+{id:'royale',name:'Blob Royale',emoji:'👑',c:['#7bd36b','#3fb86a'],tags:['versus'],players:'1–4 + bots',desc:'16 blobs drop in, loot up and outlast the storm.',feat:true,
+ pitch:'Drop in, loot up and be the last blob standing.',
+ about:'Sixteen blobs land on the island. Run over items and chests to arm yourself while the storm circle shrinks. Bots fill the island up to 16 so there is always a fight.',
+ touch:'Left stick moves, drag on the right to aim and fire.',keys:'WASD move · mouse aim and fire. Pick items up by running over them.',
+ modes:'Battle royale, last blob standing wins|Play solo with bots or invite up to 3 friends',
+ feats:'16 players per match|Loot items and chests|Shrinking storm|Bots fill empty places',
+ tips:'Move toward the circle early, fights near the edge are risky.|Trees can hide you.',long:false,isNew:true},
+{id:'squad',name:'Blob Squad',emoji:'🛡️',c:['#ff7a6b','#ff4f6d'],tags:['coop','quick'],players:'1–4',desc:'Team up against monster waves and giant bosses.',feat:true,
+ pitch:'Co-op wave defence against monsters and giant bosses.',
+ about:'Fight off waves of monsters together on themed maps such as Candy Castle and Frosty Fort, then take down the boss. Your weapon auto-fires at nearby monsters so you can focus on moving and dodging.',
+ touch:'Left stick moves, right stick aims (auto-fires at nearby monsters), DASH dodges.',keys:'WASD move · mouse aims · hold click to fire · Space dash.',
+ modes:'Co-op waves with boss fights|Solo or with up to 3 friends',
+ feats:'Themed maps|Giant bosses|Auto-fire aiming|Dash to dodge',
+ tips:'Stay close to your squad.|Dash through attacks instead of running from them.',long:false,isNew:false},
+{id:'critters',name:'Critter Quest',emoji:'🐾',c:['#8be04e','#4fc16b'],tags:['adventure','coop'],players:'1–4',desc:'175 critters, 8 gyms, a league, trading and PvP.',feat:true,sv:'^critterquest_save',
+ pitch:'Explore, catch 175 critters and become league champion.',
+ about:'A creature-collecting adventure you can play with friends. Explore nine biomes, catch and evolve critters, breed them, beat eight gyms and the league, then trade or battle other players.',
+ touch:'On-screen stick to walk, A to talk or interact, menu button for critters, bag and save.',keys:'Move with WASD or arrows · A / E interact (stand at a door and press A) · number keys in battle menus.',
+ modes:'Adventure with up to 4 players|Ranked PvP battles|Safe trading|Fishing, mining and shrines',
+ feats:'175 species, 16 types and 102 moves|Evolutions and breeding with a Daycare|9 biomes|8 gyms plus the league|Held items and a shop|3 save slots with export and import',
+ tips:'Buy battle items at the Shop before gyms.|Use Menu > Save to save and quit to the title.',long:true,isNew:false},
+{id:'kingdom',name:'Blob Kingdom',emoji:'🏰',c:['#7ed957','#35b86a'],tags:['adventure','coop','sim'],players:'1–4',desc:'Gather, craft and build a base. Survive the night.',feat:true,sv:'^bk_slot_',
+ pitch:'Gather, craft and build, then survive the night.',
+ about:'Collect resources, craft tools and build a base before night falls. Play together on a shared world; your own character is saved on your device.',
+ touch:'Stick to move, tap objects or use the action buttons to gather, build and fight.',keys:'WASD move · E or click to interact, gather and build.',
+ modes:'Co-op survival and building|Solo or up to 4 players',
+ feats:'Gathering and crafting|Base building|Day and night cycle|3 save slots, autosave, export and import',
+ tips:'Build before dark.|Host owns the world, everyone keeps their own character.',long:true,isNew:false},
+{id:'sumo',name:'Blob Sumo',emoji:'🥋',c:['#ff6fb5','#ff4f9a'],tags:['versus','quick'],players:'1–4',desc:'Charge, slam and knock everyone off the arena.',
+ pitch:'Knock every blob off the arena.',
+ about:'Charge into rivals and shove them off the platform. First to win three rounds is champion. Practice against three bots or play with friends.',
+ touch:'Drag anywhere on the left to move, tap the button to charge.',keys:'WASD or arrows to move, Space or click to charge.',
+ modes:'Practice vs 3 bots|Online with friends, first to 3 round wins',
+ feats:'Quick rounds|Bots fill empty slots|Two-tap quit button',
+ tips:'Time your charge, missing leaves you open.|Stay near the middle.',long:false,isNew:false},
+{id:'prophunt',name:'Prop Hunt',emoji:'📦',c:['#b98cff','#8f6bff'],tags:['versus','quick'],players:'2–4',desc:'Hide as a lamp or a bush. The seeker has to find you.',
+ pitch:'Hide in plain sight as a prop.',
+ about:'Hiders disguise as props scattered around the map. The seeker has to spot the fakes and bonk them, but bonking a real prop hurts the seeker.',
+ touch:'Stick to move. Tap a prop (or press BECOME) to disguise. Seekers tap suspicious props to bonk them.',keys:'Click a prop or press E to disguise · Q to lock in place · click a prop to bonk.',
+ modes:'Hiders vs seeker rounds',feats:'Disguise as any nearby prop|Lock to blend in|Seeker blind phase|Real props hurt when bonked',
+ tips:'Hide next to matching props, then lock.|Hiders: stay still once you blend in.',long:false,isNew:false},
+{id:'golf',name:'Blob Golf',emoji:'⛳',c:['#5fd3a0','#3bb88a'],tags:['versus','quick'],players:'1–4',desc:'Nine wacky holes with windmills, loops and jump pads.',
+ pitch:'Mini-golf with windmills, loops and jump pads.',
+ about:'Play all nine wacky holes with up to four players. Fewest strokes wins. Obstacles include windmills, slider bridges, big air and a half-pipe.',
+ touch:'Drag back anywhere to aim, release to putt.',keys:'Click and drag back to aim, release to putt.',
+ modes:'9-hole course, fewest strokes wins|Solo or with up to 3 friends',feats:'Windmill, slider bridge, big air and half-pipe holes|Jump pads|Ties handled',
+ tips:'Watch the windmill timing.|A softer putt is often safer.',long:false,isNew:false},
+{id:'party',name:'Blob Party',emoji:'🎲',c:['#ffd23f','#ffb21f'],tags:['versus','quick'],players:'1–4',desc:'Board game with coins, stars and six quick minigames.',
+ pitch:'Roll, collect stars and win the minigames.',
+ about:'A party board game for one to four players. Roll the dice, spend coins on stars and play a minigame after every round. Blue and red spaces count double in the last three turns.',
+ touch:'Tap anywhere to roll. Tap as fast as you can in minigames.',keys:'Click anywhere to roll the die and to play minigames.',
+ modes:'Board game with 6 minigames|Solo with bots or with friends',feats:'Coins and stars|Pump-the-balloon and quick-draw minigames|Double spaces in the last 3 turns',
+ tips:'Do not tap early in the quick-draw minigame.|Save coins for stars.',long:false,isNew:false},
+{id:'hotbomb',name:'Hot Bomb',emoji:'💣',c:['#ff9447','#ff6a3d'],tags:['versus','quick'],players:'2–4',desc:'Bump to pass the bomb before it blows.',
+ pitch:'Pass the bomb before it blows.',
+ about:'Whoever holds the bomb when it explodes is out. Bump into others to pass it on. Last blob standing wins the round; the match is best of five.',
+ touch:'Drag on the left to move, buttons dash and use items.',keys:'WASD move · Space dash · E use item.',
+ modes:'Best-of-5 rounds, 2 to 4 players',feats:'Dash and item pickups|Quick rounds|Podium finish',
+ tips:'Do not get cornered.|Dash at the right moment to pass it on.',long:false,isNew:false},
+{id:'tanks',name:'Tank Bounce',emoji:'🎯',c:['#7fb2ff','#4f8cff'],tags:['versus','quick'],players:'1–4',desc:'Toy tanks and ricochet shots in a maze.',
+ pitch:'Ricochet shots in a toy-tank maze.',
+ about:'Drive your toy tank around a maze and bank shots off the walls. Shells bounce five times, so dodge your own. The last tank rolling scores; first to 5 wins.',
+ touch:'Left stick moves, drag the right stick to aim and release to fire.',keys:'WASD move · mouse aims · click to fire.',
+ modes:'Last tank rolling scores, first to 5',feats:'Shells bounce 5 times|Maze arenas|Bots and friends',
+ tips:'Shoot around corners.|Beware your own bounces.',long:false,isNew:false},
+{id:'doodle',name:'Doodle Guess',emoji:'✏️',c:['#ffb3d9','#ff8fc4'],tags:['versus','quick'],players:'2–8',desc:'Draw the word while friends race to guess it.',
+ pitch:'Draw it, guess it, win.',
+ about:'One player draws a secret word while everyone else races to guess it. Faster guesses earn more points. Works great as a chat-and-laugh game with up to eight players.',
+ touch:'Draw with your finger, pick colours and brush sizes, and type your guess.',keys:'Draw with the mouse, type your guess and press Enter.',
+ modes:'Take turns drawing, up to 8 players',feats:'Colour and size tools|Fast-guess scoring|Winner chat',
+ tips:'Draw simple shapes first.|Fast guesses score the most.',long:false,isNew:false},
+{id:'kitchen',name:'Blob Kitchen',emoji:'🍳',c:['#ff8a65','#ff6b4a'],tags:['coop','quick'],players:'1–4',desc:'Cook, chop and serve orders together before time runs out.',
+ pitch:'Frantic co-op cooking in ten kitchens.',
+ about:'Work as a team to chop, cook, wash and serve orders before the clock runs out. Each kitchen has its own twist, from a swerving food truck to fires that need an extinguisher.',
+ touch:'Drag on the left to move, buttons to grab, chop and dash.',keys:'WASD move · E grab/drop · F hold to chop and wash · Space dash.',
+ modes:'Co-op service shifts, solo or up to 4 players',feats:'10 kitchens|Kitchen hazards and fires|Dash and carry system',
+ tips:'Call out who does what.|Grab the extinguisher when fire breaks out.',long:false,isNew:false},
+{id:'wobble',name:'Blob Wobble',emoji:'🤪',c:['#6ec6ff','#4aa8ff'],tags:['coop','quick'],players:'1–4',desc:'Floppy jelly blobs carry, stack and climb through puzzle courses.',sv:'^bw_save',
+ pitch:'Co-op physics puzzles with floppy jelly blobs.',
+ about:'Carry, stack and climb together through 12 levels across 4 worlds. Earn stars on every level; your stars are saved on this device.',
+ touch:'Stick to move, buttons to jump and grab.',keys:'WASD or arrows to move, Space to jump, hold to grab.',
+ modes:'12 co-op levels in 4 worlds, solo or up to 4 players',feats:'Jelly physics|Stars with par times|1 save slot for stars',
+ saveNote:'Stars are saved in one slot on this device.',
+ tips:'Swing crossings take patience.|Help each other up.',long:false,isNew:true},
+{id:'heist',name:'Blob Heist',emoji:'💎',c:['#9b6bff','#7a4bff'],tags:['versus','coop'],players:'1–4 + bots',desc:'Sneak past lasers and cameras to steal the gem, or guard it.',
+ pitch:'Robbers vs guards in three heist maps.',
+ about:'Play robbers sneaking past lasers and cameras to steal the loot, or guards trying to stop them. Maps include a museum and a casino with slot machines, a VIP lounge and a vault upstairs. Bots fill empty slots.',
+ touch:'Stick to move, SNEAK button to creep, ACT to interact, hold ACT to crawl into a vent.',keys:'WASD move · Shift sneak · Space or A act · Q siren.',
+ modes:'Robbers vs guards|Solo with bots or with friends',feats:'3 maps|Lasers, cameras and vents|Sneak and siren',
+ tips:'Patience beats speed.|Sneak near cameras.',long:false,isNew:true},
+{id:'among',name:'Among Blobs',emoji:'🕵️',c:['#ff7a8a','#ff4f6a'],tags:['versus'],players:'1–8 + bots',desc:'Do tasks, spot the saboteur and vote them out.',
+ pitch:'Social deduction: find the saboteur.',
+ about:'One of you is a sneaky saboteur. Do tasks to fill the bar, call meetings when you find a body, and vote the fake off the ship. Bots fill empty slots.',
+ touch:'Drag to move, tap USE for tasks, tap a blob then VOTE in meetings.',keys:'WASD move · A/E/Space use · Q zap · V vent · F sabotage.',
+ modes:'Crew vs saboteur on 3 maps|4–10 blobs with bots',feats:'Task minigames (wires, pouring, card swipe, reactor)|Meetings and voting|Ghosts can still do tasks|Vents and sabotage',
+ tips:'Watch who wanders off alone.|Tasks win the game even if you are a ghost.',long:false,isNew:true},
+{id:'delvers',name:'Dungeon Delvers',emoji:'⚔️',c:['#9b7bff','#6b4bff'],tags:['adventure','coop'],players:'1–4',desc:'Co-op dungeon runs with loot, classes and bosses.',sv:'^dd_save_',
+ pitch:'Delve, loot and defeat bosses together.',
+ about:'Pick a class, dive into dungeons with friends, collect loot and level up your skills. Skills like Arrow Rain and Arrow Storm change how you fight. Your hero and loot are saved on this device.',
+ touch:'Stick to move, buttons to attack and use skills.',keys:'WASD move · mouse to attack · number keys for skills.',
+ modes:'Co-op dungeon runs, solo or up to 4 players',feats:'Classes and skill trees|Loot and bosses|3 save slots, autosave, export and import',
+ tips:'Pick complementary classes.|Damage numbers pile up in big fights, keep moving.',long:true,isNew:false},
+{id:'cards',name:'Card Clash',emoji:'🃏',c:['#ff8fa3','#ff6b88'],tags:['adventure'],players:'1–4',desc:'Build a deck, climb the acts and beat the bosses.',sv:'^cardclash\\.v1\\.slot',
+ pitch:'Deckbuilder with acts and bosses.',
+ about:'Build a deck, play cards in turn-based fights and climb through the acts to beat the bosses. Add cards that combo together as you progress.',
+ touch:'Tap a card then tap its target.',keys:'Click a card, then click the target.',
+ modes:'Run through the acts, solo or with friends',feats:'Deck building|Boss fights|3 save slots with Continue',
+ tips:'Add cards that work together.|Thin your deck of weak cards.',long:true,isNew:false},
+{id:'starship',name:'Starship Crew',emoji:'🚀',c:['#6a5cff','#4b3cff'],tags:['coop','adventure'],players:'1–4',desc:'Crew one ship: fly, shoot, shield and repair.',sv:'^ssc_slots',
+ pitch:'Everyone has a station on the same ship.',
+ about:'Each crew member takes a station: fly, shoot, shield or repair. Work together through missions, boss fights, shops and events. Progress is saved in slots.',
+ touch:'Tap your station controls on screen.',keys:'Keyboard and mouse controls are shown at each station.',
+ modes:'Co-op missions with 1–4 crew',feats:'Four stations|Bosses, shops and events|Save slots',
+ tips:'Talk to your crew, one dropped job sinks the ship.',long:true,isNew:false},
+{id:'farm',name:'Blob Farm',emoji:'🌾',c:['#a6e35c','#7fcb3f'],tags:['sim','coop'],players:'1–4',desc:'Grow crops, raise animals and build your town.',sv:'^bf_slot_',
+ pitch:'A cosy co-op farm that grows into a town.',
+ about:'Plant and water crops, raise animals, sell goods and build up your town together. Your character is saved on your own device.',
+ touch:'Stick to move, tap a nearby tile to use your tool.',keys:'WASD move · Space or E, or click a nearby tile, to use your tool.',
+ modes:'Co-op farming, solo or up to 4 players',feats:'Crops and animals|Inventory and shop|3 save slots, autosave, export and import',
+ tips:'Water every day.|Sell before items spoil.',long:true,isNew:false},
+{id:'tycoon',name:'Blob Tycoon',emoji:'🎡',c:['#ffb84d','#ff9a2f'],tags:['sim','coop'],players:'1–4',desc:'Build a theme park together and keep guests happy.',sv:'^bt_slot_',
+ pitch:'Design a theme park with friends.',
+ about:'Place rides and shops, set prices and keep your guests happy. Build together on a shared park.',
+ touch:'Tap to place, drag to pan, pinch to zoom.',keys:'Click to place · right-drag pan · wheel zoom · Q/E rotate view · R rotate piece · WASD pan · X remove.',
+ modes:'Co-op park building, solo or up to 4 players',feats:'Rides including a log flume|Guest happiness|3 save slots with export and import',
+ tips:'Watch the happiness meter.|Rotate pieces before placing.',long:true,isNew:false},
+{id:'fishing',name:'Blob Fishing',emoji:'🎣',c:['#5ec8e8','#3aa7d8'],tags:['sim','coop'],players:'1–4',desc:'11 waters, 103 fish, bosses and a story.',sv:'^blobfish_slot',
+ pitch:'Cast, reel, craft bait and chase legendary fish.',
+ about:'Fish across 11 waters with 103 fish and 11 bosses. Aim your cast with the reticle, read bite types, counter-steer while reeling, craft bait, use a fish finder and follow the story. Assist mode and drag settings make it easy to tune.',
+ touch:'Aim and cast on screen, then reel and counter-steer with the on-screen controls.',keys:'Q/E rotate aim · X/C cycle bait · mouse or keys to cast and reel.',
+ modes:'Co-op fishing, solo or up to 4 players|Boss fights|Story',feats:'11 waters, 103 fish and 11 bosses|Bite types and counter-steer reeling|Bait crafting and fish finder|Assist mode and drag setting|Save v2 with 3 slots',
+ tips:'Bigger gear reaches rarer fish.|Legendary fights are long, upgrade first.',long:true,isNew:false},
+{id:'tactics',name:'Blob Tactics',emoji:'♟️',c:['#8fb8ff','#6a95ff'],tags:['adventure'],players:'1–2',desc:'Command squads in turn-based battles on floating islands.',sv:'^bt_slot\\d',
+ pitch:'Turn-based squad battles on floating islands.',
+ about:'Move and attack with your squad on islands in the sky. Use height and chokepoints, and play solo or with a friend.',
+ touch:'Tap a unit, then tap a tile to move or attack.',keys:'Click a unit, then click a tile.',
+ modes:'Campaign battles, 1–2 players',feats:'Turn-based combat|Floating island maps|3 save slots',
+ tips:'Use height and chokepoints.|Protect your healer.',long:true,isNew:false},
+{id:'ranch',name:'Monster Ranch',emoji:'🥚',c:['#ffa0c0','#ff7fa8'],tags:['sim','adventure'],players:'1–4',desc:'Hatch eggs, raise monsters and battle with friends.',sv:'^mr_slot_',
+ pitch:'Raise monsters, then battle your friends.',
+ about:'Hatch eggs, feed and train your monsters and battle with friends. Quit to the title is at the bottom of Menu > Save.',
+ touch:'Tap to choose actions, drag to move around the ranch.',keys:'Click to choose actions, arrows or WASD to move.',
+ modes:'Ranching and monster battles, solo or up to 4 players',feats:'Egg hatching|Monster training|3 save slots',
+ tips:'Feed and rest your monsters regularly.',long:true,isNew:false},
+{id:'pirates',name:'Pirate Seas',emoji:'🏴‍☠️',c:['#3fb6d8','#2a8fc0'],tags:['adventure','coop'],players:'1–4',desc:'Sail with your crew, trade, fight the Kraken and find treasure.',sv:'^pirates_slot_',
+ pitch:'Sail, trade and hunt treasure with your crew.',
+ about:'Sail the seas with up to four friends, trade goods between islands, upgrade your ship and take on the Kraken. Islands and quests are generated for each world.',
+ touch:'Stick to steer, buttons to fire cannons and interact.',keys:'WASD steer · Space or click to fire · E interact.',
+ modes:'Co-op voyage, solo or up to 4 players',feats:'Trading and quests|Kraken boss|Biome islands|3 save slots',
+ tips:'Upgrade your ship before the Kraken.',long:true,isNew:false},
+{id:'survival',name:'Blob Survival',emoji:'🏕️',c:['#6fbf73','#3fa05a'],tags:['adventure','coop','sim'],players:'1–4',desc:'Gather, craft and build, then survive the monster nights.',sv:'^bs_slot_',
+ pitch:'Co-op survival with monster nights.',
+ about:'Gather resources, craft tools and build a base, then survive the monster nights together. Meadows hide a shipwreck and a crypt to explore.',
+ touch:'Stick to move, tap objects to gather or build.',keys:'WASD move · E or click to interact.',
+ modes:'Co-op survival, solo or up to 4 players',feats:'Crafting and base building|Monster nights|Shipwreck and crypt|3 save slots, export and import',
+ tips:'Build walls and a campfire before dark.',long:true,isNew:true},
+{id:'supermarket',name:'Blob Supermarket',emoji:'🛒',c:['#ffd166','#ffb83f'],tags:['sim','coop'],players:'1–4',desc:'Stock shelves, set prices and run the checkout.',sv:'^sm_slot_',
+ pitch:'Run and grow your own store.',
+ about:'Stock shelves, set prices, run the checkout and expand your store. Handle events such as VIP shoppers, inspectors and delivery trucks, and unlock new sections as you grow.',
+ touch:'Stick to move, tap to pick up, place and serve.',keys:'WASD move · E or click to interact.',
+ modes:'Co-op store management, solo or up to 4 players',feats:'About 40 products|Pricing and checkout|Store expansion and events|3 save slots',
+ tips:'Keep popular items in stock.',long:true,isNew:true},
+{id:'mining',name:'Blob Mining',emoji:'⛏️',c:['#b08968','#8d6a4a'],tags:['sim','adventure'],players:'1–4',desc:'Dig through 7 biomes, upgrade gear and beat cave bosses.',sv:'^mn_slot_',
+ pitch:'Dig deeper, sell ore and beat the bosses.',
+ about:'A side-view mine with seven biomes and four bosses. Dig, collect ore, sell it, upgrade your gear and watch for cave-ins, dynamite and lava.',
+ touch:'Stick to move and dig, buttons to jump and use items.',keys:'WASD move and dig · Space jump · E or click to interact.',
+ modes:'Co-op mining, solo or up to 4 players',feats:'7 biomes and 4 bosses|Gear upgrades|Dynamite and lava|3 save slots',
+ tips:'Go back up to sell before your bag is full.',long:true,isNew:true},
+{id:'cleaning',name:'Blob Cleaning',emoji:'🧽',c:['#5ec8e8','#45b0e0'],tags:['sim','coop'],players:'1–4',desc:'Power-wash cars, graffiti and haunted houses.',sv:'^cl_slot_',
+ pitch:'Power-wash everything until it sparkles.',
+ about:'Take on 16 cleaning jobs across 5 areas, from muddy cars to graffiti walls and haunted houses. Earn money and upgrade your gear.',
+ touch:'Stick to move, drag or hold the spray button to wash.',keys:'WASD move · hold click to spray.',
+ modes:'Co-op jobs, solo or up to 4 players',feats:'16 jobs in 5 areas|Gear upgrades|3 save slots',
+ tips:'Work in sweeps so you do not miss any spot.',long:true,isNew:true}
 ];
 const TAGS={quick:'⚡ Quick',coop:'🤝 Co-op',versus:'⚔️ Versus',adventure:'🧭 Adventure',sim:'🏗️ Sim / Tycoon'};
-const CHIPS=[['all','All'],['quick','⚡ Quick'],['coop','🤝 Co-op'],['versus','⚔️ Versus'],['long','💾 Long'],['sim','🏗️ Sims']];
+const CHIPS=[['all','All'],['quick','Quick'],['coop','Co-op'],['versus','Versus'],['long','Long'],['sim','Sims']];
 const NEWS=[['NEW','Hub redesign: search, favourites, filters, game details and settings.'],['NEW','Join a friend: pick the game, type the code, go.'],['31','31 games now. New: Smash, Wobble, Supermarket, Mining, Cleaning.'],['TIP','Saves stay on your device. Look for the saved badge.']];
 const NAME_KEYS=['gt_name','bk_name','bf_name','dd_name','mr_name','mn_name','hb_name','dg_name','cq_name','cl_name','bs_name','bp_name'];
 </script>
@@ -396,19 +538,16 @@ const isFav=id=>favs.includes(id);
 
 /* ---- profile ---- */
 function playerName(){for(const k of NAME_KEYS){try{let v=localStorage.getItem(k);if(v){if(v[0]==='"')try{v=JSON.parse(v)}catch(e){}v=String(v).trim();if(v)return v.slice(0,16)}}catch(e){}}return 'Player'}
-function renderProfile(){const n=playerName();$('#pname').textContent=n;$('#av').textContent=n[0].toUpperCase()}
+function renderProfile(){const n=playerName(),l=n[0].toUpperCase();$('#av').textContent=l;$('#mAv').textContent=l;$('#mName').textContent=n}
 
 /* ---- card ---- */
 function card(g,i){
   const sv=hasSave(g);
-  const tag=sv?'<span class="pill pill-ok tg" title="Save found on this device">💾 Saved ✓</span>':`<span class="pill tg">${TAGS[g.tags[0]]}</span>`;
   return `<div class="card" data-id="${g.id}" style="${grad(g)};--i:${Math.min(i,12)}">
-    <a class="go" href="${g.id}/" aria-label="Play ${esc(g.name)}"></a>
-    <div class="art"><b class="em" aria-hidden="true">${g.emoji}</b>
-      <button class="ib star" data-act="fav" aria-pressed="${isFav(g.id)}" aria-label="Favourite ${esc(g.name)}"><span>★</span></button>
-      <button class="ib info" data-act="info" aria-label="Details for ${esc(g.name)}"><span>i</span></button></div>
-    <div class="body"><div class="name">${esc(g.name)}</div><div class="desc">${esc(g.desc)}</div>
-      <div class="meta"><span class="pill pill-blue">👥 ${esc(g.players)}</span>${tag}</div></div>
+    <a class="go" href="${g.id}/" aria-label="${esc(g.name)}: how to play"></a>
+    <div class="art"><b class="em" aria-hidden="true">${g.emoji}</b></div>
+    <div class="body"><div class="name">${esc(g.name)}${isFav(g.id)?'<span class="fv" aria-label="Favourite">★</span>':''}</div><div class="desc">${esc(g.desc)}</div>
+      ${sv?'<div class="meta"><span class="pill pill-ok" title="Save found on this device">💾 Saved ✓</span></div>':''}</div>
   </div>`;
 }
 function matches(g){
@@ -422,23 +561,22 @@ function render(animate){
   const c=$('#content');c.classList.toggle('still',!animate);
   const list=GAMES.filter(matches);
   if(list.length){
-    c.innerHTML=`<div class="count">${list.length} game${list.length>1?'s':''}${favOnly?' · favourites':''}</div><div class="grid">${list.map(card).join('')}</div>`;
+    c.innerHTML=`<div class="grid">${list.map(card).join('')}</div>`;
   }else{
     c.innerHTML=`<div class="empty"><div class="big">${favOnly?'⭐':'🫧'}</div><h2>${favOnly?'No favourites yet':'No games found'}</h2><p>${favOnly?'Tap the ★ on a game card to pin it here.':'Try a different word, or clear the search and filters.'}</p><button class="btn" data-act="reset">Show all games</button></div>`;
   }
 }
-function renderChips(){$('#chips').innerHTML=CHIPS.map(([k,l])=>`<button class="chip" role="tab" data-f="${k}" aria-selected="${k===filter}">${l}</button>`).join('')}
-
+function renderChips(){
+  $('#chips').innerHTML=CHIPS.map(([k,l])=>`<button class="t" role="tab" data-f="${k}" aria-selected="${k===filter}">${l}</button>`).join('');
+  $('#favNote').innerHTML=favOnly?'<button class="chip" data-f="__fav" aria-selected="true">★ Favourites only · Show all ✕</button>':'';
+}
 /* ---- continue / hero card ---- */
 function renderCont(){
-  const el=$('#cont');const last=recent[0]&&byId[recent[0].id];
-  if(!last){el.className='welcome';el.removeAttribute('style');el.textContent='Welcome! Pick a game and play with friends. Long-press a card for details.';return}
-  const g=last,sv=hasSave(g);
-  el.className='cont sticker';el.style.cssText=grad(g);
-  el.innerHTML=`<div class="tile" aria-hidden="true"><b>${g.emoji}</b></div>
-    <div><div class="lbl">${sv?'Continue':'Jump back in'}</div><div class="nm">${esc(g.name)}</div></div>
-    <div class="ds" style="grid-column:2">${esc(g.desc)}</div>
-    <div class="act"><a class="btn btn-xl btn-green" data-launch="${g.id}" href="${g.id}/">▶ ${sv?'CONTINUE':'PLAY'}</a></div>`;
+  const el=$('#cont');const g=recent[0]&&byId[recent[0].id];
+  if(!g){el.className='';el.innerHTML='';return}
+  const sv=hasSave(g);
+  el.className='cont';el.style.cssText=grad(g);
+  el.innerHTML=`<div class="tile" aria-hidden="true">${g.emoji}</div><div class="tx"><div class="lbl">${sv?'Continue':'Jump back in'}</div><div class="nm">${esc(g.name)}</div></div><a class="btn btn-green" data-launch="${g.id}" href="${g.id}/">▶ ${sv?'Continue':'Play'}</a>`;
 }
 
 /* ---- launch ---- */
@@ -455,26 +593,34 @@ addEventListener('pageshow',e=>{document.body.classList.remove('leaving');recent
 function toggleFav(id){
   const on=!isFav(id);favs=on?[id].concat(favs):favs.filter(x=>x!==id);store.set('ba_favs',favs);
   tap(on?880:440);toast(on?`★ ${byId[id].name} added to favourites`:`${byId[id].name} removed from favourites`,1600);
-  $$(`.card[data-id="${id}"] .star`).forEach(b=>b.setAttribute('aria-pressed',on));
   const d=$('#dFav');if(d&&d.dataset.id===id)updateDetFav();
-  if(favOnly)render(false);
+  render(false);
 }
 
 /* ---- detail sheet ---- */
+function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<2)return 'just now';if(m<60)return m+' minutes ago';const h=Math.round(m/60);if(h<24)return h+' hours ago';const d=Math.round(h/24);return d<60?d+' days ago':'a while ago'}
 function openDetail(id){
-  const g=byId[id],sv=hasSave(g);
+  const g=byId[id],sv=hasSave(g),r=recent.find(x=>x.id===id);
+  const li=a=>(a||'').split('|').filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+  const sec=(t,h)=>h?`<section><h4>${t}</h4>${h}</section>`:'';
+  const saveTxt=g.saveNote||(g.long?'Long game: 3 save slots, autosave every 20 seconds and when you leave, plus export and import codes to move a save.':'Quick game: no saving needed, jump in any time.');
+  const status=sv?'<span class="pill pill-ok">💾 Save found on this device ✓</span>':(g.long||g.sv?'<span class="pill">No save on this device yet</span>':'');
   const sh=$('#dSheet');sh.style.cssText=grad(g);
-  sh.innerHTML=`<div class="dgrid"><div class="dart" aria-hidden="true"><b>${g.emoji}</b></div>
-    <div class="dmain"><div class="sheet-head"><h3 id="dName">${esc(g.name)}</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
+  sh.innerHTML=`<div class="dgrid"><div class="dart"><div class="dem" aria-hidden="true">${g.emoji}</div><div class="dsub"><h3 class="dtitle" id="dName">${esc(g.name)}</h3>
+      <div class="facts"><span class="pill pill-blue">👥 ${esc(g.players)}</span><span class="pill">${g.long?'💾 Long game':'⏱ Quick rounds'}</span>${g.isNew?'<span class="pill pill-new">NEW</span>':''}</div></div></div>
+    <div class="dmain"><div class="sheet-head"><button class="btn btn-white btn-sm" data-close aria-label="Back to games">◀ Back</button><span style="flex:1"></span></div>
     <div class="sheet-body">
-      <div class="tabs" role="tablist"><button class="tab" role="tab" id="tA" aria-controls="pA" aria-selected="true">About</button><button class="tab" role="tab" id="tB" aria-controls="pB" aria-selected="false">How to play</button></div>
-      <div class="tabpanel" id="pA" role="tabpanel" aria-labelledby="tA"><p class="dd">${esc(g.desc)}</p>
-        <div class="tagrow" style="margin-top:10px"><span class="pill pill-blue">👥 ${esc(g.players)}</span>${g.tags.map(t=>`<span class="pill pill-yellow">${TAGS[t]}</span>`).join('')}${g.isNew?'<span class="pill pill-new">NEW</span>':''}${g.long?`<span class="pill pill-save${sv?' pill-ok':''}">💾 ${sv?'Save found on this device':'Saves your progress'}</span>`:''}</div></div>
-      <div class="tabpanel" id="pB" role="tabpanel" aria-labelledby="tB" hidden><ul>${g.how.map(h=>`<li>${esc(h)}</li>`).join('')}<li>Friends join with the 4-letter room code (use <b>Join</b> on the hub). Controls are shown on screen in the game.</li></ul></div>
+      <p class="pitch">${esc(g.pitch)}</p><p class="dd">${esc(g.about)}</p>
+      <div class="facts" style="justify-content:flex-start">${g.tags.map(t=>`<span class="pill pill-yellow">${TAGS[t]}</span>`).join('')}</div>
+      <section class="how"><h4>How to play</h4><p><b>📱 Touch:</b> ${esc(g.touch)}</p><p><b>⌨️ Keyboard and mouse:</b> ${esc(g.keys)}</p><p>Friends join with the 4-letter room code (use <b>Join</b> in the menu).</p></section>
+      ${sec('Game modes','<ul>'+li(g.modes)+'</ul>')}${sec('Key features','<ul>'+li(g.feats)+'</ul>')}
+      <section><h4>Saving and progress</h4><p>${esc(saveTxt)}</p><div class="facts" style="justify-content:flex-start;margin-top:8px">${status}<span class="pill">${r?'🕒 Last played '+ago(r.t):'🕒 Not played yet'}</span></div></section>
+      ${sec('Tips','<ul>'+li(g.tips)+'</ul>')}
     </div>
     <div class="sheet-foot"><button class="btn btn-white btn-icon" id="dFav" data-id="${g.id}" aria-label="Favourite" aria-pressed="false">★</button><a class="btn btn-xl btn-green" id="dPlay" data-launch="${g.id}" href="${g.id}/">▶ PLAY</a></div></div></div>`;
-  wireTabs(sh);updateDetFav();
+  updateDetFav();
   $('#dFav').onclick=()=>toggleFav(g.id);
+  $('.sheet-body',sh).scrollTop=0;
   openSheet('#mDetail');tap(560);
 }
 function updateDetFav(){const b=$('#dFav');if(!b)return;const on=isFav(b.dataset.id);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.style.background=on?'var(--yellow)':'#fff'}
@@ -498,8 +644,8 @@ $('#setBody').addEventListener('click',e=>{
 /* ---- profile sheet (level/coins placeholder from ba_profile) ---- */
 function openProfile(){
   const p=Object.assign({level:1,coins:0,xp:0},store.get('ba_profile',{})),n=playerName(),pct=Math.max(0,Math.min(100,p.xp%100));
-  $('#profBody').innerHTML=`<div style="display:flex;align-items:center;gap:14px"><div class="profile" style="cursor:default;padding:3px"><span class="av" style="width:64px;height:64px;font-size:32px">${esc(n[0].toUpperCase())}</span></div>
-    <div style="min-width:0"><div style="font:400 28px/1 var(--f-head);overflow:hidden;text-overflow:ellipsis">${esc(n)}</div><div style="font-size:14px;color:var(--dim)">Name comes from the games you play. Change it inside a game.</div></div></div>
+  $('#profBody').innerHTML=`<div style="display:flex;align-items:center;gap:14px"><span class="av" style="width:64px;height:64px;font-size:32px">${esc(n[0].toUpperCase())}</span>
+    <div style="min-width:0"><div style="font:700 28px/1 var(--f-body);overflow:hidden;text-overflow:ellipsis">${esc(n)}</div><div style="font-size:14px;color:var(--dim)">Name comes from the games you play. Change it inside a game.</div></div></div>
     <div style="display:flex;gap:8px;margin:14px 0 8px;flex-wrap:wrap"><span class="pill pill-yellow" style="font-size:15px;min-height:30px">⭐ Level ${p.level|0}</span><span class="pill pill-yellow" style="font-size:15px;min-height:30px">🪙 ${p.coins|0} coins</span><span class="pill pill-blue" style="font-size:15px;min-height:30px">🎮 ${recent.length} recent</span></div>
     <div class="bar" style="--p:${pct}%"><i></i></div><div style="font-size:12px;color:var(--dim);margin-top:4px">XP ${pct}/100 · levels and coins are coming soon</div>`;
   openSheet('#mProf');tap(560);
@@ -520,32 +666,29 @@ function joinSetup(){
 }
 
 /* ---- events ---- */
-let lpTimer=0,lpFired=false,lpX=0,lpY=0;
 const content=$('#content');
-content.addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('.ib'))return;lpFired=false;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpTimer);
-  lpTimer=setTimeout(()=>{lpFired=true;openDetail(c.dataset.id)},480)});
-['pointerup','pointercancel','pointerleave'].forEach(t=>content.addEventListener(t,()=>clearTimeout(lpTimer)));
-content.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lpX)+Math.abs(e.clientY-lpY)>10)clearTimeout(lpTimer)});
-content.addEventListener('contextmenu',e=>{const c=e.target.closest('.card');if(c){e.preventDefault();openDetail(c.dataset.id)}});
 document.addEventListener('click',e=>{
   const t=e.target;
   const go=t.closest('a.go,[data-launch]');
   if(go){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
-    e.preventDefault();if(lpFired){lpFired=false;return}
-    const id=go.dataset.launch||go.closest('.card').dataset.id;launch(id,id+'/');return}
+    e.preventDefault();
+    if(go.dataset.launch){launch(go.dataset.launch,go.dataset.launch+'/')}else openDetail(go.closest('.card').dataset.id);return}
   const a=t.closest('[data-act]');if(!a)return;
   const card=a.closest('.card');const id=a.dataset.id||(card&&card.dataset.id);
-  switch(a.dataset.act){case'fav':toggleFav(id);break;case'info':openDetail(id);break;case'reset':filter='all';favOnly=false;$('#favBtn').setAttribute('aria-pressed',false);$('#favBtn').textContent='☆';query='';$('#q').value='';$('#searchBox').classList.remove('has');renderChips();render(true);break}
+  switch(a.dataset.act){case'info':openDetail(id);break;case'reset':filter='all';favOnly=false;query='';$('#q').value='';$('#searchBox').classList.remove('has');renderChips();render(true);break}
 });
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;tap(600);renderChips();render(true)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;filter=b.dataset.f;tap(600);renderChips();render(true)});
+$('#favNote').addEventListener('click',()=>{favOnly=false;tap(500);renderChips();render(true)});
 let qt=0;const qIn=$('#q');
 qIn.addEventListener('input',()=>{$('#searchBox').classList.toggle('has',!!qIn.value);clearTimeout(qt);qt=setTimeout(()=>{query=qIn.value.trim();render(true)},120)});
 $('#qClr').onclick=()=>{qIn.value='';query='';$('#searchBox').classList.remove('has');render(true);qIn.focus()};
-$('#favBtn').onclick=e=>{favOnly=!favOnly;const b=e.currentTarget;b.setAttribute('aria-pressed',favOnly);b.textContent=favOnly?'★':'☆';tap(600);render(true)};
-$('#setBtn').onclick=()=>{renderSettings();openSheet('#mSet');tap(560)};
-$('#profBtn').onclick=openProfile;
-$('#joinBtn').onclick=()=>{joinSetup();openSheet('#mJoin');tap(560)};
+$('#menuBtn').onclick=()=>{renderProfile();$('#mFavSub').textContent=favOnly?'Showing favourites. Tap to show all':(favs.length?favs.length+' pinned. Tap to filter':'Hold a game, then tap the star');openSheet('#mMenu');tap(560)};
+$('#mMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;closeSheet(true);
+  if(m==='fav'){favOnly=!favOnly;renderChips();render(true)}
+  else if(m==='join'){joinSetup();openSheet('#mJoin')}
+  else if(m==='set'){renderSettings();openSheet('#mSet')}
+  else if(m==='prof')openProfile()});
 
 /* ---- install: Android/desktop Chrome real prompt, iPhone help sheet ---- */
 (function(){
@@ -560,6 +703,7 @@ $('#joinBtn').onclick=()=>{joinSetup();openSheet('#mJoin');tap(560)};
   const arrow=$('#arrow'),steps=$('#steps');
   document.addEventListener('click',e=>{if(e.target.closest('#mInst [data-close]')||e.target.id==='mInst')arrow.style.display='none'});
   $('#installBtn').onclick=async()=>{
+    closeSheet(true);
     if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}
     const m=$('#mInst');
     if(ios){
@@ -580,7 +724,7 @@ $('#joinBtn').onclick=()=>{joinSetup();openSheet('#mJoin');tap(560)};
 /* ---- boot ---- */
 $('#newsList').innerHTML=NEWS.map(([b,t])=>`<li><b>${b}</b><span>${esc(t)}</span></li>`).join('');
 renderChips();renderCont();render(true);
-if(!store.get('ba_hint',false)){store.set('ba_hint',true);setTimeout(()=>toast('Tip: long-press any game for details',3200),1800)}
+if(!store.get('ba_hint',false)){store.set('ba_hint',true);setTimeout(()=>toast('Tap a game to see how to play',3200),1800)}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>render(false),200)});
 })();
 </script>
