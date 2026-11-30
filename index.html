@@ -49,7 +49,7 @@ button{font:inherit;color:inherit}
 .sticker{background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
 /* pills + badges */
 .pill{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:1px 9px;font:600 12px var(--f-body);line-height:1.2;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
-.pill-new{background:var(--pink);color:#fff;font-family:var(--f-head);font-weight:400;letter-spacing:.5px;animation:shine 3.4s ease-in-out infinite}
+.pill-new{background:var(--pink);color:#fff;font-family:var(--f-head);font-weight:400;letter-spacing:.5px}
 .pill-save{background:#dff7c4}.pill-ok{background:var(--green)}.pill-blue{background:#cdeeff}.pill-yellow{background:#fff0a8}
 @keyframes shine{0%,80%,100%{transform:none}88%{transform:rotate(-5deg) scale(1.1)}94%{transform:rotate(4deg) scale(1.1)}}
 /* chips / filter tabs */
@@ -61,7 +61,7 @@ button{font:inherit;color:inherit}
 .ba-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(29,27,58,.55);
   padding:max(12px,var(--safe-t)) max(12px,var(--safe-r)) max(12px,var(--safe-b)) max(12px,var(--safe-l))}
 .ba-modal.on{display:flex;animation:fade .18s ease both}
-.sheet{display:flex;flex-direction:column;width:min(540px,100%);max-height:100%;background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;animation:spring .38s var(--spring) both}
+.sheet{display:flex;flex-direction:column;width:min(540px,100%);max-height:100%;background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;animation:spring .38s var(--spring) both}
 .sheet-head{display:flex;align-items:center;gap:10px;padding:10px 12px 8px 18px;border-bottom:3px dashed rgba(29,27,58,.2)}
 .sheet-head h3{flex:1;margin:0;font:400 26px/1 var(--f-head)}
 .sheet-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 18px;-webkit-overflow-scrolling:touch}
@@ -106,7 +106,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 body{-webkit-user-select:none;user-select:none;transition:opacity .22s ease,transform .22s ease}
 input{-webkit-user-select:text;user-select:text}
 #sky{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#4db8ff 0%,#8ad6ff 55%,#d4f3ff 100%);z-index:0}
-#sky .cloud{position:absolute;left:0;width:150px;height:46px;background:#fff;border-radius:999px;opacity:.92;animation:drift 90s linear infinite;animation-delay:calc(var(--d)*-1s);top:var(--y)}
+#sky .cloud{position:absolute;left:0;width:150px;height:46px;background:#fff;border-radius:999px;opacity:.85;animation:drift 150s linear infinite;animation-delay:calc(var(--d)*-1s);top:var(--y)}
 #sky .cloud:before,#sky .cloud:after{content:'';position:absolute;background:#fff;border-radius:50%}
 #sky .cloud:before{width:70px;height:70px;left:22px;top:-32px}#sky .cloud:after{width:52px;height:52px;left:78px;top:-20px}
 @keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
@@ -132,31 +132,27 @@ body.leaving{opacity:0;transform:scale(.96)}
 .profile:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
 body.lefty .top .wrap{flex-direction:row-reverse}
 /* hero */
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center;padding:6px 0 14px}
-.brand{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-h1{margin:0;font:400 clamp(44px,7.4vw,92px)/.9 var(--f-head);color:var(--yellow);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);animation:bob 2.8s ease-in-out infinite}
+.hero{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:4px 0 12px}.hero .cont,.hero .welcome{flex:0 1 560px;min-width:0}
+.welcome{font-size:16px;color:var(--ink);background:rgba(255,255,255,.75);border:var(--bw) solid var(--ink);border-radius:var(--r);padding:8px 14px;line-height:1.3}
+.more{margin:14px 0 8px}.more summary{list-style:none;display:flex;width:max-content;margin:0 auto}.more summary::-webkit-details-marker{display:none}.more[open] summary{margin-bottom:12px}
+.favbtn[aria-pressed=true]{background:var(--yellow);color:#ff9a1f}
+.brand{display:flex;align-items:center;gap:10px}
+h1{margin:0;font:400 clamp(36px,4.6vw,64px)/.9 var(--f-head);color:var(--yellow);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);}
 h1 span{color:var(--pink)}
 @keyframes bob{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-5px)}}
-.tagline{font-size:16px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;padding:3px 14px;box-shadow:var(--sh-sm)}
-.mascots{display:flex;gap:clamp(8px,2vw,22px);align-items:flex-end;justify-content:center;height:calc(var(--bs) * 1.35);--bs:clamp(40px,6vw,72px)}
-.mb{width:var(--bs);height:calc(var(--bs)*.9);background:var(--bc);border:var(--bw) solid var(--ink);border-radius:50% 50% 44% 44%;position:relative;box-shadow:0 4px 0 var(--ink);transform-origin:50% 100%;animation:hop 1.9s var(--ease) infinite;animation-delay:var(--dl)}
-.mb:before,.mb:after{content:'';position:absolute;top:26%;width:26%;height:30%;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 62% 62%,var(--ink) 0 36%,#fff 40%)}
-.mb:before{left:20%}.mb:after{right:20%}
-.mb i{position:absolute;left:34%;right:34%;bottom:20%;height:14%;border-bottom:3px solid var(--ink);border-radius:0 0 50% 50%}
-@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1.06,.94)}15%{transform:translateY(0) scale(.94,1.08)}32%{transform:translateY(calc(var(--bs)*-.42)) scale(.96,1.06)}45%{transform:translateY(0) scale(1.08,.92)}}
 #installBtn{display:none}
-body.can-install #installBtn{display:inline-flex;animation:wig 3s ease-in-out infinite}
+body.can-install #installBtn{display:inline-flex}
 @keyframes wig{0%,86%,100%{transform:none}90%{transform:rotate(-4deg) scale(1.05)}95%{transform:rotate(4deg) scale(1.05)}}
 /* continue card */
-.cont{--tw:clamp(72px,11vw,120px);display:grid;grid-template-columns:var(--tw) minmax(0,1fr);gap:6px 14px;align-items:center;padding:14px;position:relative;overflow:hidden;animation:spring .55s var(--spring) both}
+.cont{--tw:clamp(64px,8vw,96px);display:grid;grid-template-columns:var(--tw) minmax(0,1fr);gap:6px 14px;align-items:center;padding:12px;position:relative;overflow:hidden;border-width:var(--bw);border-radius:var(--r);box-shadow:var(--sh)}
 .cont .tile{grid-row:span 2;width:var(--tw);aspect-ratio:1;border:4px solid var(--ink);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,6vw,66px);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:var(--sh-sm);position:relative;overflow:hidden}
-.cont .tile:before,.art:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 12deg,transparent 12deg 24deg)}
-.cont .tile b{position:relative;filter:drop-shadow(0 4px 0 rgba(29,27,58,.45));animation:float 3s ease-in-out infinite}
+.cont .tile:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 12deg,transparent 12deg 24deg)}
+.cont .tile b{position:relative;filter:drop-shadow(0 3px 0 rgba(29,27,58,.35))}
 .cont .lbl{font:400 14px var(--f-head);letter-spacing:.6px;color:var(--pink);text-transform:uppercase}
 .cont .nm{font:400 clamp(26px,3.6vw,38px)/1 var(--f-head)}
 .cont .ds{font-size:14px;color:var(--dim);line-height:1.25}
 .cont .act{grid-column:1/-1;min-width:0;padding-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cont .btn-xl{flex:1;animation:pulse 2.2s ease-in-out infinite}
+.cont .btn-xl{flex:1}
 @keyframes pulse{0%,100%{transform:none}50%{transform:scale(1.03)}}
 .cont .btn-xl:active{animation:none}
 .hint{font-size:13px;color:var(--dim);flex-basis:100%}
@@ -165,23 +161,19 @@ body.can-install #installBtn{display:inline-flex;animation:wig 3s ease-in-out in
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 calc(var(--pad)*-1);padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:none;scroll-snap-type:x proximity}
 .chips::-webkit-scrollbar{display:none}.chips .chip{scroll-snap-align:start}
 /* shelves */
-.shelf{margin:4px 0 14px}
-.shelf h2,.empty h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:400 clamp(22px,2.4vw,30px)/1 var(--f-head);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
-.shelf h2 .cnt{font:600 13px var(--f-body);-webkit-text-stroke:0;text-shadow:none;color:var(--ink)}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);gap:12px;overflow-x:auto;overflow-y:visible;padding:6px var(--pad) 14px;margin:0 calc(var(--pad)*-1);scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
-.rail::-webkit-scrollbar{display:none}.rail .card{scroll-snap-align:start}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));gap:14px;padding:6px 0 14px}
-.shelf.wrapgrid .rail{grid-auto-flow:row;grid-auto-columns:unset;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));overflow:visible;padding-left:0;padding-right:0;margin:0}
+.empty h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:400 clamp(22px,2.4vw,30px)/1 var(--f-head);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));gap:14px;padding:6px 2px 14px}
+.count{font-size:13px;color:var(--ink);opacity:.7;margin:0 0 6px}
 /* game card */
-.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;min-width:0;
-  animation:pop .55s var(--spring) both;animation-delay:calc(var(--i,0)*38ms);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;min-width:0;
+  animation:pop .4s var(--ease) both;animation-delay:calc(var(--i,0)*25ms);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
 .still .card{animation:none}
-@keyframes pop{from{transform:translateY(24px) scale(.82);opacity:0}}
-@media(hover:hover){.card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 13px 0 var(--ink)}}
-.card:active{transform:translateY(5px) scale(.97);box-shadow:0 3px 0 var(--ink)}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}}
+.card:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 var(--ink)}
 .card .go{position:absolute;inset:0;z-index:1;border-radius:inherit}
-.art{height:var(--ah);display:flex;align-items:center;justify-content:center;font-size:calc(var(--ah)*.56);border-bottom:4px solid var(--ink);position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
-.art .em{position:relative;filter:drop-shadow(0 4px 0 rgba(29,27,58,.5));animation:float 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.4s);line-height:1}
+.art{height:var(--ah);display:flex;align-items:center;justify-content:center;font-size:calc(var(--ah)*.56);border-bottom:var(--bw) solid var(--ink);position:relative;overflow:hidden;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),linear-gradient(160deg,var(--c1),var(--c2))}
+.art .em{position:relative;filter:drop-shadow(0 3px 0 rgba(29,27,58,.35));line-height:1}
 .ib{position:absolute;top:0;z-index:2;width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .ib span{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 17px/1 var(--f-head);box-shadow:0 2px 0 var(--ink);transition:transform .18s var(--spring),background .15s}
 .ib:active span{transform:scale(.85)}
@@ -189,8 +181,8 @@ body.can-install #installBtn{display:inline-flex;animation:wig 3s ease-in-out in
 .ib.star[aria-pressed=true] span{background:var(--yellow);color:var(--ink);transform:scale(1.08)}
 .ib.star span{color:#b8b3d6;font-size:18px}.ib.star[aria-pressed=true] span{color:#ff9a1f}
 .card .body{padding:8px 11px 11px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
-.card .name{font:400 21px/1.05 var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .desc{font-size:13px;line-height:1.25;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;min-height:2.5em}
+.card .name{font:400 20px/1.1 var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .desc{font-size:13px;line-height:1.25;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 .empty{padding:24px 0 12px;text-align:center}
 .empty .big{font-size:56px;animation:float 3s ease-in-out infinite}
@@ -225,7 +217,7 @@ body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
 .lbl2{font:400 15px var(--f-head);margin:12px 0 4px;color:var(--dim)}
 .recentrooms{display:flex;gap:6px;flex-wrap:wrap}
 /* ----- responsive ----- */
-@media(max-width:820px){.hero{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.profile .nm{display:none}.profile{padding:2px 3px}}
+@media(max-width:820px){.hero{flex-direction:column;align-items:stretch}.hero .cont,.hero .welcome{flex:none}.brand{justify-content:space-between}.lower{grid-template-columns:1fr}.profile .nm{display:none}.profile{padding:2px 3px}}
 @media(max-width:520px) and (orientation:portrait){.top .wrap{flex-wrap:wrap}.search{order:2;flex:1 0 100%}#joinBtn{flex:1}.top{padding-bottom:4px}}
 @media(orientation:portrait) and (max-width:600px){:root{--cw:152px;--ah:88px;--pad:14px}.dsheet .dgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.dsheet .dart{height:110px;font-size:64px;border-right:0;border-bottom:4px solid var(--ink)}}
 @media(max-height:480px) and (orientation:landscape){
@@ -233,7 +225,7 @@ body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
   .top{position:static;background:none;padding:6px 0 4px}
   .hero{display:flex;align-items:center;gap:10px;padding:0 0 4px}
   .brand{flex:none;flex-direction:row;gap:8px}.brand h1{font-size:30px;-webkit-text-stroke:2px var(--ink);text-shadow:0 3px 0 var(--ink);line-height:.95;text-align:left}
-  .mascots,.tagline,#installBtn .it{display:none}#installBtn{padding:0;width:44px;min-height:44px;font-size:22px}.cont{flex:1;min-width:0}
+  .hero{flex-direction:row;align-items:center;gap:10px;padding-bottom:4px}.brand{flex:none}.welcome{display:none}#installBtn .it{display:none}.card .tg,.count{display:none}#installBtn{padding:0;width:44px;min-height:44px;font-size:22px}.cont{flex:1;min-width:0}
   .cont{--tw:48px;grid-template-columns:var(--tw) minmax(0,1fr) auto;padding:6px 8px;gap:0 10px;border-width:3px;border-radius:18px;box-shadow:var(--sh-sm)}
   .cont .tile{border-width:3px;border-radius:12px;font-size:26px;grid-row:1}
   .cont .lbl{font-size:12px}.cont .nm{font-size:20px}.cont .ds,.cont .hint{display:none}
@@ -241,12 +233,11 @@ body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
   .cont .act .btn-icon{display:none}
   .card .desc{display:none}.card .body{padding:5px 8px 8px}.card .name{font-size:17px}.card .meta{margin-top:2px}
   .lower{grid-template-columns:1fr 1fr}.chips{padding-bottom:4px}
-  .shelf h2{font-size:20px;margin-bottom:2px}.shelf{margin:0 0 8px}
   .sheet-head h3{font-size:22px}.sheet-body{padding:8px 14px}
   .dsheet .dart{font-size:64px}.dsheet .dgrid{grid-template-columns:150px 1fr}.dsheet .dd{font-size:15px}.dsheet ul{font-size:15px;line-height:1.35}
   .sheet-foot{padding:8px 12px 10px}
 }
-@media(min-width:1000px) and (min-height:600px){:root{--cw:196px;--ah:112px;--pad:28px}.shelf.wrapgrid .rail{gap:16px}}
+@media(min-width:1000px) and (min-height:600px){:root{--cw:196px;--ah:112px;--pad:28px}}
 @media(min-width:1600px){:root{--cw:226px;--ah:128px}}
 @media(max-width:360px){.card .desc{display:none}}
 </style>
@@ -257,6 +248,7 @@ body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
 <div id="app">
   <header class="top"><div class="wrap">
     <div class="search" id="searchBox"><span class="mag" aria-hidden="true">🔍</span><input class="field" id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off" enterkeyhint="search" maxlength="40"><button class="clr" id="qClr" aria-label="Clear search">✕</button></div>
+    <button class="btn btn-white btn-icon favbtn" id="favBtn" aria-pressed="false" aria-label="Show favourites only">☆</button>
     <button class="btn btn-blue btn-sm" id="joinBtn" aria-haspopup="dialog">🔗 <span class="jt">Join</span></button>
     <button class="profile" id="profBtn" aria-haspopup="dialog" aria-label="Profile"><span class="av" id="av">P</span><span class="nm" id="pname">Player</span></button>
     <button class="btn btn-white btn-icon" id="setBtn" aria-haspopup="dialog" aria-label="Settings">⚙️</button>
@@ -266,18 +258,15 @@ body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
     <section class="hero">
       <div class="brand">
         <h1>BLOB<span> ARCADE</span></h1>
-        <div class="mascots" aria-hidden="true">
-          <div class="mb" style="--bc:#4cc9ff;--dl:0s"><i></i></div><div class="mb" style="--bc:#ff6fb5;--dl:.25s"><i></i></div><div class="mb" style="--bc:#8be04e;--dl:.5s"><i></i></div><div class="mb" style="--bc:#ffa23f;--dl:.75s"><i></i></div>
-        </div>
-        <div class="tagline" id="tagline">31 games · play with friends on any phone</div>
-        <button class="btn btn-pink" id="installBtn">📲 <span class="it">ADD TO HOME SCREEN</span></button>
+        <button class="btn btn-pink btn-sm" id="installBtn">📲 <span class="it">ADD TO HOME SCREEN</span></button>
       </div>
-      <div class="cont sticker" id="cont"></div>
+      <div id="cont"></div>
     </section>
 
     <nav class="chips" id="chips" role="tablist" aria-label="Game categories"></nav>
     <div id="content"></div>
 
+    <details class="more"><summary class="btn btn-white btn-sm">More ▾</summary>
     <div class="lower">
       <section class="news sticker"><h2>📰 What's new</h2><ul id="newsList"></ul></section>
       <section class="tipbox sticker"><h2>💡 Tips</h2><div>Long-press (or tap <b>i</b>) on any game for how to play. Tap <b>★</b> to pin favourites. Use <b>Join</b> when a friend sends you a code.</div></section>
@@ -286,7 +275,7 @@ body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
       Blob Arcade · made for friends, no ads, no accounts<br>
       Fonts: Lilita One &amp; Fredoka (Google Fonts) · Multiplayer by PeerJS · 3D games by three.js<br>
       Tip: Share → Add to Home Screen for a full-screen app
-    </div>
+    </div></details>
   </main>
 </div>
 
@@ -358,10 +347,7 @@ const GAMES=[
 {id:'cleaning',name:'Blob Cleaning',emoji:'🧽',c:['#5ec8e8','#45b0e0'],tags:['sim','coop'],players:'1–4',desc:'Power-wash muddy cars, graffiti and haunted houses until they sparkle.',how:['Power-wash muddy cars, graffiti and haunted houses until they sparkle.','Work in sweeps so you do not miss any spot.'],long:true,isNew:true,sv:'^cl_slot_'}
 ];
 const TAGS={quick:'⚡ Quick',coop:'🤝 Co-op',versus:'⚔️ Versus',adventure:'🧭 Adventure',sim:'🏗️ Sim / Tycoon'};
-const CHIPS=[['all','🎮 All'],['quick','⚡ Quick'],['coop','🤝 Co-op'],['versus','⚔️ Versus'],['long','💾 Long (saves)'],['sim','🏗️ Sims & Tycoons'],['new','🆕 New'],['fav','★ Favourites']];
-const SHELVES=[
- ['⭐ Featured',g=>g.feat],['⚡ Quick Party',g=>g.tags.includes('quick')],['🤝 Co-op Adventures',g=>g.tags.includes('coop')],
- ['🏆 Competitive',g=>g.tags.includes('versus')],['💾 Long Games (saves)',g=>g.long],['🏗️ Sims & Tycoons',g=>g.tags.includes('sim')],['🆕 New',g=>g.isNew]];
+const CHIPS=[['all','All'],['quick','⚡ Quick'],['coop','🤝 Co-op'],['versus','⚔️ Versus'],['long','💾 Long'],['sim','🏗️ Sims']];
 const NEWS=[['NEW','Hub redesign: search, favourites, filters, game details and settings.'],['NEW','Join a friend: pick the game, type the code, go.'],['31','31 games now. New: Smash, Wobble, Supermarket, Mining, Cleaning.'],['TIP','Saves stay on your device. Look for the saved badge.']];
 const NAME_KEYS=['gt_name','bk_name','bf_name','dd_name','mr_name','mn_name','hb_name','dg_name','cq_name','cl_name','bs_name','bp_name'];
 </script>
@@ -401,7 +387,7 @@ applySettings();
 const byId=Object.fromEntries(GAMES.map(g=>[g.id,g]));
 let favs=store.get('ba_favs',[]).filter(id=>byId[id]);
 let recent=store.get('ba_recent',[]).filter(r=>r&&byId[r.id]);
-let filter='all',query='',saveKeys=[],firstRender=true;
+let filter='all',favOnly=false,query='',saveKeys=[],firstRender=true;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grad=g=>`--c1:${g.c[0]};--c2:${g.c[1]}`;
 const hasSave=g=>!!g.sv&&saveKeys.some(k=>new RegExp(g.sv).test(k));
@@ -415,55 +401,44 @@ function renderProfile(){const n=playerName();$('#pname').textContent=n;$('#av')
 /* ---- card ---- */
 function card(g,i){
   const sv=hasSave(g);
-  return `<div class="card" data-id="${g.id}" style="${grad(g)};--i:${Math.min(i,11)}">
+  const tag=sv?'<span class="pill pill-ok tg" title="Save found on this device">💾 Saved ✓</span>':`<span class="pill tg">${TAGS[g.tags[0]]}</span>`;
+  return `<div class="card" data-id="${g.id}" style="${grad(g)};--i:${Math.min(i,12)}">
     <a class="go" href="${g.id}/" aria-label="Play ${esc(g.name)}"></a>
     <div class="art"><b class="em" aria-hidden="true">${g.emoji}</b>
       <button class="ib star" data-act="fav" aria-pressed="${isFav(g.id)}" aria-label="Favourite ${esc(g.name)}"><span>★</span></button>
       <button class="ib info" data-act="info" aria-label="Details for ${esc(g.name)}"><span>i</span></button></div>
     <div class="body"><div class="name">${esc(g.name)}</div><div class="desc">${esc(g.desc)}</div>
-      <div class="meta"><span class="pill pill-blue">👥 ${esc(g.players)}</span>${g.isNew?'<span class="pill pill-new">NEW</span>':''}${g.long?`<span class="pill pill-save${sv?' pill-ok':''}" title="${sv?'Save found on this device':'Saves progress'}">💾${sv?' Saved ✓':' Saves'}</span>`:''}</div></div>
+      <div class="meta"><span class="pill pill-blue">👥 ${esc(g.players)}</span>${tag}</div></div>
   </div>`;
 }
-const shelf=(title,list,cls='')=>`<section class="shelf${cls}"><h2>${title}<span class="cnt pill">${list.length}</span></h2><div class="rail">${list.map(card).join('')}</div></section>`;
 function matches(g){
+  if(favOnly&&!isFav(g.id))return false;
   if(query){const q=query.toLowerCase();const hay=(g.name+' '+g.desc+' '+g.tags.map(t=>TAGS[t]).join(' ')+' '+(g.long?'saves long':'')+(g.isNew?' new':'')).toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
-  switch(filter){case'quick':case'coop':case'versus':case'sim':return g.tags.includes(filter);case'long':return g.long;case'new':return g.isNew;case'fav':return isFav(g.id)}
+  switch(filter){case'quick':case'coop':case'versus':case'sim':return g.tags.includes(filter);case'long':return g.long}
   return true;
 }
 function render(animate){
   readKeys();renderProfile();
   const c=$('#content');c.classList.toggle('still',!animate);
-  const list=GAMES.filter(matches);let html='';
-  const wide=matchMedia('(min-width:1000px) and (min-height:600px)').matches;
-  if(filter==='all'&&!query){
-    const recs=recent.map(r=>byId[r.id]);
-    if(recs.length)html+=shelf('🕒 Recently played',recs);
-    const fv=favs.map(id=>byId[id]);
-    if(fv.length)html+=shelf('★ Your favourites',fv);
-    for(const[t,f]of SHELVES)html+=shelf(t,GAMES.filter(f));
-  }else if(list.length){
-    const t=(CHIPS.find(c=>c[0]===filter)||[])[1]||'';
-    html+=`<section class="shelf"><h2>${query?'🔍 Results':esc(t)}<span class="cnt pill">${list.length}</span></h2><div class="grid">${list.map(card).join('')}</div></section>`;
+  const list=GAMES.filter(matches);
+  if(list.length){
+    c.innerHTML=`<div class="count">${list.length} game${list.length>1?'s':''}${favOnly?' · favourites':''}</div><div class="grid">${list.map(card).join('')}</div>`;
   }else{
-    const fav=filter==='fav'&&!query;
-    html+=`<div class="empty"><div class="big">${fav?'⭐':'🫧'}</div><h2>${fav?'No favourites yet':'No games found'}</h2><p>${fav?'Tap the ★ on a game card to pin it here.':'Try a different word, or clear the search and filters.'}</p><button class="btn" data-act="reset">Show all games</button></div>`;
+    c.innerHTML=`<div class="empty"><div class="big">${favOnly?'⭐':'🫧'}</div><h2>${favOnly?'No favourites yet':'No games found'}</h2><p>${favOnly?'Tap the ★ on a game card to pin it here.':'Try a different word, or clear the search and filters.'}</p><button class="btn" data-act="reset">Show all games</button></div>`;
   }
-  c.innerHTML=html;
-  if(wide)$$('.shelf',c).forEach(s=>s.classList.add('wrapgrid'));
 }
 function renderChips(){$('#chips').innerHTML=CHIPS.map(([k,l])=>`<button class="chip" role="tab" data-f="${k}" aria-selected="${k===filter}">${l}</button>`).join('')}
 
 /* ---- continue / hero card ---- */
 function renderCont(){
-  const el=$('#cont');const last=recent[0]&&byId[recent[0].id];const g=last||byId.brawl;
-  const sv=hasSave(g);
-  el.style.cssText=grad(g);
+  const el=$('#cont');const last=recent[0]&&byId[recent[0].id];
+  if(!last){el.className='welcome';el.removeAttribute('style');el.textContent='Welcome! Pick a game and play with friends. Long-press a card for details.';return}
+  const g=last,sv=hasSave(g);
+  el.className='cont sticker';el.style.cssText=grad(g);
   el.innerHTML=`<div class="tile" aria-hidden="true"><b>${g.emoji}</b></div>
-    <div><div class="lbl">${last?(sv?'Continue where you left off':'Jump back in'):'Start here'}</div><div class="nm">${esc(g.name)}</div></div>
+    <div><div class="lbl">${sv?'Continue':'Jump back in'}</div><div class="nm">${esc(g.name)}</div></div>
     <div class="ds" style="grid-column:2">${esc(g.desc)}</div>
-    <div class="act"><a class="btn btn-xl btn-green" data-launch="${g.id}" href="${g.id}/">▶ ${last?(sv?'CONTINUE':'PLAY'):'PLAY'}</a>
-      <button class="btn btn-white btn-icon" data-act="info" data-id="${g.id}" aria-label="Details for ${esc(g.name)}">i</button></div>
-    ${last?'':'<div class="hint">👆 Tap PLAY to start, or pick any game below. Long-press a card for details.</div>'}`;
+    <div class="act"><a class="btn btn-xl btn-green" data-launch="${g.id}" href="${g.id}/">▶ ${sv?'CONTINUE':'PLAY'}</a></div>`;
 }
 
 /* ---- launch ---- */
@@ -482,7 +457,7 @@ function toggleFav(id){
   tap(on?880:440);toast(on?`★ ${byId[id].name} added to favourites`:`${byId[id].name} removed from favourites`,1600);
   $$(`.card[data-id="${id}"] .star`).forEach(b=>b.setAttribute('aria-pressed',on));
   const d=$('#dFav');if(d&&d.dataset.id===id)updateDetFav();
-  if(filter==='fav'||(filter==='all'&&!query))render(false);
+  if(favOnly)render(false);
 }
 
 /* ---- detail sheet ---- */
@@ -561,12 +536,13 @@ document.addEventListener('click',e=>{
     const id=go.dataset.launch||go.closest('.card').dataset.id;launch(id,id+'/');return}
   const a=t.closest('[data-act]');if(!a)return;
   const card=a.closest('.card');const id=a.dataset.id||(card&&card.dataset.id);
-  switch(a.dataset.act){case'fav':toggleFav(id);break;case'info':openDetail(id);break;case'reset':filter='all';query='';$('#q').value='';$('#searchBox').classList.remove('has');renderChips();render(true);break}
+  switch(a.dataset.act){case'fav':toggleFav(id);break;case'info':openDetail(id);break;case'reset':filter='all';favOnly=false;$('#favBtn').setAttribute('aria-pressed',false);$('#favBtn').textContent='☆';query='';$('#q').value='';$('#searchBox').classList.remove('has');renderChips();render(true);break}
 });
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;tap(600);renderChips();render(true)});
 let qt=0;const qIn=$('#q');
 qIn.addEventListener('input',()=>{$('#searchBox').classList.toggle('has',!!qIn.value);clearTimeout(qt);qt=setTimeout(()=>{query=qIn.value.trim();render(true)},120)});
 $('#qClr').onclick=()=>{qIn.value='';query='';$('#searchBox').classList.remove('has');render(true);qIn.focus()};
+$('#favBtn').onclick=e=>{favOnly=!favOnly;const b=e.currentTarget;b.setAttribute('aria-pressed',favOnly);b.textContent=favOnly?'★':'☆';tap(600);render(true)};
 $('#setBtn').onclick=()=>{renderSettings();openSheet('#mSet');tap(560)};
 $('#profBtn').onclick=openProfile;
 $('#joinBtn').onclick=()=>{joinSetup();openSheet('#mJoin');tap(560)};
@@ -602,7 +578,6 @@ $('#joinBtn').onclick=()=>{joinSetup();openSheet('#mJoin');tap(560)};
 })();
 
 /* ---- boot ---- */
-$('#tagline').textContent=GAMES.length+' games · play with friends on any phone';
 $('#newsList').innerHTML=NEWS.map(([b,t])=>`<li><b>${b}</b><span>${esc(t)}</span></li>`).join('');
 renderChips();renderCont();render(true);
 if(!store.get('ba_hint',false)){store.set('ba_hint',true);setTimeout(()=>toast('Tip: long-press any game for details',3200),1800)}
