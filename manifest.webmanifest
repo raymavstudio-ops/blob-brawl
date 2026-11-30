@@ -1,7 +1,7 @@
 {
   "name": "Blob Arcade",
   "short_name": "Blob Arcade",
-  "description": "Cartoon party games for friends: brawl, race, catch critters and sumo.",
+  "description": "31 cartoon games for friends: brawl, race, build, explore and more.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

@@ -19,234 +19,559 @@
 if(/^#[A-Za-z]{4}$/.test(location.hash))location.replace('brawl/'+location.hash.toUpperCase());
 </script>
 <style>
-:root{--ink:#1d1b3a;--card:#fffdf6;--dim:#5d5a80;--yellow:#ffd23f;--pink:#ff6fb5;--blue:#4cc9ff;--green:#8be04e;--orange:#ffa23f}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:linear-gradient(#5ec2ff,#c9f0ff);color:var(--ink);font-family:'Fredoka',system-ui,sans-serif;font-weight:600;overflow:hidden;position:fixed;inset:0;width:100%}
-#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
-#ui{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2vh;
-  padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-h1{font-family:'Lilita One',Impact,sans-serif;font-weight:400;margin:0;font-size:clamp(40px,9vw,84px);line-height:.9;text-align:center;color:var(--yellow);
-  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);animation:bob 2.6s ease-in-out infinite}
+/* ===================== BLOB ARCADE UI KIT (see docs/UI_KIT.md) ===================== */
+/*KIT:CSS:START*/
+:root{
+  /* tokens */
+  --ink:#1d1b3a;--card:#fffdf6;--dim:#5d5a80;--bg:#5ec2ff;
+  --yellow:#ffd23f;--pink:#ff6fb5;--blue:#4cc9ff;--green:#86cf72;--orange:#ffa23f;--purple:#b98cff;--red:#ff6b6b;
+  --bw:3px;--r-sm:12px;--r:18px;--r-lg:26px;
+  --sh:0 5px 0 var(--ink);--sh-lg:0 8px 0 var(--ink);--sh-sm:0 3px 0 var(--ink);
+  --spring:cubic-bezier(.3,1.6,.5,1);--ease:cubic-bezier(.2,.8,.2,1);
+  --f-head:'Lilita One',Impact,sans-serif;--f-body:'Fredoka',system-ui,sans-serif;
+  --safe-t:env(safe-area-inset-top,0px);--safe-r:env(safe-area-inset-right,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+/* buttons: sticker look, pressed = sink 4px */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;font:400 18px var(--f-head);color:var(--ink);background:var(--yellow);
+  border:var(--bw) solid var(--ink);border-radius:var(--r-sm);box-shadow:var(--sh);cursor:pointer;text-decoration:none;user-select:none;-webkit-user-select:none;
+  transition:transform .14s var(--ease),box-shadow .14s var(--ease),filter .14s}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink);filter:brightness(1.05)}}
+.btn:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 var(--ink);filter:none}
+.btn:focus-visible,.chip:focus-visible,.ib:focus-visible,.tab:focus-visible,.row:focus-visible,.go:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.btn-pink{background:var(--pink);color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.btn-blue{background:var(--blue)}.btn-green{background:var(--green)}.btn-white{background:#fff}
+.btn-sm{min-height:44px;padding:4px 14px;font-size:16px}
+.btn-xl{min-height:60px;padding:10px 30px;font-size:28px;border-radius:var(--r);box-shadow:var(--sh-lg)}
+.btn-icon{width:44px;padding:0;font-size:22px}
+/* sticker card */
+.sticker{background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg)}
+/* pills + badges */
+.pill{display:inline-flex;align-items:center;gap:4px;min-height:22px;padding:1px 9px;font:600 12px var(--f-body);line-height:1.2;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
+.pill-new{background:var(--pink);color:#fff;font-family:var(--f-head);font-weight:400;letter-spacing:.5px;animation:shine 3.4s ease-in-out infinite}
+.pill-save{background:#dff7c4}.pill-ok{background:var(--green)}.pill-blue{background:#cdeeff}.pill-yellow{background:#fff0a8}
+@keyframes shine{0%,80%,100%{transform:none}88%{transform:rotate(-5deg) scale(1.1)}94%{transform:rotate(4deg) scale(1.1)}}
+/* chips / filter tabs */
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 16px;font:400 17px var(--f-head);color:var(--ink);background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);cursor:pointer;flex:none;
+  transition:transform .14s var(--spring),background .14s,box-shadow .14s}
+.chip:active{transform:translateY(3px) scale(.96);box-shadow:0 0 0 var(--ink)}
+.chip[aria-selected=true]{background:var(--yellow);transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+/* modal / sheet */
+.ba-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(29,27,58,.55);
+  padding:max(12px,var(--safe-t)) max(12px,var(--safe-r)) max(12px,var(--safe-b)) max(12px,var(--safe-l))}
+.ba-modal.on{display:flex;animation:fade .18s ease both}
+.sheet{display:flex;flex-direction:column;width:min(540px,100%);max-height:100%;background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;animation:spring .38s var(--spring) both}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:10px 12px 8px 18px;border-bottom:3px dashed rgba(29,27,58,.2)}
+.sheet-head h3{flex:1;margin:0;font:400 26px/1 var(--f-head)}
+.sheet-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 18px;-webkit-overflow-scrolling:touch}
+.sheet-foot{display:flex;gap:10px;align-items:center;justify-content:flex-end;padding:10px 14px 14px;border-top:3px dashed rgba(29,27,58,.2)}
+@keyframes fade{from{opacity:0}}
+@keyframes spring{from{transform:scale(.86) translateY(24px);opacity:0}}
+@keyframes slideup{from{transform:translateY(60%);opacity:0}}
+@media(max-width:600px) and (orientation:portrait){.ba-modal{align-items:flex-end}.sheet{border-bottom-left-radius:0;border-bottom-right-radius:0;animation-name:slideup;animation-timing-function:var(--ease)}}
+/* tabs (underline = sticker tabs) */
+.tabs{display:flex;gap:6px}.tab{flex:1;min-height:44px;font:400 17px var(--f-head);background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);cursor:pointer;color:var(--dim);transition:background .14s,transform .14s var(--spring)}
+.tab[aria-selected=true]{background:var(--blue);color:var(--ink);transform:translateY(-2px);box-shadow:0 4px 0 var(--ink)}
+.tabpanel[hidden]{display:none}
+/* progress / xp bar */
+.bar{height:16px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(var(--green),#6bc93a);border-right:3px solid var(--ink);border-radius:0 999px 999px 0;transition:width .5s var(--ease)}
+/* toasts */
+#toasts{position:fixed;left:0;right:0;bottom:max(14px,var(--safe-b));z-index:90;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{max-width:min(92vw,420px);padding:10px 18px;font:600 15px var(--f-body);color:var(--ink);background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);animation:toast .35s var(--spring) both}
+.toast.out{animation:toastout .25s ease both}
+@keyframes toast{from{transform:translateY(30px) scale(.9);opacity:0}}
+@keyframes toastout{to{transform:translateY(20px);opacity:0}}
+/* switch rows + segmented control */
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 2px;background:none;border:0;border-bottom:2px dashed rgba(29,27,58,.15);text-align:left;cursor:pointer;font:600 16px var(--f-body)}
+.row b{display:block;font:400 19px/1.1 var(--f-head)}.row small{display:block;font-size:13px;color:var(--dim);font-weight:500}
+.row>span:first-child{flex:1}
+.sw{flex:none;width:58px;height:34px;border:var(--bw) solid var(--ink);border-radius:999px;background:#d9d6ee;position:relative;transition:background .18s}
+.sw:after{content:'';position:absolute;left:2px;top:2px;width:24px;height:24px;border:var(--bw) solid var(--ink);border-radius:50%;background:#fff;transition:transform .22s var(--spring)}
+[aria-checked=true] .sw{background:var(--green)}[aria-checked=true] .sw:after{transform:translateX(24px)}
+.seg{display:flex;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);overflow:hidden;background:#fff;flex:none}
+.seg button{min-height:44px;min-width:56px;padding:0 10px;border:0;background:none;font:400 16px var(--f-head);cursor:pointer;color:var(--dim)}
+.seg button+button{border-left:var(--bw) solid var(--ink)}.seg button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+/* inputs */
+.field{min-height:44px;width:100%;padding:6px 14px;font:600 17px var(--f-body);color:var(--ink);background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);box-shadow:inset 0 3px 0 rgba(29,27,58,.1)}
+/* reduced motion + quality */
+body.rm *,body.rm *:before,body.rm *:after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/*KIT:CSS:END*/
+
+/* ===================== HUB LAYOUT ===================== */
+:root{--cw:168px;--ah:94px;--pad:16px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-weight:600;overflow:hidden;position:fixed;inset:0;width:100%}
+body{-webkit-user-select:none;user-select:none;transition:opacity .22s ease,transform .22s ease}
+input{-webkit-user-select:text;user-select:text}
+#sky{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#4db8ff 0%,#8ad6ff 55%,#d4f3ff 100%);z-index:0}
+#sky .cloud{position:absolute;left:0;width:150px;height:46px;background:#fff;border-radius:999px;opacity:.92;animation:drift 90s linear infinite;animation-delay:calc(var(--d)*-1s);top:var(--y)}
+#sky .cloud:before,#sky .cloud:after{content:'';position:absolute;background:#fff;border-radius:50%}
+#sky .cloud:before{width:70px;height:70px;left:22px;top:-32px}#sky .cloud:after{width:52px;height:52px;left:78px;top:-20px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+#sky .hill{position:absolute;left:-15%;right:-15%;bottom:-26vh;height:46vh;background:#7cc47e;border-top:4px solid var(--ink);border-radius:50%}
+#sky .hill.h2{left:30%;right:-40%;bottom:-30vh;background:#68b36d}
+body.q-low #sky .cloud{display:none}
+body.q-low *{animation-duration:0s!important}
+body.leaving{opacity:0;transform:scale(.96)}
+#app{position:fixed;inset:0;z-index:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth;
+  padding:var(--safe-t) var(--safe-r) max(20px,var(--safe-b)) var(--safe-l)}
+.wrap{width:100%;max-width:1500px;margin:0 auto;padding:0 var(--pad)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;padding:max(10px,0px) 0 8px;background:linear-gradient(rgba(94,194,255,.96) 70%,rgba(94,194,255,0))}
+.top .wrap{display:flex;align-items:center;gap:8px}
+.search{flex:1;min-width:0;position:relative}
+.search .field{padding-left:42px;padding-right:44px;border-radius:999px;box-shadow:var(--sh-sm)}
+.search .mag{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+.search .clr{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;display:none}
+.search.has .clr{display:block}
+.profile{display:flex;align-items:center;gap:8px;min-height:44px;padding:2px 14px 2px 3px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;box-shadow:var(--sh-sm);cursor:pointer;font:400 16px var(--f-head);max-width:200px}
+.profile .av{width:36px;height:36px;flex:none;border:var(--bw) solid var(--ink);border-radius:50%;background:var(--pink);display:flex;align-items:center;justify-content:center;font:400 18px var(--f-head);color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
+.profile .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+body.lefty .top .wrap{flex-direction:row-reverse}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center;padding:6px 0 14px}
+.brand{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+h1{margin:0;font:400 clamp(44px,7.4vw,92px)/.9 var(--f-head);color:var(--yellow);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);animation:bob 2.8s ease-in-out infinite}
 h1 span{color:var(--pink)}
-@keyframes bob{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-6px)}}
-#ui>:first-child{margin-top:auto}#ui>:last-child{margin-bottom:auto}
-.tag{font-size:15px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 14px;box-shadow:0 4px 0 var(--ink);margin-top:-2px}
-.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px;width:min(1100px,100%);flex:none}
-.game{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);overflow:hidden;
-  transition:transform .12s,box-shadow .12s;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;min-height:48px}
-.game:nth-child(2){animation-delay:0.03s}.game:nth-child(3){animation-delay:0.06s}.game:nth-child(4){animation-delay:0.09s}.game:nth-child(5){animation-delay:0.12s}.game:nth-child(6){animation-delay:0.15s}.game:nth-child(7){animation-delay:0.18s}.game:nth-child(8){animation-delay:0.21s}.game:nth-child(9){animation-delay:0.24s}.game:nth-child(10){animation-delay:0.27s}.game:nth-child(11){animation-delay:0.30s}.game:nth-child(12){animation-delay:0.33s}.game:nth-child(13){animation-delay:0.36s}.game:nth-child(14){animation-delay:0.39s}.game:nth-child(15){animation-delay:0.42s}.game:nth-child(16){animation-delay:0.45s}
-@keyframes pop{from{transform:scale(.8) translateY(20px);opacity:0}to{transform:none;opacity:1}}
-.game:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 0 var(--ink)}
-.game:active{transform:translateY(5px);box-shadow:0 3px 0 var(--ink)}
-.art{height:clamp(64px,13vh,110px);display:flex;align-items:center;justify-content:center;font-size:clamp(36px,7vh,60px);border-bottom:4px solid var(--ink);position:relative;overflow:hidden}
-.art:before{content:'';position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 15deg,transparent 15deg 30deg);animation:spin 18s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.art b{position:relative;filter:drop-shadow(0 4px 0 rgba(29,27,58,.55))}
-.info{padding:9px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
-.name{font-family:'Lilita One',sans-serif;font-size:22px;line-height:1}
-.desc{font-size:13px;color:var(--dim);line-height:1.25;flex:1}
-.meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--dim)}
-.play{font-family:'Lilita One',sans-serif;font-size:16px;color:var(--ink);background:var(--yellow);border:3px solid var(--ink);border-radius:12px;padding:3px 12px;box-shadow:0 3px 0 var(--ink)}
-.new{position:absolute;top:8px;right:-30px;transform:rotate(35deg);background:var(--pink);color:#fff;font:400 13px 'Lilita One',sans-serif;padding:2px 34px;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);z-index:2}
-.install{display:none;font:400 18px 'Lilita One',sans-serif;color:#fff;-webkit-text-stroke:1px var(--ink);paint-order:stroke fill;background:var(--pink);border:3px solid var(--ink);border-radius:999px;padding:8px 20px;min-height:48px;box-shadow:0 5px 0 var(--ink);cursor:pointer;animation:wig 3s ease-in-out infinite}
-.install:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+@keyframes bob{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-5px)}}
+.tagline{font-size:16px;background:#fff;border:var(--bw) solid var(--ink);border-radius:999px;padding:3px 14px;box-shadow:var(--sh-sm)}
+.mascots{display:flex;gap:clamp(8px,2vw,22px);align-items:flex-end;justify-content:center;height:calc(var(--bs) * 1.35);--bs:clamp(40px,6vw,72px)}
+.mb{width:var(--bs);height:calc(var(--bs)*.9);background:var(--bc);border:var(--bw) solid var(--ink);border-radius:50% 50% 44% 44%;position:relative;box-shadow:0 4px 0 var(--ink);transform-origin:50% 100%;animation:hop 1.9s var(--ease) infinite;animation-delay:var(--dl)}
+.mb:before,.mb:after{content:'';position:absolute;top:26%;width:26%;height:30%;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 62% 62%,var(--ink) 0 36%,#fff 40%)}
+.mb:before{left:20%}.mb:after{right:20%}
+.mb i{position:absolute;left:34%;right:34%;bottom:20%;height:14%;border-bottom:3px solid var(--ink);border-radius:0 0 50% 50%}
+@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1.06,.94)}15%{transform:translateY(0) scale(.94,1.08)}32%{transform:translateY(calc(var(--bs)*-.42)) scale(.96,1.06)}45%{transform:translateY(0) scale(1.08,.92)}}
+#installBtn{display:none}
+body.can-install #installBtn{display:inline-flex;animation:wig 3s ease-in-out infinite}
 @keyframes wig{0%,86%,100%{transform:none}90%{transform:rotate(-4deg) scale(1.05)}95%{transform:rotate(4deg) scale(1.05)}}
-body.can-install .install{display:block}body.can-install .tag,body.can-install .foot{display:none}
-#sheet{position:fixed;inset:0;z-index:10;background:rgba(29,27,58,.55);display:none;align-items:flex-end;justify-content:center;padding:16px}
-#sheet.on{display:flex}
-#sheet .box{background:var(--card);border:4px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 var(--ink);padding:16px 18px;width:min(420px,100%);max-height:100%;overflow:auto}
-#sheet h3{font:400 26px 'Lilita One',sans-serif;margin:0 0 8px;text-align:center;color:var(--yellow);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill}
-#sheet ol{margin:0;padding-left:24px;font-size:16px;line-height:1.5}
-#sheet .ic{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:8px;background:#fff;vertical-align:middle;font-size:16px}
-#sheet .ok{display:block;width:100%;margin-top:12px;font:400 19px 'Lilita One',sans-serif;background:var(--yellow);border:3px solid var(--ink);border-radius:14px;padding:10px;min-height:48px;box-shadow:0 4px 0 var(--ink);color:var(--ink);cursor:pointer}
-#arrow{position:fixed;left:50%;bottom:max(6px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:44px;z-index:11;display:none;animation:dn 1s ease-in-out infinite;filter:drop-shadow(0 3px 0 var(--ink))}
-@keyframes dn{50%{transform:translateX(-50%) translateY(10px)}}
-@media (max-height:500px){#sheet{align-items:center}#sheet ol{font-size:14px;line-height:1.35}#sheet h3{font-size:22px;margin-bottom:4px}#sheet .box{padding:10px 16px}#sheet .ok{margin-top:8px;padding:6px}}
-.foot{font-size:13px;color:var(--ink);opacity:.75;text-align:center}
-@media (max-height:500px) and (orientation:landscape){
-  #ui{gap:8px}h1{font-size:40px}.tag{font-size:12px;padding:2px 10px}
-  .art{height:62px;font-size:36px}.info{padding:5px 8px 7px}.name{font-size:16px}.desc{display:none}.foot{display:none}
-  .games,.games[class]{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:9px}.meta{margin-top:4px}.play{font-size:13px;padding:1px 8px}.new{font-size:10px;top:5px}}
-@media (max-width:760px) and (orientation:landscape){.games{gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}.name{font-size:16px}.info{padding:6px 8px 8px}.play{font-size:14px;padding:2px 8px}.new{font-size:11px}}
-@media (orientation:portrait){.games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-@media (orientation:landscape) and (min-width:761px) and (max-width:1000px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:360px){.desc{display:none}}
+/* continue card */
+.cont{--tw:clamp(72px,11vw,120px);display:grid;grid-template-columns:var(--tw) minmax(0,1fr);gap:6px 14px;align-items:center;padding:14px;position:relative;overflow:hidden;animation:spring .55s var(--spring) both}
+.cont .tile{grid-row:span 2;width:var(--tw);aspect-ratio:1;border:4px solid var(--ink);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,6vw,66px);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.cont .tile:before,.art:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 12deg,transparent 12deg 24deg)}
+.cont .tile b{position:relative;filter:drop-shadow(0 4px 0 rgba(29,27,58,.45));animation:float 3s ease-in-out infinite}
+.cont .lbl{font:400 14px var(--f-head);letter-spacing:.6px;color:var(--pink);text-transform:uppercase}
+.cont .nm{font:400 clamp(26px,3.6vw,38px)/1 var(--f-head)}
+.cont .ds{font-size:14px;color:var(--dim);line-height:1.25}
+.cont .act{grid-column:1/-1;min-width:0;padding-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cont .btn-xl{flex:1;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:none}50%{transform:scale(1.03)}}
+.cont .btn-xl:active{animation:none}
+.hint{font-size:13px;color:var(--dim);flex-basis:100%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* filter chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 calc(var(--pad)*-1);padding-left:var(--pad);padding-right:var(--pad);scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}.chips .chip{scroll-snap-align:start}
+/* shelves */
+.shelf{margin:4px 0 14px}
+.shelf h2,.empty h2{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:400 clamp(22px,2.4vw,30px)/1 var(--f-head);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+.shelf h2 .cnt{font:600 13px var(--f-body);-webkit-text-stroke:0;text-shadow:none;color:var(--ink)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cw);gap:12px;overflow-x:auto;overflow-y:visible;padding:6px var(--pad) 14px;margin:0 calc(var(--pad)*-1);scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}.rail .card{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));gap:14px;padding:6px 0 14px}
+.shelf.wrapgrid .rail{grid-auto-flow:row;grid-auto-columns:unset;grid-template-columns:repeat(auto-fill,minmax(var(--cw),1fr));overflow:visible;padding-left:0;padding-right:0;margin:0}
+/* game card */
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:4px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;min-width:0;
+  animation:pop .55s var(--spring) both;animation-delay:calc(var(--i,0)*38ms);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.still .card{animation:none}
+@keyframes pop{from{transform:translateY(24px) scale(.82);opacity:0}}
+@media(hover:hover){.card:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 13px 0 var(--ink)}}
+.card:active{transform:translateY(5px) scale(.97);box-shadow:0 3px 0 var(--ink)}
+.card .go{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.art{height:var(--ah);display:flex;align-items:center;justify-content:center;font-size:calc(var(--ah)*.56);border-bottom:4px solid var(--ink);position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.art .em{position:relative;filter:drop-shadow(0 4px 0 rgba(29,27,58,.5));animation:float 3.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.4s);line-height:1}
+.ib{position:absolute;top:0;z-index:2;width:44px;height:44px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ib span{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 17px/1 var(--f-head);box-shadow:0 2px 0 var(--ink);transition:transform .18s var(--spring),background .15s}
+.ib:active span{transform:scale(.85)}
+.ib.star{left:0}.ib.info{right:0}
+.ib.star[aria-pressed=true] span{background:var(--yellow);color:var(--ink);transform:scale(1.08)}
+.ib.star span{color:#b8b3d6;font-size:18px}.ib.star[aria-pressed=true] span{color:#ff9a1f}
+.card .body{padding:8px 11px 11px;display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.card .name{font:400 21px/1.05 var(--f-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .desc{font-size:13px;line-height:1.25;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;min-height:2.5em}
+.card .meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.empty{padding:24px 0 12px;text-align:center}
+.empty .big{font-size:56px;animation:float 3s ease-in-out infinite}
+.empty p{margin:6px auto 12px;max-width:360px;font-size:16px;background:#fff;border:var(--bw) solid var(--ink);border-radius:var(--r);padding:8px 14px;box-shadow:var(--sh-sm)}
+/* news + foot */
+.lower{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:12px 0 10px;align-items:start}
+.news{padding:14px 16px}
+.news h2{margin:0 0 6px;font:400 24px/1 var(--f-head)}
+.news ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;line-height:1.3}
+.news li{display:flex;gap:8px;align-items:flex-start}.news li b{font:400 13px var(--f-head);background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 6px;flex:none;margin-top:1px}
+.tipbox{padding:14px 16px;font-size:15px;line-height:1.35}
+.tipbox h2{margin:0 0 6px;font:400 24px/1 var(--f-head)}
+.foot{text-align:center;font-size:13px;line-height:1.5;color:var(--ink);padding:6px 0}
+.foot a,.foot button{color:inherit}
+/* detail sheet */
+.dsheet{width:min(780px,100%)}
+.dsheet .dgrid{display:grid;grid-template-columns:min(230px,34%) 1fr;min-height:0;flex:1}
+.dsheet .dart{display:flex;align-items:center;justify-content:center;font-size:96px;background:linear-gradient(135deg,var(--c1),var(--c2));border-right:4px solid var(--ink);position:relative;overflow:hidden}
+.dsheet .dart:before{content:'';position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 12deg,transparent 12deg 24deg)}
+.dsheet .dart b{position:relative;filter:drop-shadow(0 6px 0 rgba(29,27,58,.45));animation:float 3s ease-in-out infinite}
+.dsheet .dmain{display:flex;flex-direction:column;min-height:0;min-width:0}
+.dsheet .sheet-body{display:flex;flex-direction:column;gap:10px}
+.dsheet .dd{font-size:16px;line-height:1.35;margin:0}
+.dsheet ul{margin:0;padding-left:20px;font-size:16px;line-height:1.45}
+.dsheet .tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.dsheet .pill{font-size:13px;min-height:26px}
+body.lefty .dsheet .sheet-foot{flex-direction:row-reverse}
+.joinrow{display:flex;gap:8px;flex-wrap:wrap}
+.joinrow .field{flex:1 1 120px}
+.joinrow select.field{flex:1 1 160px}
+.code{letter-spacing:6px;text-transform:uppercase;text-align:center;font:400 26px var(--f-head);flex:0 1 150px!important}
+.lbl2{font:400 15px var(--f-head);margin:12px 0 4px;color:var(--dim)}
+.recentrooms{display:flex;gap:6px;flex-wrap:wrap}
+/* ----- responsive ----- */
+@media(max-width:820px){.hero{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.profile .nm{display:none}.profile{padding:2px 3px}}
+@media(max-width:520px) and (orientation:portrait){.top .wrap{flex-wrap:wrap}.search{order:2;flex:1 0 100%}#joinBtn{flex:1}.top{padding-bottom:4px}}
+@media(orientation:portrait) and (max-width:600px){:root{--cw:152px;--ah:88px;--pad:14px}.dsheet .dgrid{grid-template-columns:1fr;grid-template-rows:auto 1fr}.dsheet .dart{height:110px;font-size:64px;border-right:0;border-bottom:4px solid var(--ink)}}
+@media(max-height:480px) and (orientation:landscape){
+  :root{--cw:146px;--ah:60px;--pad:12px}
+  .top{position:static;background:none;padding:6px 0 4px}
+  .hero{display:flex;align-items:center;gap:10px;padding:0 0 4px}
+  .brand{flex:none;flex-direction:row;gap:8px}.brand h1{font-size:30px;-webkit-text-stroke:2px var(--ink);text-shadow:0 3px 0 var(--ink);line-height:.95;text-align:left}
+  .mascots,.tagline,#installBtn .it{display:none}#installBtn{padding:0;width:44px;min-height:44px;font-size:22px}.cont{flex:1;min-width:0}
+  .cont{--tw:48px;grid-template-columns:var(--tw) minmax(0,1fr) auto;padding:6px 8px;gap:0 10px;border-width:3px;border-radius:18px;box-shadow:var(--sh-sm)}
+  .cont .tile{border-width:3px;border-radius:12px;font-size:26px;grid-row:1}
+  .cont .lbl{font-size:12px}.cont .nm{font-size:20px}.cont .ds,.cont .hint{display:none}
+  .cont .act{grid-column:3;grid-row:1}.cont .btn-xl{min-height:44px;font-size:20px;padding:4px 18px;box-shadow:var(--sh);flex:none;animation:none}
+  .cont .act .btn-icon{display:none}
+  .card .desc{display:none}.card .body{padding:5px 8px 8px}.card .name{font-size:17px}.card .meta{margin-top:2px}
+  .lower{grid-template-columns:1fr 1fr}.chips{padding-bottom:4px}
+  .shelf h2{font-size:20px;margin-bottom:2px}.shelf{margin:0 0 8px}
+  .sheet-head h3{font-size:22px}.sheet-body{padding:8px 14px}
+  .dsheet .dart{font-size:64px}.dsheet .dgrid{grid-template-columns:150px 1fr}.dsheet .dd{font-size:15px}.dsheet ul{font-size:15px;line-height:1.35}
+  .sheet-foot{padding:8px 12px 10px}
+}
+@media(min-width:1000px) and (min-height:600px){:root{--cw:196px;--ah:112px;--pad:28px}.shelf.wrapgrid .rail{gap:16px}}
+@media(min-width:1600px){:root{--cw:226px;--ah:128px}}
+@media(max-width:360px){.card .desc{display:none}}
 </style>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div id="ui">
-  <h1>BLOB<span> ARCADE</span></h1>
-  <div class="tag">Pick a game · play with friends on any phone</div>
-  <button class="install" id="installBtn">📲 ADD TO HOME SCREEN</button>
-  <div class="games">
-    <a class="game" href="brawl/">
-      <div class="art" style="background:#4cc9ff"><b>💥</b></div>
-      <div class="info"><div class="name">Blob Brawl</div><div class="desc">Blaster shootout, tag and lights-out hide &amp; seek.</div>
-      <div class="meta"><span>👥 2–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="kart/"><div class="new">NEW</div>
-      <div class="art" style="background:#ffa23f"><b>🏎️</b></div>
-      <div class="info"><div class="name">Blob Kart</div><div class="desc">Drift, boost and throw items across wild race tracks.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="sumo/"><div class="new">NEW</div>
-      <div class="art" style="background:#ff6fb5"><b>🥊</b></div>
-      <div class="info"><div class="name">Blob Sumo</div><div class="desc">Charge, slam and knock everyone off the arena.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="prophunt/"><div class="new">NEW</div>
-      <div class="art" style="background:#b98cff"><b>📦</b></div>
-      <div class="info"><div class="name">Prop Hunt</div><div class="desc">Hide as a lamp or a bush. The seeker has to find you.</div>
-      <div class="meta"><span>👥 2–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="squad/"><div class="new">NEW</div>
-      <div class="art" style="background:#ff7a6b"><b>🛡️</b></div>
-      <div class="info"><div class="name">Blob Squad</div><div class="desc">Team up against monster waves and giant bosses.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="golf/"><div class="new">NEW</div>
-      <div class="art" style="background:#5fd3a0"><b>⛳</b></div>
-      <div class="info"><div class="name">Blob Golf</div><div class="desc">Nine wacky holes with windmills, loops and jump pads.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="party/"><div class="new">NEW</div>
-      <div class="art" style="background:#ffd23f"><b>🎲</b></div>
-      <div class="info"><div class="name">Blob Party</div><div class="desc">Board game with coins, stars and quick minigames.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="hotbomb/"><div class="new">NEW</div>
-      <div class="art" style="background:#ff9447"><b>💣</b></div>
-      <div class="info"><div class="name">Hot Bomb</div><div class="desc">Bump to pass the bomb before it blows.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="tanks/"><div class="new">NEW</div>
-      <div class="art" style="background:#7fb2ff"><b>🎯</b></div>
-      <div class="info"><div class="name">Tank Bounce</div><div class="desc">Toy tanks and ricochet shots in a maze.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="doodle/"><div class="new">NEW</div>
-      <div class="art" style="background:#ffb3d9"><b>✏️</b></div>
-      <div class="info"><div class="name">Doodle Guess</div><div class="desc">Draw the word while friends race to guess it.</div>
-      <div class="meta"><span>👥 2–8</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="critters/"><div class="new">NEW</div>
-      <div class="art" style="background:#8be04e"><b>🐾</b></div>
-      <div class="info"><div class="name">Critter Quest</div><div class="desc">Explore together, catch critters, level up and battle friends.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="kingdom/"><div class="new">NEW</div>
-      <div class="art" style="background:#7ed957"><b>🏰</b></div>
-      <div class="info"><div class="name">Blob Kingdom</div><div class="desc">Gather, craft and build a base. Survive the night.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="delvers/"><div class="new">NEW</div>
-      <div class="art" style="background:#9b7bff"><b>⚔️</b></div>
-      <div class="info"><div class="name">Dungeon Delvers</div><div class="desc">Co-op dungeon runs with loot, classes and bosses.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="cards/"><div class="new">NEW</div>
-      <div class="art" style="background:#ff8fa3"><b>🃏</b></div>
-      <div class="info"><div class="name">Card Clash</div><div class="desc">Build a deck, climb the acts and beat the bosses.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="starship/"><div class="new">NEW</div>
-      <div class="art" style="background:#6a5cff"><b>🚀</b></div>
-      <div class="info"><div class="name">Starship Crew</div><div class="desc">Crew one ship: fly, shoot, shield and repair.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="farm/"><div class="new">NEW</div>
-      <div class="art" style="background:#a6e35c"><b>🌾</b></div>
-      <div class="info"><div class="name">Blob Farm</div><div class="desc">Grow crops, raise animals and build your town.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="tycoon/"><div class="new">NEW</div>
-      <div class="art" style="background:#ffb84d"><b>🎡</b></div>
-      <div class="info"><div class="name">Blob Tycoon</div><div class="desc">Build a theme park together and keep guests happy.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="fishing/"><div class="new">NEW</div>
-      <div class="art" style="background:#5ec8e8"><b>🎣</b></div>
-      <div class="info"><div class="name">Blob Fishing</div><div class="desc">Cast, reel in big catches and upgrade your gear.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="tactics/"><div class="new">NEW</div>
-      <div class="art" style="background:#8fb8ff"><b>⚔️</b></div>
-      <div class="info"><div class="name">Blob Tactics</div><div class="desc">Command squads in turn-based battles on floating islands.</div>
-      <div class="meta"><span>👥 1–2 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="ranch/"><div class="new">NEW</div>
-      <div class="art" style="background:#ffa0c0"><b>🥚</b></div>
-      <div class="info"><div class="name">Monster Ranch</div><div class="desc">Hatch eggs, raise monsters and battle with friends.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="kitchen/"><div class="new">NEW</div>
-      <div class="art" style="background:#ff8a65"><b>🍳</b></div>
-      <div class="info"><div class="name">Blob Kitchen</div><div class="desc">Cook, chop and serve orders together before time runs out.</div>
-      <div class="meta"><span>👥 1–4</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="pirates/"><div class="new">NEW</div>
-      <div class="art" style="background:#3fb6d8"><b>🏴‍☠️</b></div>
-      <div class="info"><div class="name">Pirate Seas</div><div class="desc">Sail with your crew, trade, fight the Kraken and find treasure.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="royale/"><div class="new">NEW</div>
-      <div class="art" style="background:#7bd36b"><b>👑</b></div>
-      <div class="info"><div class="name">Blob Royale</div><div class="desc">16 blobs drop in, loot up and outlast the storm.</div>
-      <div class="meta"><span>👥 1–4 + bots</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="heist/"><div class="new">NEW</div>
-      <div class="art" style="background:#9b6bff"><b>💎</b></div>
-      <div class="info"><div class="name">Blob Heist</div><div class="desc">Sneak past lasers and cameras to steal the gem, or guard it.</div>
-      <div class="meta"><span>👥 1–4 + bots</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="among/"><div class="new">NEW</div>
-      <div class="art" style="background:#ff7a8a"><b>🕵️</b></div>
-      <div class="info"><div class="name">Among Blobs</div><div class="desc">Do tasks, spot the saboteur, call meetings and vote them out.</div>
-      <div class="meta"><span>👥 1–8 + bots</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="survival/"><div class="new">NEW</div>
-      <div class="art" style="background:#6fbf73"><b>🏕️</b></div>
-      <div class="info"><div class="name">Blob Survival</div><div class="desc">Gather, craft and build a base, then survive the monster nights together.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="smash/"><div class="new">NEW</div>
-      <div class="art" style="background:#ff9f43"><b>🥊</b></div>
-      <div class="info"><div class="name">Blob Smash</div><div class="desc">Punch rivals off floating stages. Higher damage, farther launch.</div>
-      <div class="meta"><span>👥 1–4 + bots</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="wobble/"><div class="new">NEW</div>
-      <div class="art" style="background:#6ec6ff"><b>🤪</b></div>
-      <div class="info"><div class="name">Blob Wobble</div><div class="desc">Floppy jelly blobs carry, stack and climb through co-op puzzle courses.</div>
-      <div class="meta"><span>👥 1–4 · 💾 stars saved</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="supermarket/"><div class="new">NEW</div>
-      <div class="art" style="background:#ffd166"><b>🛒</b></div>
-      <div class="info"><div class="name">Blob Supermarket</div><div class="desc">Stock shelves, set prices, run the checkout and grow your store.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="mining/"><div class="new">NEW</div>
-      <div class="art" style="background:#b08968"><b>⛏️</b></div>
-      <div class="info"><div class="name">Blob Mining</div><div class="desc">Dig deeper, sell ore, upgrade your gear and beat the cave bosses.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-    <a class="game" href="cleaning/"><div class="new">NEW</div>
-      <div class="art" style="background:#5ec8e8"><b>🧽</b></div>
-      <div class="info"><div class="name">Blob Cleaning</div><div class="desc">Power-wash muddy cars, graffiti and haunted houses until they sparkle.</div>
-      <div class="meta"><span>👥 1–4 · 💾 saves</span><span class="play">PLAY</span></div></div>
-    </a>
-  </div>
-  <div class="foot">Tip: Share → Add to Home Screen for a full-screen app</div>
+<div id="sky"><i class="cloud" style="--y:7vh;--d:10"></i><i class="cloud" style="--y:22vh;--d:48;transform:scale(.7)"></i><i class="cloud" style="--y:14vh;--d:75"></i><i class="hill"></i><i class="hill h2"></i></div>
+
+<div id="app">
+  <header class="top"><div class="wrap">
+    <div class="search" id="searchBox"><span class="mag" aria-hidden="true">🔍</span><input class="field" id="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off" enterkeyhint="search" maxlength="40"><button class="clr" id="qClr" aria-label="Clear search">✕</button></div>
+    <button class="btn btn-blue btn-sm" id="joinBtn" aria-haspopup="dialog">🔗 <span class="jt">Join</span></button>
+    <button class="profile" id="profBtn" aria-haspopup="dialog" aria-label="Profile"><span class="av" id="av">P</span><span class="nm" id="pname">Player</span></button>
+    <button class="btn btn-white btn-icon" id="setBtn" aria-haspopup="dialog" aria-label="Settings">⚙️</button>
+  </div></header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="brand">
+        <h1>BLOB<span> ARCADE</span></h1>
+        <div class="mascots" aria-hidden="true">
+          <div class="mb" style="--bc:#4cc9ff;--dl:0s"><i></i></div><div class="mb" style="--bc:#ff6fb5;--dl:.25s"><i></i></div><div class="mb" style="--bc:#8be04e;--dl:.5s"><i></i></div><div class="mb" style="--bc:#ffa23f;--dl:.75s"><i></i></div>
+        </div>
+        <div class="tagline" id="tagline">31 games · play with friends on any phone</div>
+        <button class="btn btn-pink" id="installBtn">📲 <span class="it">ADD TO HOME SCREEN</span></button>
+      </div>
+      <div class="cont sticker" id="cont"></div>
+    </section>
+
+    <nav class="chips" id="chips" role="tablist" aria-label="Game categories"></nav>
+    <div id="content"></div>
+
+    <div class="lower">
+      <section class="news sticker"><h2>📰 What's new</h2><ul id="newsList"></ul></section>
+      <section class="tipbox sticker"><h2>💡 Tips</h2><div>Long-press (or tap <b>i</b>) on any game for how to play. Tap <b>★</b> to pin favourites. Use <b>Join</b> when a friend sends you a code.</div></section>
+    </div>
+    <div class="foot">
+      Blob Arcade · made for friends, no ads, no accounts<br>
+      Fonts: Lilita One &amp; Fredoka (Google Fonts) · Multiplayer by PeerJS · 3D games by three.js<br>
+      Tip: Share → Add to Home Screen for a full-screen app
+    </div>
+  </main>
 </div>
 
-<div id="sheet"><div class="box">
-  <h3>Add Blob Arcade</h3>
-  <ol id="steps"></ol>
-  <button class="ok" id="sheetOk">GOT IT</button>
+<!-- shared sheets -->
+<div class="ba-modal" id="mDetail" role="dialog" aria-modal="true" aria-labelledby="dName"><div class="sheet dsheet" id="dSheet"></div></div>
+<div class="ba-modal" id="mSet" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="sheet">
+  <div class="sheet-head"><h3 id="setT">⚙️ Settings</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
+  <div class="sheet-body" id="setBody"></div>
 </div></div>
-<div id="arrow">👇</div>
+<div class="ba-modal" id="mProf" role="dialog" aria-modal="true" aria-labelledby="profT"><div class="sheet">
+  <div class="sheet-head"><h3 id="profT">Your profile</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
+  <div class="sheet-body" id="profBody"></div>
+</div></div>
+<div class="ba-modal" id="mJoin" role="dialog" aria-modal="true" aria-labelledby="joinT"><div class="sheet">
+  <div class="sheet-head"><h3 id="joinT">🔗 Join a friend</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
+  <div class="sheet-body">
+    <div class="joinrow"><select class="field" id="joinGame" aria-label="Game"></select><input class="field code" id="joinCode" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="4-letter room code"></div>
+    <div class="lbl2" id="rrLbl" hidden>Recent rooms</div><div class="recentrooms" id="rr"></div>
+    <p style="font-size:14px;color:var(--dim);margin:10px 0 0">Pick the game your friend is hosting and type the 4-letter code they sent.</p>
+  </div>
+  <div class="sheet-foot"><button class="btn btn-xl" id="joinGo" disabled>JOIN</button></div>
+</div></div>
+<div class="ba-modal" id="mInst" role="dialog" aria-modal="true" aria-labelledby="instT"><div class="sheet">
+  <div class="sheet-head"><h3 id="instT">Add Blob Arcade</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
+  <div class="sheet-body"><ol id="steps" style="margin:0;padding-left:24px;font-size:16px;line-height:1.5"></ol></div>
+  <div class="sheet-foot"><button class="btn" data-close id="sheetOk">GOT IT</button></div>
+</div></div>
+<div id="arrow" style="position:fixed;left:50%;bottom:max(6px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:44px;z-index:60;display:none;filter:drop-shadow(0 3px 0 var(--ink))">👇</div>
+<div id="toasts" aria-live="polite"></div>
+
 <script>
-// "Add to Home Screen": Android/desktop Chrome get the real install prompt; iPhone shows step-by-step help.
+/* =====================================================================
+   GAME DATA  -  add a game = add ONE entry here (and a <id>/index.html folder).
+   id: folder name | name | emoji | c: [colour1,colour2] | tags: quick|coop|versus|adventure|sim
+   players: text | desc: one line | how: [goal, tip] | long: has saves | isNew | feat: featured
+   sv: regex (string) matching that game's save keys in localStorage (read-only, optional)
+   ===================================================================== */
+const GAMES=[
+{id:'brawl',name:'Blob Brawl',emoji:'💥',c:['#4cc9ff','#2f8bff'],tags:['versus','quick'],players:'2–4',desc:'Blaster shootout, tag and lights-out hide & seek.',how:['Pick a mode (shootout, tag or lights-out hide & seek), host a room and share the code.','Keep moving: standing still gets you tagged.'],long:false,isNew:false,feat:true},
+{id:'kart',name:'Blob Kart',emoji:'🏎️',c:['#ffa23f','#ff7a2f'],tags:['versus','quick'],players:'1–4',desc:'Drift, boost and throw items across wild race tracks.',how:['Race around the track, drift through corners to charge a boost and use items on rivals.','Drift early, release late for the biggest boost.'],long:false,isNew:false,feat:true},
+{id:'smash',name:'Blob Smash',emoji:'👊',c:['#ff9f43','#ff6b3d'],tags:['versus','quick'],players:'1–4 + bots',desc:'Punch rivals off floating stages. Higher damage, farther launch.',how:['Hit rivals to raise their damage, then launch them off the stage.','The more damage a blob has, the farther it flies. Stay on the platform!'],long:false,isNew:true,feat:true},
+{id:'royale',name:'Blob Royale',emoji:'👑',c:['#7bd36b','#3fb86a'],tags:['versus'],players:'1–4 + bots',desc:'16 blobs drop in, loot up and outlast the storm.',how:['Land, grab loot and stay inside the shrinking storm circle. Last blob standing wins.','Move toward the circle early, fights near the edge are risky.'],long:false,isNew:true,feat:true},
+{id:'squad',name:'Blob Squad',emoji:'🛡️',c:['#ff7a6b','#ff4f6d'],tags:['coop','quick'],players:'1–4',desc:'Team up against monster waves and giant bosses.',how:['Fight off waves of monsters together and take down the boss.','Stick close to your squad so you can revive each other.'],long:false,isNew:false,feat:true},
+{id:'critters',name:'Critter Quest',emoji:'🐾',c:['#8be04e','#4fc16b'],tags:['adventure','coop'],players:'1–4',desc:'Explore together, catch critters, level up and battle friends.',how:['Explore the world, catch critters and level them up, then battle friends.','Progress is saved in slots on this device.'],long:true,isNew:false,feat:true,sv:'^critterquest_save'},
+{id:'kingdom',name:'Blob Kingdom',emoji:'🏰',c:['#7ed957','#35b86a'],tags:['adventure','coop','sim'],players:'1–4',desc:'Gather, craft and build a base. Survive the night.',how:['Gather resources, craft tools and build a base before night falls.','Your character is saved on your own device.'],long:true,isNew:false,feat:true,sv:'^bk_slot_'},
+{id:'sumo',name:'Blob Sumo',emoji:'🥋',c:['#ff6fb5','#ff4f9a'],tags:['versus','quick'],players:'1–4',desc:'Charge, slam and knock everyone off the arena.',how:['Charge into rivals and knock them off the arena. Last blob on the platform wins.','Time your charge, missing leaves you open.'],long:false,isNew:false},
+{id:'prophunt',name:'Prop Hunt',emoji:'📦',c:['#b98cff','#8f6bff'],tags:['versus','quick'],players:'2–4',desc:'Hide as a lamp or a bush. The seeker has to find you.',how:['Hiders disguise as props; the seeker has to find them before time runs out.','Hiders: stay still once you blend in.'],long:false,isNew:false},
+{id:'golf',name:'Blob Golf',emoji:'⛳',c:['#5fd3a0','#3bb88a'],tags:['versus','quick'],players:'1–4',desc:'Nine wacky holes with windmills, loops and jump pads.',how:['Aim and shoot your ball through nine wacky holes with the fewest strokes.','Use the jump pads and watch the windmills.'],long:false,isNew:false},
+{id:'party',name:'Blob Party',emoji:'🎲',c:['#ffd23f','#ffb21f'],tags:['versus','quick'],players:'1–4',desc:'Board game with coins, stars and quick minigames.',how:['Roll the dice, collect coins and stars, and win the minigames.','The player with the most stars at the end wins.'],long:false,isNew:false},
+{id:'hotbomb',name:'Hot Bomb',emoji:'💣',c:['#ff9447','#ff6a3d'],tags:['versus','quick'],players:'1–4',desc:'Bump to pass the bomb before it blows.',how:['Bump into someone to pass the bomb before the timer runs out.','Don\'t get cornered.'],long:false,isNew:false},
+{id:'tanks',name:'Tank Bounce',emoji:'🎯',c:['#7fb2ff','#4f8cff'],tags:['versus','quick'],players:'1–4',desc:'Toy tanks and ricochet shots in a maze.',how:['Drive your toy tank around the maze and bounce shots off the walls to hit rivals.','Ricochets are your friend: shoot around corners.'],long:false,isNew:false},
+{id:'doodle',name:'Doodle Guess',emoji:'✏️',c:['#ffb3d9','#ff8fc4'],tags:['versus','quick'],players:'2–8',desc:'Draw the word while friends race to guess it.',how:['Take turns drawing a secret word while everyone else races to guess it.','Fast guesses score the most points.'],long:false,isNew:false},
+{id:'kitchen',name:'Blob Kitchen',emoji:'🍳',c:['#ff8a65','#ff6b4a'],tags:['coop','quick'],players:'1–4',desc:'Cook, chop and serve orders together before time runs out.',how:['Chop, cook and serve the orders before time runs out. Share the jobs with your team.','Call out who does what.'],long:false,isNew:false},
+{id:'wobble',name:'Blob Wobble',emoji:'🤪',c:['#6ec6ff','#4aa8ff'],tags:['coop','quick'],players:'1–4',desc:'Floppy jelly blobs carry, stack and climb through co-op puzzle courses.',how:['Work together to carry, stack and climb through puzzle courses and earn stars.','Stars you earn are saved on this device.'],long:false,isNew:true,sv:'^bw_save'},
+{id:'heist',name:'Blob Heist',emoji:'💎',c:['#9b6bff','#7a4bff'],tags:['versus','coop'],players:'1–4 + bots',desc:'Sneak past lasers and cameras to steal the gem, or guard it.',how:['Thieves sneak past lasers and cameras to grab the gem; guards try to stop them.','Patience beats speed.'],long:false,isNew:true},
+{id:'among',name:'Among Blobs',emoji:'🕵️',c:['#ff7a8a','#ff4f6a'],tags:['versus'],players:'1–8 + bots',desc:'Do tasks, spot the saboteur, call meetings and vote them out.',how:['Crew do tasks; the saboteur secretly sabotages. Call meetings and vote them out.','Watch who wanders off alone.'],long:false,isNew:true},
+{id:'delvers',name:'Dungeon Delvers',emoji:'⚔️',c:['#9b7bff','#6b4bff'],tags:['adventure','coop'],players:'1–4',desc:'Co-op dungeon runs with loot, classes and bosses.',how:['Pick a class, delve into dungeons together, collect loot and defeat bosses.','Your hero and loot are saved on this device.'],long:true,isNew:false,sv:'^dd_save_'},
+{id:'cards',name:'Card Clash',emoji:'🃏',c:['#ff8fa3','#ff6b88'],tags:['adventure'],players:'1–4',desc:'Build a deck, climb the acts and beat the bosses.',how:['Build a deck, play cards in turn-based fights and climb through the acts.','Add cards that work together.'],long:true,isNew:false,sv:'^cardclash\\.v1\\.'},
+{id:'starship',name:'Starship Crew',emoji:'🚀',c:['#6a5cff','#4b3cff'],tags:['coop','adventure'],players:'1–4',desc:'Crew one ship: fly, shoot, shield and repair.',how:['Each crew member takes a station: fly, shoot, shield or repair.','Talk to your crew, one dropped job sinks the ship.'],long:true,isNew:false,sv:'^ssc_slots'},
+{id:'farm',name:'Blob Farm',emoji:'🌾',c:['#a6e35c','#7fcb3f'],tags:['sim','coop'],players:'1–4',desc:'Grow crops, raise animals and build your town.',how:['Plant crops, raise animals and sell goods to grow your town together.','Water every day, and sell before items spoil.'],long:true,isNew:false,sv:'^bf_slot_'},
+{id:'tycoon',name:'Blob Tycoon',emoji:'🎡',c:['#ffb84d','#ff9a2f'],tags:['sim','coop'],players:'1–4',desc:'Build a theme park together and keep guests happy.',how:['Build rides and shops, set prices and keep your guests happy.','Watch the happiness meter.'],long:true,isNew:false,sv:'^bt_slot_'},
+{id:'fishing',name:'Blob Fishing',emoji:'🎣',c:['#5ec8e8','#3aa7d8'],tags:['sim','coop'],players:'1–4',desc:'Cast, reel in big catches and upgrade your gear.',how:['Cast, reel in catches, sell them and upgrade your gear.','Bigger gear reaches rarer fish.'],long:true,isNew:false,sv:'^blobfish_slot'},
+{id:'tactics',name:'Blob Tactics',emoji:'♟️',c:['#8fb8ff','#6a95ff'],tags:['adventure'],players:'1–2',desc:'Command squads in turn-based battles on floating islands.',how:['Move and attack with your squad in turn-based battles on floating islands.','Use height and chokepoints.'],long:true,isNew:false,sv:'^bt_slot\\d'},
+{id:'ranch',name:'Monster Ranch',emoji:'🥚',c:['#ffa0c0','#ff7fa8'],tags:['sim','adventure'],players:'1–4',desc:'Hatch eggs, raise monsters and battle with friends.',how:['Hatch eggs, raise and train monsters, then battle friends.','Feed and rest your monsters regularly.'],long:true,isNew:false,sv:'^mr_slot_'},
+{id:'pirates',name:'Pirate Seas',emoji:'🏴‍☠️',c:['#3fb6d8','#2a8fc0'],tags:['adventure','coop'],players:'1–4',desc:'Sail with your crew, trade, fight the Kraken and find treasure.',how:['Sail the seas with your crew, trade goods, fight and hunt for treasure.','Upgrade your ship before the Kraken.'],long:true,isNew:false,sv:'^pirates_slot_'},
+{id:'survival',name:'Blob Survival',emoji:'🏕️',c:['#6fbf73','#3fa05a'],tags:['adventure','coop','sim'],players:'1–4',desc:'Gather, craft and build a base, then survive the monster nights together.',how:['Gather, craft and build a base, then survive the monster nights.','Build walls and a campfire before dark.'],long:true,isNew:true,sv:'^bs_slot_'},
+{id:'supermarket',name:'Blob Supermarket',emoji:'🛒',c:['#ffd166','#ffb83f'],tags:['sim','coop'],players:'1–4',desc:'Stock shelves, set prices, run the checkout and grow your store.',how:['Stock shelves, set prices and run the checkout to grow your store.','Keep popular items in stock.'],long:true,isNew:true,sv:'^sm_slot_'},
+{id:'mining',name:'Blob Mining',emoji:'⛏️',c:['#b08968','#8d6a4a'],tags:['sim','adventure'],players:'1–4',desc:'Dig deeper, sell ore, upgrade your gear and beat the cave bosses.',how:['Dig deeper, sell ore, upgrade your gear and beat the cave bosses.','Go back up to sell before your bag is full.'],long:true,isNew:true,sv:'^mn_slot_'},
+{id:'cleaning',name:'Blob Cleaning',emoji:'🧽',c:['#5ec8e8','#45b0e0'],tags:['sim','coop'],players:'1–4',desc:'Power-wash muddy cars, graffiti and haunted houses until they sparkle.',how:['Power-wash muddy cars, graffiti and haunted houses until they sparkle.','Work in sweeps so you do not miss any spot.'],long:true,isNew:true,sv:'^cl_slot_'}
+];
+const TAGS={quick:'⚡ Quick',coop:'🤝 Co-op',versus:'⚔️ Versus',adventure:'🧭 Adventure',sim:'🏗️ Sim / Tycoon'};
+const CHIPS=[['all','🎮 All'],['quick','⚡ Quick'],['coop','🤝 Co-op'],['versus','⚔️ Versus'],['long','💾 Long (saves)'],['sim','🏗️ Sims & Tycoons'],['new','🆕 New'],['fav','★ Favourites']];
+const SHELVES=[
+ ['⭐ Featured',g=>g.feat],['⚡ Quick Party',g=>g.tags.includes('quick')],['🤝 Co-op Adventures',g=>g.tags.includes('coop')],
+ ['🏆 Competitive',g=>g.tags.includes('versus')],['💾 Long Games (saves)',g=>g.long],['🏗️ Sims & Tycoons',g=>g.tags.includes('sim')],['🆕 New',g=>g.isNew]];
+const NEWS=[['NEW','Hub redesign: search, favourites, filters, game details and settings.'],['NEW','Join a friend: pick the game, type the code, go.'],['31','31 games now. New: Smash, Wobble, Supermarket, Mining, Cleaning.'],['TIP','Saves stay on your device. Look for the saved badge.']];
+const NAME_KEYS=['gt_name','bk_name','bf_name','dd_name','mr_name','mn_name','hb_name','dg_name','cq_name','cl_name','bs_name','bp_name'];
+</script>
+
+<script>
+/* ===================== KIT JS (see docs/UI_KIT.md) ===================== */
+/*KIT:JS:START*/
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* shared settings, key "ba_settings": {sound,vibration,reduceMotion,leftHanded,quality:'auto'|'low'|'high'} */
+const settings=Object.assign({sound:true,vibration:true,reduceMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,leftHanded:false,quality:'auto'},store.get('ba_settings',{}));
+function applySettings(){const b=document.body.classList;b.toggle('rm',!!settings.reduceMotion);b.toggle('lefty',!!settings.leftHanded);b.toggle('q-low',settings.quality==='low')}
+function saveSettings(){store.set('ba_settings',settings);applySettings()}
+/* feedback: tiny haptic + sound (only after a user gesture, both optional) */
+function haptic(ms=8){if(settings.vibration&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(ms)}catch(e){}}
+let _ac;function blip(f=640,d=.07){if(!settings.sound)return;try{_ac=_ac||new(window.AudioContext||window.webkitAudioContext)();const o=_ac.createOscillator(),g=_ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.06,_ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,_ac.currentTime+d);o.connect(g).connect(_ac.destination);o.start();o.stop(_ac.currentTime+d)}catch(e){}}
+function tap(f){haptic();blip(f)}
+/* toast */
+function toast(msg,ms=2200){const box=$('#toasts'),t=document.createElement('div');t.className='toast';t.textContent=msg;box.appendChild(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),260)},ms)}
+/* modal sheets: openSheet('#id') / closeSheet(); Esc, backdrop click and [data-close] close; focus returns */
+let _openM=null,_opener=null;
+function openSheet(sel){closeSheet(true);const m=$(sel);_openM=m;_opener=document.activeElement;m.classList.add('on');
+  const f=$('[autofocus],.btn-xl,input,select,button',m);if(f&&!matchMedia('(pointer: coarse)').matches)f.focus()}
+function closeSheet(quiet){if(!_openM)return;_openM.classList.remove('on');_openM=null;if(!quiet&&_opener&&_opener.focus)try{_opener.focus({preventScroll:true})}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('click',e=>{const m=e.target;if(m.classList&&m.classList.contains('ba-modal'))closeSheet();else if(m.closest&&m.closest('[data-close]'))closeSheet()});
+/* tabs: <div class="tabs" role="tablist"><button class="tab" role="tab" aria-controls="p1" aria-selected="true">..</button></div> + .tabpanel[id] */
+function wireTabs(root){const tabs=$$('[role=tab]',root);tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on});tap(520)})}
+/*KIT:JS:END*/
+applySettings();
+</script>
+
+<script>
+/* ===================== HUB LOGIC ===================== */
+(function(){
+const byId=Object.fromEntries(GAMES.map(g=>[g.id,g]));
+let favs=store.get('ba_favs',[]).filter(id=>byId[id]);
+let recent=store.get('ba_recent',[]).filter(r=>r&&byId[r.id]);
+let filter='all',query='',saveKeys=[],firstRender=true;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grad=g=>`--c1:${g.c[0]};--c2:${g.c[1]}`;
+const hasSave=g=>!!g.sv&&saveKeys.some(k=>new RegExp(g.sv).test(k));
+function readKeys(){saveKeys=[];try{for(let i=0;i<localStorage.length;i++)saveKeys.push(localStorage.key(i))}catch(e){}}
+const isFav=id=>favs.includes(id);
+
+/* ---- profile ---- */
+function playerName(){for(const k of NAME_KEYS){try{let v=localStorage.getItem(k);if(v){if(v[0]==='"')try{v=JSON.parse(v)}catch(e){}v=String(v).trim();if(v)return v.slice(0,16)}}catch(e){}}return 'Player'}
+function renderProfile(){const n=playerName();$('#pname').textContent=n;$('#av').textContent=n[0].toUpperCase()}
+
+/* ---- card ---- */
+function card(g,i){
+  const sv=hasSave(g);
+  return `<div class="card" data-id="${g.id}" style="${grad(g)};--i:${Math.min(i,11)}">
+    <a class="go" href="${g.id}/" aria-label="Play ${esc(g.name)}"></a>
+    <div class="art"><b class="em" aria-hidden="true">${g.emoji}</b>
+      <button class="ib star" data-act="fav" aria-pressed="${isFav(g.id)}" aria-label="Favourite ${esc(g.name)}"><span>★</span></button>
+      <button class="ib info" data-act="info" aria-label="Details for ${esc(g.name)}"><span>i</span></button></div>
+    <div class="body"><div class="name">${esc(g.name)}</div><div class="desc">${esc(g.desc)}</div>
+      <div class="meta"><span class="pill pill-blue">👥 ${esc(g.players)}</span>${g.isNew?'<span class="pill pill-new">NEW</span>':''}${g.long?`<span class="pill pill-save${sv?' pill-ok':''}" title="${sv?'Save found on this device':'Saves progress'}">💾${sv?' Saved ✓':' Saves'}</span>`:''}</div></div>
+  </div>`;
+}
+const shelf=(title,list,cls='')=>`<section class="shelf${cls}"><h2>${title}<span class="cnt pill">${list.length}</span></h2><div class="rail">${list.map(card).join('')}</div></section>`;
+function matches(g){
+  if(query){const q=query.toLowerCase();const hay=(g.name+' '+g.desc+' '+g.tags.map(t=>TAGS[t]).join(' ')+' '+(g.long?'saves long':'')+(g.isNew?' new':'')).toLowerCase();if(!q.split(/\s+/).every(w=>hay.includes(w)))return false}
+  switch(filter){case'quick':case'coop':case'versus':case'sim':return g.tags.includes(filter);case'long':return g.long;case'new':return g.isNew;case'fav':return isFav(g.id)}
+  return true;
+}
+function render(animate){
+  readKeys();renderProfile();
+  const c=$('#content');c.classList.toggle('still',!animate);
+  const list=GAMES.filter(matches);let html='';
+  const wide=matchMedia('(min-width:1000px) and (min-height:600px)').matches;
+  if(filter==='all'&&!query){
+    const recs=recent.map(r=>byId[r.id]);
+    if(recs.length)html+=shelf('🕒 Recently played',recs);
+    const fv=favs.map(id=>byId[id]);
+    if(fv.length)html+=shelf('★ Your favourites',fv);
+    for(const[t,f]of SHELVES)html+=shelf(t,GAMES.filter(f));
+  }else if(list.length){
+    const t=(CHIPS.find(c=>c[0]===filter)||[])[1]||'';
+    html+=`<section class="shelf"><h2>${query?'🔍 Results':esc(t)}<span class="cnt pill">${list.length}</span></h2><div class="grid">${list.map(card).join('')}</div></section>`;
+  }else{
+    const fav=filter==='fav'&&!query;
+    html+=`<div class="empty"><div class="big">${fav?'⭐':'🫧'}</div><h2>${fav?'No favourites yet':'No games found'}</h2><p>${fav?'Tap the ★ on a game card to pin it here.':'Try a different word, or clear the search and filters.'}</p><button class="btn" data-act="reset">Show all games</button></div>`;
+  }
+  c.innerHTML=html;
+  if(wide)$$('.shelf',c).forEach(s=>s.classList.add('wrapgrid'));
+}
+function renderChips(){$('#chips').innerHTML=CHIPS.map(([k,l])=>`<button class="chip" role="tab" data-f="${k}" aria-selected="${k===filter}">${l}</button>`).join('')}
+
+/* ---- continue / hero card ---- */
+function renderCont(){
+  const el=$('#cont');const last=recent[0]&&byId[recent[0].id];const g=last||byId.brawl;
+  const sv=hasSave(g);
+  el.style.cssText=grad(g);
+  el.innerHTML=`<div class="tile" aria-hidden="true"><b>${g.emoji}</b></div>
+    <div><div class="lbl">${last?(sv?'Continue where you left off':'Jump back in'):'Start here'}</div><div class="nm">${esc(g.name)}</div></div>
+    <div class="ds" style="grid-column:2">${esc(g.desc)}</div>
+    <div class="act"><a class="btn btn-xl btn-green" data-launch="${g.id}" href="${g.id}/">▶ ${last?(sv?'CONTINUE':'PLAY'):'PLAY'}</a>
+      <button class="btn btn-white btn-icon" data-act="info" data-id="${g.id}" aria-label="Details for ${esc(g.name)}">i</button></div>
+    ${last?'':'<div class="hint">👆 Tap PLAY to start, or pick any game below. Long-press a card for details.</div>'}`;
+}
+
+/* ---- launch ---- */
+function launch(id,href){
+  tap(760);
+  recent=[{id,t:Date.now()}].concat(recent.filter(r=>r.id!==id)).slice(0,8);store.set('ba_recent',recent);
+  const d=matchMedia('(prefers-reduced-motion: reduce)').matches||settings.reduceMotion?0:230;
+  document.body.classList.add('leaving');
+  setTimeout(()=>{location.href=href},d);
+}
+addEventListener('pageshow',e=>{document.body.classList.remove('leaving');recent=store.get('ba_recent',[]).filter(r=>r&&byId[r.id]);renderCont();render(false)});
+
+/* ---- favourites ---- */
+function toggleFav(id){
+  const on=!isFav(id);favs=on?[id].concat(favs):favs.filter(x=>x!==id);store.set('ba_favs',favs);
+  tap(on?880:440);toast(on?`★ ${byId[id].name} added to favourites`:`${byId[id].name} removed from favourites`,1600);
+  $$(`.card[data-id="${id}"] .star`).forEach(b=>b.setAttribute('aria-pressed',on));
+  const d=$('#dFav');if(d&&d.dataset.id===id)updateDetFav();
+  if(filter==='fav'||(filter==='all'&&!query))render(false);
+}
+
+/* ---- detail sheet ---- */
+function openDetail(id){
+  const g=byId[id],sv=hasSave(g);
+  const sh=$('#dSheet');sh.style.cssText=grad(g);
+  sh.innerHTML=`<div class="dgrid"><div class="dart" aria-hidden="true"><b>${g.emoji}</b></div>
+    <div class="dmain"><div class="sheet-head"><h3 id="dName">${esc(g.name)}</h3><button class="btn btn-icon btn-sm" data-close aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <div class="tabs" role="tablist"><button class="tab" role="tab" id="tA" aria-controls="pA" aria-selected="true">About</button><button class="tab" role="tab" id="tB" aria-controls="pB" aria-selected="false">How to play</button></div>
+      <div class="tabpanel" id="pA" role="tabpanel" aria-labelledby="tA"><p class="dd">${esc(g.desc)}</p>
+        <div class="tagrow" style="margin-top:10px"><span class="pill pill-blue">👥 ${esc(g.players)}</span>${g.tags.map(t=>`<span class="pill pill-yellow">${TAGS[t]}</span>`).join('')}${g.isNew?'<span class="pill pill-new">NEW</span>':''}${g.long?`<span class="pill pill-save${sv?' pill-ok':''}">💾 ${sv?'Save found on this device':'Saves your progress'}</span>`:''}</div></div>
+      <div class="tabpanel" id="pB" role="tabpanel" aria-labelledby="tB" hidden><ul>${g.how.map(h=>`<li>${esc(h)}</li>`).join('')}<li>Friends join with the 4-letter room code (use <b>Join</b> on the hub). Controls are shown on screen in the game.</li></ul></div>
+    </div>
+    <div class="sheet-foot"><button class="btn btn-white btn-icon" id="dFav" data-id="${g.id}" aria-label="Favourite" aria-pressed="false">★</button><a class="btn btn-xl btn-green" id="dPlay" data-launch="${g.id}" href="${g.id}/">▶ PLAY</a></div></div></div>`;
+  wireTabs(sh);updateDetFav();
+  $('#dFav').onclick=()=>toggleFav(g.id);
+  openSheet('#mDetail');tap(560);
+}
+function updateDetFav(){const b=$('#dFav');if(!b)return;const on=isFav(b.dataset.id);b.setAttribute('aria-pressed',on);b.textContent=on?'★':'☆';b.style.background=on?'var(--yellow)':'#fff'}
+
+/* ---- settings ---- */
+function renderSettings(){
+  const sw=(k,t,s)=>`<button class="row" role="switch" aria-checked="${!!settings[k]}" data-set="${k}"><span><b>${t}</b><small>${s}</small></span><span class="sw"></span></button>`;
+  $('#setBody').innerHTML=sw('sound','🔊 Sound','Games can play sounds and music')+sw('vibration','📳 Vibration','Buzz on taps and hits (phones)')+sw('reduceMotion','🌀 Reduce motion','Calmer menus, fewer animations')+sw('leftHanded','🤚 Left-handed layout','Mirror buttons where games support it')+
+  `<div class="row" style="cursor:default"><span><b>🎨 Quality</b><small>Lower = smoother on older phones</small></span><div class="seg" role="group" aria-label="Quality">${['auto','low','high'].map(q=>`<button data-q="${q}" aria-pressed="${settings.quality===q}">${q[0].toUpperCase()+q.slice(1)}</button>`).join('')}</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-sm btn-white" data-act="clrRecent">Clear recently played</button><button class="btn btn-sm btn-white" data-act="clrFav">Clear favourites</button></div>
+  <p style="font-size:13px;color:var(--dim);margin:10px 0 0">Saved on this device in <b>ba_settings</b> for the games to read.</p>`;
+}
+$('#setBody').addEventListener('click',e=>{
+  const r=e.target.closest('[data-set]'),q=e.target.closest('[data-q]'),a=e.target.closest('[data-act]');
+  if(r){const k=r.dataset.set;settings[k]=!settings[k];saveSettings();r.setAttribute('aria-checked',!!settings[k]);tap(settings[k]?800:420)}
+  else if(q){settings.quality=q.dataset.q;saveSettings();$$('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b===q));tap(600)}
+  else if(a&&a.dataset.act==='clrRecent'){recent=[];store.set('ba_recent',recent);renderCont();render(false);toast('Recently played cleared')}
+  else if(a&&a.dataset.act==='clrFav'){favs=[];store.set('ba_favs',favs);render(false);toast('Favourites cleared')}
+});
+
+/* ---- profile sheet (level/coins placeholder from ba_profile) ---- */
+function openProfile(){
+  const p=Object.assign({level:1,coins:0,xp:0},store.get('ba_profile',{})),n=playerName(),pct=Math.max(0,Math.min(100,p.xp%100));
+  $('#profBody').innerHTML=`<div style="display:flex;align-items:center;gap:14px"><div class="profile" style="cursor:default;padding:3px"><span class="av" style="width:64px;height:64px;font-size:32px">${esc(n[0].toUpperCase())}</span></div>
+    <div style="min-width:0"><div style="font:400 28px/1 var(--f-head);overflow:hidden;text-overflow:ellipsis">${esc(n)}</div><div style="font-size:14px;color:var(--dim)">Name comes from the games you play. Change it inside a game.</div></div></div>
+    <div style="display:flex;gap:8px;margin:14px 0 8px;flex-wrap:wrap"><span class="pill pill-yellow" style="font-size:15px;min-height:30px">⭐ Level ${p.level|0}</span><span class="pill pill-yellow" style="font-size:15px;min-height:30px">🪙 ${p.coins|0} coins</span><span class="pill pill-blue" style="font-size:15px;min-height:30px">🎮 ${recent.length} recent</span></div>
+    <div class="bar" style="--p:${pct}%"><i></i></div><div style="font-size:12px;color:var(--dim);margin-top:4px">XP ${pct}/100 · levels and coins are coming soon</div>`;
+  openSheet('#mProf');tap(560);
+}
+
+/* ---- join a friend ---- */
+function joinSetup(){
+  $('#joinGame').innerHTML=GAMES.map(g=>`<option value="${g.id}">${g.emoji} ${esc(g.name)}</option>`).join('');
+  const rooms=store.get('ba_rooms',[]);$('#rrLbl').hidden=!rooms.length;
+  $('#rr').innerHTML=rooms.map((r,i)=>byId[r.g]?`<button class="chip" data-room="${i}">${byId[r.g].emoji} ${esc(r.code)}</button>`:'').join('');
+  const code=$('#joinCode'),go=$('#joinGo');
+  const upd=()=>{code.value=code.value.replace(/[^A-Za-z]/g,'').toUpperCase();go.disabled=code.value.length!==4};
+  code.oninput=upd;upd();
+  const doJoin=(g,c)=>{if(!/^[A-Z]{4}$/.test(c))return;let r=store.get('ba_rooms',[]).filter(x=>!(x.g===g&&x.code===c));r.unshift({g,code:c,t:Date.now()});store.set('ba_rooms',r.slice(0,4));closeSheet(true);launch(g,g+'/#'+c)};
+  go.onclick=()=>doJoin($('#joinGame').value,code.value);
+  code.onkeydown=e=>{if(e.key==='Enter'&&!go.disabled)go.click()};
+  $('#rr').onclick=e=>{const b=e.target.closest('[data-room]');if(b){const r=store.get('ba_rooms',[])[+b.dataset.room];if(r)doJoin(r.g,r.code)}};
+}
+
+/* ---- events ---- */
+let lpTimer=0,lpFired=false,lpX=0,lpY=0;
+const content=$('#content');
+content.addEventListener('pointerdown',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('.ib'))return;lpFired=false;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpTimer);
+  lpTimer=setTimeout(()=>{lpFired=true;openDetail(c.dataset.id)},480)});
+['pointerup','pointercancel','pointerleave'].forEach(t=>content.addEventListener(t,()=>clearTimeout(lpTimer)));
+content.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lpX)+Math.abs(e.clientY-lpY)>10)clearTimeout(lpTimer)});
+content.addEventListener('contextmenu',e=>{const c=e.target.closest('.card');if(c){e.preventDefault();openDetail(c.dataset.id)}});
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const go=t.closest('a.go,[data-launch]');
+  if(go){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    e.preventDefault();if(lpFired){lpFired=false;return}
+    const id=go.dataset.launch||go.closest('.card').dataset.id;launch(id,id+'/');return}
+  const a=t.closest('[data-act]');if(!a)return;
+  const card=a.closest('.card');const id=a.dataset.id||(card&&card.dataset.id);
+  switch(a.dataset.act){case'fav':toggleFav(id);break;case'info':openDetail(id);break;case'reset':filter='all';query='';$('#q').value='';$('#searchBox').classList.remove('has');renderChips();render(true);break}
+});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;filter=b.dataset.f;tap(600);renderChips();render(true)});
+let qt=0;const qIn=$('#q');
+qIn.addEventListener('input',()=>{$('#searchBox').classList.toggle('has',!!qIn.value);clearTimeout(qt);qt=setTimeout(()=>{query=qIn.value.trim();render(true)},120)});
+$('#qClr').onclick=()=>{qIn.value='';query='';$('#searchBox').classList.remove('has');render(true);qIn.focus()};
+$('#setBtn').onclick=()=>{renderSettings();openSheet('#mSet');tap(560)};
+$('#profBtn').onclick=openProfile;
+$('#joinBtn').onclick=()=>{joinSetup();openSheet('#mJoin');tap(560)};
+
+/* ---- install: Android/desktop Chrome real prompt, iPhone help sheet ---- */
 (function(){
   const standalone=matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches||navigator.standalone===true;
   const ua=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -255,75 +580,34 @@ body.can-install .install{display:block}body.can-install .tag,body.can-install .
   const show=()=>{if(!standalone)document.body.classList.add('can-install')};
   if(touch)show();
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
-  addEventListener('appinstalled',()=>{document.body.classList.remove('can-install');deferred=null});
-  const sheet=document.getElementById('sheet'),arrow=document.getElementById('arrow'),steps=document.getElementById('steps');
-  const close=()=>{sheet.classList.remove('on');arrow.style.display='none'};
-  document.getElementById('sheetOk').onclick=close;sheet.onclick=e=>{if(e.target===sheet)close()};
-  document.getElementById('installBtn').onclick=async()=>{
+  addEventListener('appinstalled',()=>{document.body.classList.remove('can-install');deferred=null;toast('Installed! Open Blob Arcade from your home screen.')});
+  const arrow=$('#arrow'),steps=$('#steps');
+  document.addEventListener('click',e=>{if(e.target.closest('#mInst [data-close]')||e.target.id==='mInst')arrow.style.display='none'});
+  $('#installBtn').onclick=async()=>{
     if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}
+    const m=$('#mInst');
     if(ios){
       const inSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|GSA|Instagram|FBAN|FBAV/.test(ua);
       steps.innerHTML=(inSafari||/CriOS|EdgiOS/.test(ua)?'':'<li>If this opened inside another app, tap <b>Open in Safari</b> first.</li>')+
-        '<li>Tap the <b>Share</b> button <span class="ic">⬆️</span> '+(/CriOS|EdgiOS/.test(ua)?'in the address bar.':/iPad/.test(ua)||!/iPhone|iPod/.test(ua)?'at the top of the screen.':'at the bottom of the screen.')+'</li>'+
-        '<li>Scroll down and tap <b>Add to Home Screen</b> <span class="ic">➕</span></li><li>Tap <b>Add</b>. Blob Arcade now opens full screen like an app.</li>';
+        '<li>Tap the <b>Share</b> button <span class="pill">⬆️</span> '+(/CriOS|EdgiOS/.test(ua)?'in the address bar.':/iPad/.test(ua)||!/iPhone|iPod/.test(ua)?'at the top of the screen.':'at the bottom of the screen.')+'</li>'+
+        '<li>Scroll down and tap <b>Add to Home Screen</b> <span class="pill">➕</span></li><li>Tap <b>Add</b>. Blob Arcade now opens full screen like an app.</li>';
       const down=/iPhone|iPod/.test(ua)&&!/CriOS|EdgiOS/.test(ua);
-      arrow.style.display=down?'block':'none';sheet.style.paddingBottom=down?'64px':'';
+      arrow.style.display=down?'block':'none';m.style.paddingBottom=down?'64px':'';
     }else{
-      steps.innerHTML='<li>Tap the browser menu <span class="ic">⋮</span> (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b> / <b>Add</b>. Blob Arcade now opens full screen like an app.</li>';
+      steps.innerHTML='<li>Tap the browser menu <span class="pill">⋮</span> (top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b> / <b>Add</b>. Blob Arcade now opens full screen like an app.</li>';
     }
-    sheet.classList.add('on');
+    openSheet('#mInst');
   };
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
-</script>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-// Decorative 3D backdrop: toon island with bouncing blobs. Purely cosmetic; page works without it.
-import * as THREE from 'three';
-const cv=document.getElementById('bg');
-let renderer;
-try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){}
-if(renderer){
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<1000?1.5:2));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(40,1,.1,200);
-const grad=new THREE.DataTexture(new Uint8Array([90,90,90,255,170,170,170,255,255,255,255,255]),3,1);grad.needsUpdate=true;
-const toon=c=>new THREE.MeshToonMaterial({color:c,gradientMap:grad});
-const inkM=new THREE.MeshBasicMaterial({color:0x1d1b3a,side:THREE.BackSide});
-const hull=(m,t=.04)=>{const h=new THREE.Mesh(m.geometry,inkM);h.scale.setScalar(1+t);m.add(h)};
-scene.add(new THREE.HemisphereLight(0xffffff,0x7fbf5f,1.6));
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(6,12,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
-Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12});scene.add(sun);
-// island
-const isl=new THREE.Mesh(new THREE.CylinderGeometry(9,7.5,2,40),toon(0x7ed957));isl.position.y=-1;isl.receiveShadow=true;hull(isl,.012);scene.add(isl);
-const dirt=new THREE.Mesh(new THREE.CylinderGeometry(7.4,3,4,40),toon(0xc98b52));dirt.position.y=-4;hull(dirt,.015);scene.add(dirt);
-const rnd=(a,b)=>a+Math.random()*(b-a);
-for(let i=0;i<9;i++){ // trees
-  const a=i/9*Math.PI*2+rnd(-.2,.2),r=rnd(6.2,7.6),g=new THREE.Group();g.position.set(Math.cos(a)*r,0,Math.sin(a)*r);
-  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18,.26,1.2,8),toon(0x8a5a33));tr.position.y=.6;tr.castShadow=true;g.add(tr);
-  const top=new THREE.Mesh(new THREE.IcosahedronGeometry(rnd(.8,1.1),1),toon([0x4fb848,0x5fcf55,0x3fa83f][i%3]));top.position.y=1.7;top.castShadow=true;hull(top,.05);g.add(top);scene.add(g)}
-// blobs
-const COLS=[0x4cc9ff,0xff6fb5,0x8be04e,0xffa23f],blobs=[];
-COLS.forEach((c,i)=>{
-  const g=new THREE.Group(),b=new THREE.Mesh(new THREE.SphereGeometry(.8,28,20),toon(c));b.scale.y=.9;b.position.y=.75;b.castShadow=true;hull(b,.05);g.add(b);
-  for(const sx of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),toon(0xffffff));e.position.set(sx*.26,.95,.66);hull(e,.12);g.add(e);
-    const p=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0x1d1b3a}));p.position.set(sx*.26,.95,.8);g.add(p)}
-  const a=i/4*Math.PI*2+.4;g.userData={a,r:3.2,ph:i*1.3,body:b};scene.add(g);blobs.push(g)});
-// clouds
-const clouds=[];for(let i=0;i<6;i++){const g=new THREE.Group();for(let k=0;k<3;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(rnd(.9,1.4),14,10),toon(0xffffff));s.position.set(k*1.2-1.2,rnd(-.2,.3),0);g.add(s)}
-  g.position.set(rnd(-30,30),rnd(7,12),rnd(-25,-8));scene.add(g);clouds.push(g)}
-function size(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-addEventListener('resize',size);size();
-let t=0,last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
-  const ca=t*.08;camera.position.set(Math.sin(ca)*17,9,Math.cos(ca)*17);camera.lookAt(0,-1.2,0);
-  for(const g of blobs){const u=g.userData,a=u.a+t*.35;g.position.set(Math.cos(a)*u.r,0,Math.sin(a)*u.r);g.rotation.y=-a;
-    const j=Math.abs(Math.sin(t*3+u.ph));g.position.y=j*1.1;u.body.scale.set(1+(1-j)*.12,.9-(1-j)*.12,1+(1-j)*.12)}
-  for(const c of clouds){c.position.x+=dt*.6;if(c.position.x>34)c.position.x=-34}
-  renderer.render(scene,camera);requestAnimationFrame(loop)}
-requestAnimationFrame(loop);
-}
+
+/* ---- boot ---- */
+$('#tagline').textContent=GAMES.length+' games · play with friends on any phone';
+$('#newsList').innerHTML=NEWS.map(([b,t])=>`<li><b>${b}</b><span>${esc(t)}</span></li>`).join('');
+renderChips();renderCont();render(true);
+if(!store.get('ba_hint',false)){store.set('ba_hint',true);setTimeout(()=>toast('Tip: long-press any game for details',3200),1800)}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>render(false),200)});
+})();
 </script>
 </body>
 </html>
