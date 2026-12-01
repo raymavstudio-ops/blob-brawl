@@ -224,6 +224,24 @@ body.photoing #actBtn,body.photoing #bait,body.photoing #topR,body.photoing #top
 #fcue.on,#fcue.warn{display:block}
 #fcue.warn{color:#ffd23f;animation:pulse .25s infinite alternate}
 #meter.warnflash #tbar{box-shadow:0 0 0 4px #ffd23f}
+#sbar{display:none;position:relative;height:12px;border:2.5px solid var(--ink);border-radius:7px;background:#fff;margin:-2px 0 6px}
+#sbar:before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+#sreq{position:absolute;top:-1px;bottom:-1px;width:16%;background:rgba(126,227,106,.9);border:2px solid var(--ink);border-radius:5px}
+#smark{position:absolute;top:-3px;bottom:-3px;width:6px;margin-left:-3px;background:#ff6fb5;border:2px solid var(--ink);border-radius:4px}
+#gauges{display:none;gap:6px;margin:0 0 4px}
+#gauges .gg{flex:1;height:16px;border:2.5px solid var(--ink);border-radius:8px;background:#fff;position:relative;overflow:hidden}
+#gauges .gg i{position:absolute;left:0;top:0;bottom:0;width:0;background:#4cc9ff}
+#gauges .gg:nth-child(3) i{background:#ffa23f}
+#gauges .gg span{position:absolute;inset:0;text-align:center;font:600 12px/12px 'Fredoka',sans-serif;color:var(--ink)}
+body.fight #gauges{display:flex}body.fight #sbar{display:block}
+#wheel{display:none;position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(122px,calc(env(safe-area-inset-bottom) + 118px));width:92px;height:92px;border-radius:50%;border:4px solid var(--ink);background:conic-gradient(#ffd23f var(--bk,0%),#fff 0);z-index:8;touch-action:none;pointer-events:auto;box-shadow:0 4px 0 var(--ink);align-items:center;justify-content:center}
+body.fight #wheel{display:flex}
+#wheel .wk{position:absolute;inset:10px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+#wheel .wk:after{content:'';position:absolute;left:50%;top:3px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#ff6fb5;border:3px solid var(--ink)}
+#wheel b{position:relative;font:400 14px 'Lilita One',sans-serif;color:var(--ink);pointer-events:none}
+#wheel.go{border-color:#2fbf4f;box-shadow:0 0 0 4px #7ee36a,0 4px 0 var(--ink)}
+#wheel.jam{border-color:#e03030;box-shadow:0 0 0 4px #ff8c8c,0 4px 0 var(--ink)}
+body.fight #bait,body.fight #baitpop,body.fight #roomChip{display:none}
 #wearbar{display:none;height:10px;border:2.5px solid var(--ink);border-radius:7px;background:#fff;overflow:hidden;margin:-2px 0 6px}
 #wearbar i{display:block;height:100%;width:0;background:#ff5a5a}
 #wearbar.tangle i{background:#ffd23f}
@@ -258,9 +276,12 @@ body.pan #mopts{visibility:hidden}
   <div id="pbar"><i id="pfill"></i></div>
   <div id="tbar"><div id="tzone"></div><div id="tmark"></div></div>
   <div id="wearbar"><i></i></div>
+  <div id="sbar"><div id="sreq"></div><div id="smark"></div></div>
+  <div id="gauges"><div class="gg"><i id="rfill"></i><span>ROD</span></div><div class="gg"><i id="lfill"></i><span>LINE</span></div><div class="gg"><i id="sfill"></i><span>FISH</span></div></div>
   <div style="text-align:center"><span id="mhint"></span></div>
 </div>
 <div id="mopts"><button id="bDrag"></button><button id="bAssist"></button></div>
+<div id="wheel"><div class="wk"></div><b>CRANK</b></div>
 <div id="feed"></div><div id="aimTag" class="aimtag"></div>
 <div id="fmsg"></div>
 <div id="hint2" class="hint2"></div>
@@ -736,7 +757,7 @@ function claimGoal(id){const g=ACH.find(a=>a.id===id)||LONGQ.find(a=>a.id===id);
 const badgeCount=()=>{if(!SAVE)return 0;let n=0;for(const l of[SAVE.qd.list,SAVE.qw.list])for(const q of l)if(q.prog>=q.need&&!q.cl)n++;for(const g of ACH)if(!SAVE.claimed[g.id]&&STATV[g.k]()>=g.t)n++;for(const g of LONGQ)if(!SAVE.claimed[g.id]&&STATV[g.k]()>=g.t)n++;
   const tr=SAVE.traps.some(t=>trapReady(t)>=1);return n+(tr?0:0)};
 /* tutorial */
-const TUT=['Open the map 🗺️ and travel to Lily Pond','Aim the ◎ target (mouse / drag), hold CAST, release in the green','Wait for a nibble... then tap HOOK!','Hold REEL - keep the needle in the green zone','Sell your fish at the Fish Market (town)','Buy a Bamboo Rod at the Tackle Shop','Open the quest board and claim a reward'];
+const TUT=['Open the map 🗺️ and travel to Lily Pond','Aim the ◎ target (mouse / drag), hold CAST, release in the green','Wait for a nibble... then tap HOOK!','PUMP the rod up, then CRANK the reel while lowering it - keep the needle green','Sell your fish at the Fish Market (town)','Buy a Bamboo Rod at the Tackle Shop','Open the quest board and claim a reward'];
 function tutDone(step){if(SAVE.tut===step){SAVE.tut++;updHud();if(SAVE.tut<TUT.length)toast('Next: '+TUT[SAVE.tut],3200);else{toast('Tutorial complete! The waters are yours.',3500);addCoins(150)}}}
 /* traps */
 const trapSlots=sp=>2+tlvOf(WORLD?WORLD.fame:0)-1+(BOATS[SAVE.gear.boat].traps||0);
@@ -1099,7 +1120,7 @@ function makeBobber(){const g=new THREE.Group(),top=new THREE.Mesh(new THREE.Sph
   const st=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.2,5),toon(0xffffff));st.position.y=.2;g.add(st);scene.add(g);return g}
 const fishHold=new THREE.Group();scene.add(fishHold);fishHold.visible=false;
 class Rig{
-  constructor(av){this.av=av;av.rig=this;this.st='idle';this.bob=makeBobber();this.bob.visible=false;this.ribbon=new Ribbon(14);this.ribbon.mesh.visible=false;this.pos=new V3();this.tgt=new V3();this.from=new V3();this.fT=0;this.fD=1;this.sw=0;this.rodA=-.55;this.bend=0;this.tens=0;this.dip=0;this.slack=1;this.fishMesh=null;this.fishId=-1;this.onLand=null;this.pull=0;this.tip=new V3();this.fx=0;this.fz=0}
+  constructor(av){this.av=av;av.rig=this;this.st='idle';this.bob=makeBobber();this.bob.visible=false;this.ribbon=new Ribbon(14);this.ribbon.mesh.visible=false;this.pos=new V3();this.tgt=new V3();this.from=new V3();this.fT=0;this.fD=1;this.sw=0;this.rodA=-.55;this.bend=0;this.tens=0;this.dip=0;this.slack=1;this.fishMesh=null;this.fishId=-1;this.onLand=null;this.pull=0;this.lift=0;this.tip=new V3();this.fx=0;this.fz=0}
   tipPos(o){this.av.rod.tip.getWorldPosition(o);return o}
   cast(tx,tz,dist){this.st='swing';this.sw=0;this.tgt.set(tx,0,tz);this.fD=.55+dist*.028;this.bob.visible=false}
   setFloat(tx,tz){this.st='float';this.tgt.set(tx,0,tz);this.bob.visible=true;this.ribbon.mesh.visible=true}
@@ -1115,7 +1136,7 @@ class Rig{
         this.bob.position.set(this.from.x+dx*s,lerp(this.from.y,wy(this.tgt.x,this.tgt.z),s)+Math.sin(s*Math.PI)*(1+d*.1),this.from.z+dz*s);rt=-.3;
         if(s>=1){this.st='float';splashAt(this.tgt.x,this.tgt.z,.8);SFX.splash(.7);if(this.onLand)this.onLand()}break}
      case 'float':{rt=-.4;const dp=this.dip;this.bob.position.set(this.tgt.x,wy(this.tgt.x,this.tgt.z)-dp*.16,this.tgt.z);this.bob.rotation.z=Math.sin(t*1.6)*.1;this.bob.scale.y=1;break}
-     case 'fight':{this.bob.position.set(this.fx,wy(this.fx,this.fz)-.04,this.fz);rt=-.55+this.tens*.2;bend=(.12+this.tens*.34+this.pull*.1)*(1.2-(this.av.rodPow||1)*.06);rate=14;break}
+     case 'fight':{this.bob.position.set(this.fx,wy(this.fx,this.fz)-.04,this.fz);rt=-.55+this.tens*.2-(this.lift||0)*.3;bend=(.12+this.tens*.34+this.pull*.1+(this.lift||0)*.12)*(1.2-(this.av.rodPow||1)*.06);rate=14;break}
      case 'retr':{this.fT+=dt;const s=Math.min(1,this.fT/.45);this.bob.position.lerpVectors(this.from,this.tip,s);this.bob.position.y+=Math.sin(s*Math.PI)*.8;rt=-.2;if(s>=1)this.hide();break}
      case 'hold':rt=-.95;rate=10;this.bob.visible=false;this.ribbon.mesh.visible=false;break;
      default:rt=-.55;if(this.bob.visible&&!this.ribbon.mesh.visible)this.bob.visible=false}
@@ -1528,7 +1549,7 @@ function updateEnv(dt,t){const s=curScn;if(!s)return;const spx=SPOTS[G.sc];WV.lv
 /* ================= player, input, fishing ================= */
 const ME={x:0,y:0,z:6,ry:Math.PI,sc:'town',av:null,rig:null,aim:0,zone:0,onBoat:false,boat:null,vx:0,vz:0,speed:0,id:0,ci:0,slot:0};
 const FS={st:'idle',pw:0,pdir:1,t:0,wait:0,tNib:0,nibs:0,fish:null,boss:0,shadow:null,win:0,winMax:0,drag:null,cd:0,cls:0,origin:new V3(),D0:8,ft:null,photoT:0,msgT:0};
-const inp={ix:0,iz:0,hold:false,steer:0};
+const inp={ix:0,iz:0,hold:false,steer:0,rod:0,cr:0,clutch:false};
 const keys={};
 const rod=()=>RODS[SAVE.gear.rod],reel=()=>REELS[SAVE.gear.reel],line=()=>LINES[SAVE.gear.line],boatT=()=>BOATS[SAVE.gear.boat];
 const isSpot=()=>typeof G.sc==='number';
@@ -1681,72 +1702,132 @@ function hook(){if(FS.st!=='bite')return;const f=FS.fish,perfect=FS.bt<FS.winMax
   if(f.junk){startJunk();return}
   startFight(f,rollSize(f,FS.boss),perfect)}
 function breakCombo(){if(G.combo){G.combo=0;updHud()}}
-function startJunk(){FS.ft={f:FS.fish,cm:FS.fish.cmin,junk:1,prog:.25,tens:.3,stam:0,mode:'swim',mt:9,hold:false,ang:0,dist:FS.D0,fx:0,fz:0,snapT:0,slackT:0,pullScale:.3,phase:0,phases:1,warn:0,perfect:0,y:-.4,t:0};FS.st='fight';ME.rig.st='fight';G.fighting=true;beginFightVis()}
+function startJunk(){FS.ft={f:FS.fish,cm:FS.fish.cmin,junk:1,prog:.25,tens:.3,stam:0,mode:'swim',mt:9,hold:false,ang:0,dist:FS.D0,fx:0,fz:0,snapT:0,slackT:0,pullScale:.3,phase:0,phases:1,warn:0,perfect:0,y:-.4,t:0};FS.st='fight';ME.rig.st='fight';G.fighting=true;beginFightVis();$('mhint').textContent='Junk! Circle the CRANK wheel (or hold R) to reel it in'}
 /* ---------- the fight ---------- */
 function startFight(f,cm,perfect){
   const kg=wtOf(f,cm),st=sizeT(f,cm),fp=f.boss?2+Math.min(f.bossInfo.spot,6)*.45+st*.4:.75+f.rar*.72+st*.7,gp=rod().pow*.6+line().str*.5*(1+buffV('line'));
-  let ps=clamp(fp/gp,.38,1.9)*(f.beh.includes('heavy')?1.12:1)*(SAVE.set.easy?.86:1);
-  FS.grade=null;ME.av.rodPow=rod().pow;if(SAVE.tut===3&&!SAVE.set.easy)toast('Tip: the ASSIST button (bottom left) makes reeling easier',4200);
-  FS.ft={f,cm,kg,st,prog:.2+(perfect?.14:0)+(perfect&&FS.bk==='strike'?.06:0),tens:.35,stam:1,mode:'swim',mt:1.2,hold:false,ang:0,angT:0,dist:FS.D0,fx:0,fz:0,snapT:0,slackT:0,pullScale:ps,phase:0,phases:f.boss?3:1,warn:0,perfect,y:-.5,jumpT:0,dir:rnd()<.5?-1:1,t:0,zap:0,counter:0,pull:.3,assistT:0,vy:0,
-    dur:f.boss?1.05+st*.15:1+Math.min(f.rar,3)*.25+st*.2,tT:0,zoneT:0,counterHits:0,counterT:0,saves:0,danger:0,scrape:0,untangle:0,lastSign:0,lastHold:false,slapT:0,hotF:0,slackW:0,sl:0,next:'swim'};
+  let ps=(1+(clamp(fp/gp,.38,1.9)-1)*.5)*(f.beh.includes('heavy')?1.12:1)*(SAVE.set.easy?.86:SAVE.set.pro?1.03:1)*(SAVE.tut===3?.85:1);
+  FS.grade=null;ME.av.rodPow=rod().pow;if(SAVE.tut===3&&!SAVE.set.easy)toast('Pump the rod up, crank while lowering. ASSIST (bottom left) helps.',4800);
+  FS.ft={f,cm,kg,st,prog:.2+(perfect?.14:0)+(perfect&&FS.bk==='strike'?.06:0),tens:.35,stam:1,mode:'swim',mt:1.2,hold:false,ang:0,angT:0,dist:FS.D0,fx:0,fz:0,snapT:0,slackT:0,pullScale:ps,phase:0,phases:f.boss?3:f.rar>=3?2:1,warn:0,perfect,y:-.5,jumpT:0,dir:rnd()<.5?-1:1,t:0,zap:0,counter:0,pull:.3,assistT:0,vy:0,
+    dur:f.boss?.85+st*.12:(.7+Math.min(f.rar,3)*.3+st*.2),tT:0,zoneT:0,counterHits:0,counterT:0,saves:0,danger:0,scrape:0,untangle:0,lastSign:0,lastHold:false,slapT:0,hotF:0,slackW:0,sl:0,next:'swim',L:0,lastL:0,bank:0,cr:0,clu:0,integ:1,hT:0,surgeT:rr(2,3.4),sg:0,sgL:1,sgA:0,drf:rnd()*6,cWin:0,cOK:1,cReq:.7,fakeTo:null,pumps:0,pkL:0,trL:0,mxv:0,cs:0,wa:0,prac:!!FS.prac};
   FS.st='fight';ME.rig.st='fight';ME.rig.setFish(f.id);G.fighting=true;G.bossFight=!!f.boss;hint2('');beginFightVis();if(f.boss){fmsg('LEGENDARY!',1200);SFX.phase();shake(.25)}
-  $('mhint').textContent='Hold REEL. Ease off when it runs!'}
+  $('mhint').textContent='Lift the rod to pump, crank while lowering it';document.body.classList.add('fight')}
 let fishVis=null;
 function beginFightVis(){const f=FS.ft.f;if(fishVis)endFightVis();const m=getFishModel(f.id),s=clamp(FS.ft.cm/100*1.1,.25,3.2);m.scale.setScalar(s);const w=new THREE.Group();w.add(m);curScn.g.add(w);fishVis=w;w.position.set(ME.rig.tgt.x,-.4,ME.rig.tgt.z);FS.ft.fx=ME.rig.tgt.x;FS.ft.fz=ME.rig.tgt.z;
-  $('meter').classList.add('on');$('cbar').style.display='none';$('pbar').style.display='block';$('tbar').style.display='block';buildMeterSegs()}
-function endFightVis(){if(fishVis){fishVis.parent&&fishVis.parent.remove(fishVis);fishVis=null}FS.ft=null;G.fighting=false;G.bossFight=false;$('meter').classList.remove('on');$('meter').classList.remove('warnflash');$('tbar').classList.remove('danger');setCue('');$('wearbar').style.display='none';creak(0)}
+  document.body.classList.add('fight');$('meter').classList.add('on');$('cbar').style.display='none';$('pbar').style.display='block';$('tbar').style.display='block';buildMeterSegs()}
+function endFightVis(){document.body.classList.remove('fight');inp.rod=0;inp.cr=0;inp.clutch=false;inp.hold=false;if(fishVis){fishVis.parent&&fishVis.parent.remove(fishVis);fishVis=null}FS.ft=null;G.fighting=false;G.bossFight=false;$('meter').classList.remove('on');$('meter').classList.remove('warnflash');$('tbar').classList.remove('danger');setCue('');$('wearbar').style.display='none';creak(0)}
 function buildMeterSegs(){const pb=$('pbar');pb.querySelectorAll('.seg').forEach(e=>e.remove())}
-const PULL={swim:.26,warn:.34,run:1,dive:.82,jump:.95,dart:.9,zap:.7,tired:.1,slap:.55,rock:.8,tangle:.12};
+const PULL={swim:.26,warn:.34,run:.95,dive:.76,jump:.9,dart:.88,zap:.68,tired:.1,slap:.52,rock:.78,tangle:.12};
 const DRAGM=[{t:.8,r:.88,s:.12},{t:1,r:1,s:0},{t:1.2,r:1.14,s:-.12}];
-const warnTime=F=>(.9-F.f.rar*.12-(F.f.boss?.08:0))*(SAVE.set.easy?1.4:1);
-function cueText(F,M){switch(M){case'run':case'dart':return F.dir>0?'RUN ▶  pull ◀':'◀ RUN  pull ▶';case'rock':return'ROCKS! '+(F.dir>0?'steer ◀':'steer ▶')+' & ease off';case'slap':return'TAIL SLAP! ease off';case'dive':return'DIVE! hold steady';case'jump':return'JUMP! ease off';case'zap':return'ZAP! ease off';case'tangle':return'TANGLED! wiggle ◀ ▶ or mash REEL';case'tired':return'It is tiring. REEL!';default:return''}}
+/* PUMP-AND-REEL: difficulty -1 easy assist, 0 normal, 1 pro */
+const dif=()=>SAVE.set.easy?-1:SAVE.set.pro?1:0;
+const warnTime=F=>(.9-F.f.rar*.12-(F.f.boss?.08:0))*(SAVE.set.easy?1.4:SAVE.set.pro?.85:1);
+const FIGHTM=['run','dive','jump','dart','zap','slap','rock'];
+function cueText(F,M){switch(M){case'run':case'dart':return F.dir>0?'RUN ▶  steer ◀':'◀ RUN  steer ▶';case'rock':return'ROCKS! '+(F.dir>0?'steer ◀':'steer ▶')+' & clutch';case'slap':return'TAIL SLAP! clutch';case'dive':return'DIVE! lower the rod';case'jump':return'JUMP! clutch';case'zap':return'ZAP! clutch';case'tangle':return'TANGLED! wiggle ◀ ▶ or crank';case'tired':return'It is tiring. PUMP + CRANK!';default:return''}}
 function setCue(txt,cls){const el=$('fcue');if(!el)return;if(el._t!==txt||el._c!==cls){el._t=txt;el._c=cls;el.textContent=txt;el.className=txt?cls:''}}
-function nextMode(F){const f=F.f,b=f.beh,boss=f.boss,ph=F.phase,rar=f.rar,sp=SPOTS[G.sc]||{};
+const newReq=(F,M)=>clamp(.5+.07*F.f.rar+(M==='dart'?.12:0)+(M==='rock'?.1:0)+(Math.random()-.5)*.24,.4,.95);
+function nextMode(F){const f=F.f,b=f.beh,boss=f.boss,ph=F.phase,rar=f.rar,sp=SPOTS[G.sc]||{},dg=dif();
   if(F.stam<.22&&Math.random()<.7){F.mode='tired';F.mt=rr(1.2,2);return}
   const W={swim:2.3-ph*.3-rar*.15,run:b.includes('run')?2.2:.9,dive:b.includes('dive')?1.8:.4,jump:b.includes('jump')?1.8:.25,dart:b.includes('dart')?1.6:0,zap:b.includes('zap')?1.2:0,
     slap:(rar>=1&&!b.includes('crab'))?.35+rar*.22+(b.includes('slap')?.5:0):0,rock:sp.rocky&&rar>=1?.5+rar*.18:0,tangle:b.includes('tangle')?.8:sp.weed&&rar>=1?.35:0};
   if(boss){W.run+=1;W.dive+=.5;W.jump+=ph*.6;W.slap+=.2}
-  if(rar===0){W.run*=.6;W.dive*=.5;W.jump*=.5;W.slap=0;W.rock=0;W.tangle*=.4}
-  if(F.mode==='run')W.run=0;let tw=0;for(const k in W)tw+=W[k];let r=rnd()*tw,m='swim';for(const k in W){r-=W[k];if(r<=0){m=k;break}}
+  if(rar===0){W.run*=1.1;W.dive*=.8;W.jump*=.8;W.slap=0;W.rock=0;W.tangle*=.4}
+  if(F.mode==='run')W.run=0;
+  /* normal fish also run, dart and thrash now: everything gets a baseline */
+  let tw=0;for(const k in W)tw+=W[k];let r=rnd()*tw,m='swim';for(const k in W){r-=W[k];if(r<=0){m=k;break}}
   F.next=m;F.warn=m==='swim'?0:warnTime(F);F.mode='warn';F.mt=F.warn;if(m==='run'||m==='dart'||m==='rock')F.dir=-F.dir||1;
+  F.fakeTo=null;
+  if(m!=='swim'&&rar>=1&&dg>=0&&Math.random()<(.1+rar*.07+(boss?.1:0)+(boss&&ph>=2?.12:0))*(dg>0?1.25:1)){const alts=FIGHTM.filter(k=>k!==m&&W[k]>0);if(alts.length)F.fakeTo=alts[(Math.random()*alts.length)|0]}
+  F.cReq=newReq(F,m);
   if(m!=='swim'){ME.rig.dip=1;SFX.warn()}}
 function updFight(dt){const F=FS.ft,rg=ME.rig;F.t+=dt;
-  if(F.junk){F.prog+=dt*.35*(inp.hold?1.4:0.5);F.tens=.45;rg.tens=.4;if(F.prog>=1){landFish();return}updFightVis(dt);return}
+  if(F.junk){const cr0=inp.hold||(inp.cr||0)>.3;F.prog+=dt*.35*(cr0?1.4:0.5);F.tens=.45;rg.tens=.4;if(F.prog>=1){landFish();return}updFightVis(dt);return}
+  const dg=dif(),dm=DRAGM[SAVE.set.drag],ri=SAVE.gear.rod,gi=(ri+SAVE.gear.reel+SAVE.gear.line)/13,boss=!!F.f.boss,fr=F.f.rar;
   F.mt-=dt;if(F.mt<=0){
-    if(F.mode==='warn'){F.mode=F.next;const M=F.mode;F.mt=M==='run'?rr(1.3,2.1):M==='dive'?rr(1.2,1.8):M==='jump'?.75:M==='dart'?.5:M==='zap'?rr(1,1.6):M==='slap'?1.5:M==='rock'?rr(1.6,2.2):M==='tangle'?4.5:1;
+    if(F.mode==='warn'){let M=F.next;if(F.fakeTo){M=F.fakeTo;F.fakeTo=null;fmsg('FAKE-OUT!',650);SFX.warn();if(M==='run'||M==='dart'||M==='rock'){F.dir=-F.dir||1;F.cReq=newReq(F,M)}}F.mode=M;
+      F.mt=(M==='run'?rr(1.3,2.1):M==='dive'?rr(1.2,1.8):M==='jump'?.75:M==='dart'?.5:M==='zap'?rr(1,1.6):M==='slap'?1.5:M==='rock'?rr(1.6,2.2):M==='tangle'?4.5:1)*(M==='run'||M==='dive'||M==='zap'?(1+.05*fr)*(dg>0?1.15:1):1);
+      if(M==='run'||M==='dart'||M==='rock'){F.cWin=clamp((1.15-.12*fr-(boss?.12:0))*(dg>0?.85:1),.4,1.3);F.cOK=0}
       if(M==='jump'){F.vy=3.4+F.cm*.004;F.y=-.2;fmsg('JUMP!',500)}else if(M==='run')fmsg(F.dir>0?'RUN ▶':'◀ RUN',600);else if(M==='dive')fmsg('DIVE!',500);else if(M==='slap'){F.slapT=0;fmsg('TAIL SLAP!',600)}else if(M==='rock')fmsg('ROCKS!',600);else if(M==='tangle'){fmsg('TANGLED!',700);F.untangle=0}
       if(M!=='swim'&&M!=='tired')vib(20)}
     else{if((F.mode==='run'||F.mode==='dart'||F.mode==='rock')&&F.counterT>.6)F.counterHits++;F.counterT=0;
       if(F.mode==='tangle'){F.prog=Math.max(0,F.prog-.12);F.stam=Math.min(1,F.stam+.15);fmsg('Shook free...',700);F.mode='swim';F.mt=.8}else nextMode(F)}}
-  const hold=inp.hold,pn=PULL[F.mode]*(F.mode==='swim'?.7+F.stam*.5:1);F.pull=pn;
-  const steerM=F.mode==='run'||F.mode==='dart'||F.mode==='rock';
-  let counter=steerM?clamp(-inp.steer*F.dir,0,1):0;if(steerM&&SAVE.set.easy)counter=Math.max(counter,.6);F.counter=counter;if(counter>.5)F.counterT+=dt;
-  let spike=0;if(F.mode==='zap'){F.zap+=dt;spike=Math.sin(F.zap*18)>.3?.35:0}else if(F.mode==='slap'){F.slapT+=dt;const on=Math.sin(F.slapT*9)>.5;spike=on?.7:0;if(on&&!F.sl){F.sl=1;splashAt(F.fx,F.fz,.9);SFX.splash(.6);shake(.05)}else if(!on)F.sl=0}
-  const dm=DRAGM[SAVE.set.drag],ps=F.pullScale*(1+F.phase*.07)*(1-.3*counter);
-  const base=.1+pn*ps*.55+spike*ps,add=hold?.26*(1-reel().drag*.55)*dm.t:0,target=Math.min(1.4,base+add);F.tens+=(target-F.tens)*Math.min(1,dt*5.5);
-  const calm=buffV('calm'),ez=SAVE.set.easy?.06:0,fr=F.f.rar,fb=F.f.boss?.015:0,zl=clamp(.27+.02*fr+fb-.1*calm-ez,.12,.5),zh=clamp(.78-.025*fr-fb+.1*calm+ez,.6,.95),inZone=F.tens>=zl&&F.tens<=zh;
+  const pn=PULL[F.mode]*(F.mode==='swim'?.7+F.stam*.5:1);F.pull=pn;
+  const steerM=F.mode==='run'||F.mode==='dart'||F.mode==='rock',fighting=steerM||F.mode==='dive'||F.mode==='jump'||F.mode==='zap'||F.mode==='slap';
+  /* ---- inputs: rod lift (pump), side pressure, crank speed, clutch ---- */
+  if(inp.hold)F.hT=Math.min(3,F.hT+dt);else F.hT=Math.max(0,F.hT-dt*3);
+  const cIn=Math.max(inp.cr||0,inp.hold?Math.min(2.4,.7+F.hT*.8):0);F.cr+=(cIn-F.cr)*Math.min(1,dt*10);
+  const ce=F.cr,gr=.6+.4*reel().spd,hold=cIn>.5;
+  const rtgt=clamp(inp.rod||0,0,1);F.L+=(rtgt-F.L)*Math.min(1,dt*(3.4+ri*.5));const rv=(F.L-F.lastL)/Math.max(dt,1e-4);F.lastL=F.L;const rising=Math.max(0,rv);
+  const clutchIn=!!(inp.clutch||(typeof keys!=='undefined'&&keys.shift));F.clu+=((clutchIn?1:0)-F.clu)*Math.min(1,dt*10);
+  /* counter-steer: direction AND magnitude must match the run */
+  let counter=0;if(steerM){const p=clamp(-inp.steer*F.dir,0,1.3),tol=dg>0?.3:dg<0?.55:.4;counter=clamp(1-Math.abs(p-F.cReq)/tol,0,1);if(SAVE.set.easy)counter=Math.max(counter,.6)}
+  F.counter=counter;if(counter>.5)F.counterT+=dt;
+  if(F.cWin>0&&steerM){if(counter>.5){F.cOK=1;F.cWin=0;if(!SAVE.set.easy){fmsg('COUNTERED!',450);SFX.coin()}}else{F.cWin-=dt;if(F.cWin<=0){F.tens=Math.min(1.4,F.tens+.2);F.prog=Math.max(0,F.prog-.04);fmsg('TOO LATE! match the pressure',700);vib(30)}}}
+  let spike=0;if(F.mode==='zap'){F.zap+=dt;spike=Math.sin(F.zap*18)>.3?.35:0}else if(F.mode==='slap'){F.slapT+=dt;const on=Math.sin(F.slapT*9)>.5;spike=on?.55:0;if(on&&!F.sl){F.sl=1;splashAt(F.fx,F.fz,.9);SFX.splash(.6);shake(.05)}else if(!on)F.sl=0}
+  /* mini-surges: every few seconds even a common fish tugs */
+  if(F.mode==='swim'){F.surgeT-=dt;if(F.surgeT<=0&&F.sg<=0){F.sgL=F.sg=rr(.6,.95);F.sgA=(.22+.065*fr+(boss?.05:0))*(dg>0?1.1:dg<0?.7:1);F.surgeT=rr(2.4,4.4)*(dg>0?.85:dg<0?1.3:1)*(boss&&F.phase>=2?.6:1);ripple(F.fx,F.fz,.7);SFX.plip()}}
+  let sur=0;if(F.sg>0){F.sg-=dt;sur=F.sgA*Math.sin(Math.PI*(1-Math.max(0,F.sg)/F.sgL))*clamp(F.pullScale,.6,1.6)}
+  const ps=F.pullScale*(1+F.phase*.07)*(1-.3*counter);
+  const drift=.05*Math.sin(F.t*1.3+F.drf)+.03*Math.sin(F.t*2.9+F.drf*1.7),wob=boss&&F.phase===1?.07*Math.sin(F.t*2.6):0;
+  const base=.1+pn*ps*.55+spike*ps+sur+drift+wob;
+  /* zone */
+  const calm=buffV('calm'),ez=SAVE.set.easy?.06:0,fb=boss?.015:0,zl=clamp(.3+.02*fr+fb-.1*calm-ez-.05*gi+(dg>0?.02:0),.12,.5),zh=clamp(.74-.025*fr-fb+.1*calm+ez+.08*gi-(dg>0?.02:0),.6,.95),inZone=F.tens>=zl&&F.tens<=zh;
+  /* tension: fish pull + rod lift + crank load; clutch lets line out */
+  const hi=2.3*(boss&&F.phase===2?.86:1)*(dg<0?1.15:dg>0?.96:1),empty=F.bank<.004;
+  let cl=.1*clamp(ce/1.6,0,1.6);if(ce>hi)cl+=(ce-hi)*.3;if(empty&&ce>.35)cl+=.26*ce*(dg>0?1.2:1);
+  const cf=1-.5*F.clu,Tt=base*(1-.62*F.clu)+(.32*F.L*(1.08-.04*ri)+.07*rising+cl)*cf;
+  F.tens+=(Tt-F.tens)*Math.min(1,dt*7);F.tens=clamp(F.tens,0,1.4);
   F.tT+=dt;if(inZone)F.zoneT+=dt;if(F.tens>.9)F.danger+=dt;
-  if(F.tens>.92){F.snapT+=dt*(SAVE.set.easy?.55:1);if(Math.floor(F.t*8)%2===0)vib(10)}else F.snapT=Math.max(0,F.snapT-dt*1.4);
+  /* pump: a decisive rod lift banks line; fish fighting or over-tension spoils it */
+  const pk=.27/F.dur*(1+.1*ri)*(dg<0?1.25:dg>0?.95:1)*(F.mode==='tired'?2:steerM&&counter<.5?.4:fighting?.7:1)*(F.tens>zh+.04?.2:inZone?1:.55)*(1-.6*F.clu)*(F.mode==='tangle'?0:1);
+  const bmax=.14;
+  if(rv>.12){F.pkL=Math.max(F.pkL,F.L);F.mxv=Math.max(F.mxv,rv)}
+  else if(rv<-.12){if(F.pkL>F.trL+.01){const amp=F.pkL-F.trL,sp=F.mxv>1.2?1:F.mxv>.6?.7:.3;if(amp>=.3){F.bank=Math.min(bmax,F.bank+amp*pk*sp);F.pumps++;SFX.tick();vib(8)}}F.pkL=0;F.mxv=0;F.trL=F.L}
+  if(F.mode!=='tired'&&F.L<.2&&F.clu<.3)F.stam=Math.min(1,F.stam+dt*.01);
+  if(rising>0&&inZone)F.stam-=rising*dt*.05/(.5+F.st*.6+(boss?.8:0));
+  if(ce>=.7&&ce<=hi*.95)F.cs=Math.min(1,F.cs+dt*2.2);else F.cs=Math.max(0,F.cs-dt*8);
+  /* crank: only takes in banked line, best while the rod is lowered */
+  const take=Math.min(F.bank,ce*gr*.14*dt*(1-.75*F.L)*F.cs*(inZone?1:.45)*(1-.6*F.clu)*(F.mode==='rock'?.5:1)*(boss&&F.phase===2?.9:1)*(F.mode==='tangle'?0:1)),spd=ce>.3?1:0;
+  if(F.mode==='tangle'){F.prog=Math.max(0,F.prog-dt*.01)}else{F.bank=Math.max(0,F.bank-take-dt*.03);F.prog+=take}
+  if(Math.floor(F.cr*F.t*2.2)!==Math.floor(F.cr*(F.t-dt)*2.2)&&F.cr>.4)SFX.tick();
+  F.wa=(F.wa+F.cr*dt*360)%360;
+  /* the fish takes line whenever you are not holding it */
+  const dec=(.012+.03*pn*(.6+.4*Math.min(ps,1.4)))*(1+.25*Math.min(fr,3))*(boss?.39:1)*(dg<0?.6:dg>0?1.08:1)*(1-.45*F.L);F.prog-=dt*dec;if(F.clu>.05)F.prog-=dt*F.clu*(.03+.06*pn*ps);F.prog=Math.max(0,F.prog);
+  /* snapping, line fatigue, hook throw */
+  if(F.tens>.92){F.snapT+=dt*(dg<0?.55:dg>0?1.2:1);if(Math.floor(F.t*8)%2===0)vib(10)}else F.snapT=Math.max(0,F.snapT-dt*1.4);
   if(F.snapT>.22)F.hotF=1;else if(F.hotF&&F.snapT<.05&&F.tens<.85){F.hotF=0;F.saves++;fmsg('SAVED!',650);SFX.coin();vib(25);burstAt(rg.tip.x,rg.tip.y,rg.tip.z,'#8be04e',10,2.5,.6)}
-  if(F.snapT>.5+reel().drag*.35+dm.s)return snapLine();
-  if(F.tens<.17&&F.mode!=='tired'&&F.mode!=='warn'&&F.mode!=='tangle'){F.slackT+=dt;F.slackW=1;if(F.slackT>2.4){return escape('The hook slipped!')}}else{if(F.slackW&&F.slackT>1.3&&F.tens>=.2){fmsg('CAUGHT UP!',500);F.saves+=.5}F.slackW=0;F.slackT=Math.max(0,F.slackT-dt)}
+  if(F.snapT>.42+reel().drag*.3+dm.s-(dg>0?.08:0))return snapLine();
+  let dmg=0;if(F.tens>.82)dmg+=(F.tens-.82)*1.1;if(ce>hi)dmg+=(ce-hi)*.12;if(empty&&ce>.5)dmg+=.16*ce;
+  const lstr=Math.pow(line().str*(1+buffV('line')),.6)*(dg<0?1.3:dg>0?.9:1)*(.9+.4*gi);
+  if(dmg>0)F.integ-=dt*dmg/lstr;else if(F.tens<.6)F.integ=Math.min(1,F.integ+dt*.03);
+  if(F.integ<=0)return snapLine('LINE WORN OUT!');
+  const slThr=Math.max(.8,(1.9-fr*.2-(boss?.25:0))*(dg<0?1.7:dg>0?.8:1));
+  if(F.tens<.19&&F.mode!=='tired'&&F.mode!=='warn'&&F.mode!=='tangle'){F.slackT+=dt;F.slackW=1;if(F.slackT>slThr)return escape('The hook slipped!')}else{if(F.slackW&&F.slackT>.6&&F.tens>=.22){fmsg('CAUGHT UP!',500);F.saves+=.5}F.slackW=0;F.slackT=Math.max(0,F.slackT-dt)}
   if(F.mode==='rock'){const over=F.tens-.58*(1+.2*counter);if(over>0)F.scrape+=dt*over*2.4;else F.scrape=Math.max(0,F.scrape-dt*.5);if(F.scrape>=1)return snapLine('LINE FRAYED ON THE ROCKS!')}else F.scrape=Math.max(0,F.scrape-dt*.8);
   if(F.mode==='tangle'){const sg=inp.steer>.5?1:inp.steer<-.5?-1:0;if(sg&&sg!==F.lastSign){F.lastSign=sg;F.untangle+=.22*(SAVE.set.easy?1.6:1)}if(hold&&!F.lastHold)F.untangle+=.16;if(SAVE.set.easy)F.untangle+=dt*.22;if(F.untangle>=1){F.mode='swim';F.mt=.8;fmsg('FREE!',600);SFX.coin()}}
   F.lastHold=hold;
-  if(F.mode==='tangle'){F.prog=Math.max(0,F.prog-dt*.01)}
-  else if(hold){const rate=.12*reel().spd*dm.r*(1-pn*ps*.42)*(inZone?1:.55)*(1+.25*counter)*(F.mode==='rock'?.45:F.mode==='tired'?1.6:1)/(.75+Math.pow(F.cm/80,.35)*.35)/F.dur;F.prog+=dt*Math.max(.01,rate);if(inZone)F.stam-=dt*.06*(1+counter*.4)/(.5+F.st*.6+(F.f.boss?.8:0));if(Math.floor(F.t*10)!==Math.floor((F.t-dt)*10))SFX.tick()}
-  else F.prog=Math.max(0,F.prog-dt*.05*pn*ps*(F.f.boss?.55:1));
-  if(F.assistT>0)F.assistT-=dt;
-  if(F.prog>=1){if(F.phase<F.phases-1){F.phase++;F.prog=.5;F.stam=1;F.mode='swim';F.mt=1;fmsg('PHASE '+(F.phase+1)+'!',1200);SFX.phase();shake(.3);vib([80,50,120]);splashAt(F.fx,F.fz,2.4)}else return landFish()}
+  if(F.prog<=0&&F.t>1.5)return escape('It got away!');
+  if(F.prog>=1){if(F.phase<F.phases-1){F.phase++;F.prog=.5;F.stam=1;F.bank=0;F.mode='swim';F.mt=1;F.integ=Math.min(1,F.integ+.3);fmsg('PHASE '+(F.phase+1)+'!',1200);SFX.phase();shake(.3);vib([80,50,120]);splashAt(F.fx,F.fz,2.4)}else return landFish()}
   const angT=F.mode==="run"||F.mode==="dart"?F.dir*.75:F.mode==='rock'?F.dir*.95:F.mode==="dive"?0:Math.sin(F.t*.8)*.22;F.ang+=(angT-F.ang)*Math.min(1,dt*(F.mode==='dart'?4:1.6));
   updFightVis(dt);
-  rg.tens=F.tens;rg.pull=pn;creak(F.tens);$('tbar').classList.toggle('danger',F.tens>.88);
-  $('tmark').style.left=clamp(F.tens/1.1*100,0,100)+'%';$('tzone').style.left=(zl/1.1*100)+'%';$('tzone').style.width=((zh-zl)/1.1*100)+'%';
-  const per=(F.phase+F.prog)/F.phases;$('pfill').style.width=clamp(per*100,0,100)+'%';
-  if(F.phases>1&&!$('pbar').querySelector('.seg')){for(let i=1;i<F.phases;i++){const s=document.createElement('div');s.className='seg';s.style.left=(i/F.phases*100)+'%';$('pbar').appendChild(s)}}
-  const M=F.mode==='warn'?F.next:F.mode;setCue(cueText(F,M),F.mode==='warn'?'warn':'on');$('meter').classList.toggle('warnflash',F.mode==='warn');
-  const wb=$('wearbar');if(F.mode==='rock'||F.mode==='tangle'){wb.style.display='block';wb.className=F.mode;wb.firstElementChild.style.width=clamp((F.mode==='rock'?F.scrape:F.untangle)*100,0,100)+'%'}else wb.style.display='none';
-  $('mhint').textContent=F.mode==='warn'?'Get ready!':F.mode==='tired'?'It is tiring. Reel!':hold?'Keep the needle in the green':'Hold REEL'}
+  rg.tens=F.tens;rg.pull=pn;rg.lift=F.L;creak(F.tens);fightHud(F,zl,zh,counter,steerM,ce,hi);}
+const HUD={};
+function fightHud(F,zl,zh,counter,steerM,ce,hi){const g=k=>HUD[k]||(HUD[k]=$(k));
+  g('tbar').classList.toggle('danger',F.tens>.88);
+  g('tmark').style.left=clamp(F.tens/1.1*100,0,100)+'%';g('tzone').style.left=(zl/1.1*100)+'%';g('tzone').style.width=((zh-zl)/1.1*100)+'%';
+  const per=(F.phase+F.prog)/F.phases;g('pfill').style.width=clamp(per*100,0,100)+'%';
+  if(F.phases>1&&!g('pbar').querySelector('.seg')){for(let i=1;i<F.phases;i++){const s=document.createElement('div');s.className='seg';s.style.left=(i/F.phases*100)+'%';g('pbar').appendChild(s)}}
+  g('rfill').style.width=F.L*100+'%';g('lfill').style.width=clamp(F.integ*100,0,100)+'%';g('lfill').style.background=F.integ>.5?'#5ad06a':F.integ>.25?'#ffd23f':'#ff5a5a';g('sfill').style.width=clamp(F.stam*100,0,100)+'%';
+  const w=g('wheel');if(w){w.firstElementChild.style.transform='rotate('+(F.wa||0).toFixed(0)+'deg)';w.style.setProperty('--bk',(clamp(F.bank/.14,0,1)*100).toFixed(0)+'%');w.classList.toggle('go',F.bank>.03&&F.L<.6);w.classList.toggle('jam',ce>hi*.9)}
+  const dirv=F.mode==='warn'?(F.next==='run'||F.next==='dart'||F.next==='rock'):steerM;
+  g('sreq').style.display=dirv?'block':'none';if(dirv){const c=50-F.dir*F.cReq*45;g('sreq').style.left=(c-8)+'%'}
+  g('smark').style.left=(50+clamp(inp.steer||0,-1,1)*45)+'%';
+  const wb=g('wearbar');if(F.mode==='rock'||F.mode==='tangle'){wb.style.display='block';wb.className=F.mode;wb.firstElementChild.style.width=clamp((F.mode==='rock'?F.scrape:F.untangle)*100,0,100)+'%'}else wb.style.display='none';
+  const M=F.mode==='warn'?F.next:F.mode;let cue=cueText(F,M),cc=F.mode==='warn'?'warn':'on',coach=SAVE.tut===3||SAVE.set.easy||F.prac;
+  if(F.fakeTo&&F.mode==='warn'&&!coach)cue=cueText(F,F.next);
+  if(!cue){if(F.slackW&&F.slackT>.5){cue='SLACK! crank before it spits the hook';cc='warn'}else if(F.tens>.78){cue='CLUTCH or LOWER THE ROD!';cc='warn'}else if(F.sg>0){cue='TUG! clutch';cc='warn'}else if(coach){cue=F.bank>.05?'CRANK ⟳ while you lower the rod':F.L>.35?'Now lower the rod ▼':'PUMP: lift the rod ▲'}}
+  setCue(cue,cc);g('meter').classList.toggle('warnflash',F.mode==='warn');
+  g('mhint').textContent=F.mode==='warn'?'Get ready!':F.mode==='tired'?'It is tiring. Pump and crank fast!':F.tens>.78?'Too tight! Clutch or lower the rod':F.bank>.05?'Crank while you lower the rod':ce>hi*.9?'Crank too fast, it jams!':'Lift to pump, crank while lowering'}
 function updFightVis(dt){const F=FS.ft,rg=ME.rig,aim=ME.aim+F.ang;F.dist=3.2+(1-Math.min(1,F.prog))*(FS.D0-3.2);const [dx,dz]=aimDir(aim);let fx=FS.origin.x+dx*F.dist,fz=FS.origin.z+dz*F.dist;
   if(!curScn.ok(fx,fz)){F.dist=Math.max(3,F.dist-1);fx=FS.origin.x+dx*F.dist;fz=FS.origin.z+dz*F.dist;if(!curScn.ok(fx,fz)){fx=rg.tgt.x;fz=rg.tgt.z}}
   F.fx+=(fx-F.fx)*Math.min(1,dt*6);F.fz+=(fz-F.fz)*Math.min(1,dt*6);rg.fx=F.fx;rg.fz=F.fz;
@@ -1756,16 +1837,18 @@ function updFightVis(dt){const F=FS.ft,rg=ME.rig,aim=ME.aim+F.ang;F.dist=3.2+(1-
     const tip=rg.tip,toTip=Math.atan2(tip.x-F.fx,tip.z-F.fz),yaw=(F.mode==='run'||F.mode==='dart'||F.mode==='dive')?toTip+Math.PI*.75*F.dir*(F.mode==='dive'?0:1)+(F.mode==='dive'?Math.PI:0):toTip+Math.PI+Math.sin(F.t*3)*.4;
     let da=yaw-(fishVis.userData.yy||0);da=Math.atan2(Math.sin(da),Math.cos(da));fishVis.userData.yy=(fishVis.userData.yy||0)+da*Math.min(1,dt*5);fishVis.rotation.y=fishVis.userData.yy;fishVis.rotation.z=F.mode==='jump'?Math.sin(F.t*14)*.4:0;fishVis.rotation.x=F.mode==='jump'?-.5+F.vy*.1:0;fishVis.userData.lx=F.fx;fishVis.userData.lz=F.fz;const mm=fishVis.children[0];if(mm)mm.rotation.y=Math.sin(F.t*(7+F.pull*9))*.28*(F.mode==='tired'?.4:1)}
   if(Math.random()<dt*(F.mode==='run'?14:3))ripple(F.fx+rr(-.4,.4),F.fz+rr(-.4,.4),.5);if(F.mode==='run'&&Math.random()<dt*10)burstAt(F.fx,.1,F.fz,'#ffffff',2,1.5,.4)}
-function snapLine(msg){const F=FS.ft;SFX.snap();creak(0);fmsg(msg||'LINE SNAPPED!',1100);vib([120,60,120]);shake(.2);stat('snaps');breakCombo();burstAt(ME.rig.tip.x,ME.rig.tip.y,ME.rig.tip.z,'#ffffff',10,3,.5);endFightVis();killBiter();ME.rig.hide();FS.st='idle';FS.cd=1;hint2('')}
-function escape(msg){fmsg(msg,1100);SFX.err();stat('escapes');breakCombo();endFightVis();ME.rig.retrieve();FS.st='idle';FS.cd=.8}
+function practiceEnd(ok,msg){SFX[ok?'catch':'err']();toast(ok?'Practice fish landed! (not kept)':(msg||'Lost it. Try again!'),2600);endFightVis();ME.rig.retrieve();FS.st='idle';FS.cd=.8}
+function snapLine(msg){const F=FS.ft;if(F&&F.prac)return practiceEnd(false,(msg||'Line snapped')+' (practice). Clutch earlier!');SFX.snap();creak(0);fmsg(msg||'LINE SNAPPED!',1100);vib([120,60,120]);shake(.2);stat('snaps');breakCombo();burstAt(ME.rig.tip.x,ME.rig.tip.y,ME.rig.tip.z,'#ffffff',10,3,.5);endFightVis();killBiter();ME.rig.hide();FS.st='idle';FS.cd=1;hint2('')}
+function escape(msg){if(FS.ft&&FS.ft.prac)return practiceEnd(false,msg+' (practice). Keep pumping and cranking!');fmsg(msg,1100);SFX.err();stat('escapes');breakCombo();endFightVis();ME.rig.retrieve();FS.st='idle';FS.cd=.8}
 function gradeOf(F){const zf=F.tT>0?F.zoneT/F.tT:1;const s=zf*62+(F.perfect?14:0)+Math.min(14,F.counterHits*3.5)+Math.min(10,F.saves*5)-Math.min(15,F.danger*6);
   const k=s>=80?'S':s>=64?'A':s>=46?'B':'C';return{k,s:Math.round(s),xm:{S:1.5,A:1.25,B:1.1,C:1}[k]}}
 function cycleDrag(){SAVE.set.drag=(SAVE.set.drag+1)%3;updMopts();SFX.click();toast('Reel drag: '+['LOOSE (safer, slower)','MEDIUM','TIGHT (faster, riskier)'][SAVE.set.drag])}
-function toggleAssist(){SAVE.set.easy=SAVE.set.easy?0:1;updMopts();SFX.click();toast(SAVE.set.easy?'Easy assist ON: wider zones, auto steer, more time':'Easy assist OFF')}
+function togglePro(){SAVE.set.pro=SAVE.set.pro?0:1;if(SAVE.set.pro)SAVE.set.easy=0;updMopts();SFX.click();toast(SAVE.set.pro?'PRO reel ON: tighter windows, faster surges, more fakes':'PRO reel OFF')}
+function toggleAssist(){SAVE.set.easy=SAVE.set.easy?0:1;if(SAVE.set.easy)SAVE.set.pro=0;updMopts();SFX.click();toast(SAVE.set.easy?'Easy assist ON: wider zones, auto steer, more time':'Easy assist OFF')}
 function updMopts(){if(!SAVE)return;$('bDrag').textContent='DRAG '+['LOOSE','MED','TIGHT'][SAVE.set.drag];$('bAssist').textContent='ASSIST '+(SAVE.set.easy?'ON':'OFF');$('bAssist').classList.toggle('on',!!SAVE.set.easy)}
 $('bDrag').onclick=cycleDrag;$('bAssist').onclick=toggleAssist;
 /* ---------- landing + photo ---------- */
-function landFish(){const F=FS.ft,f=F.f;creak(0);const rg=ME.rig;
+function landFish(){const F=FS.ft,f=F.f;if(F.prac&&!F.junk)return practiceEnd(true);creak(0);const rg=ME.rig;
   if(F.junk){const j=f;let msg='';
     if(j.kind==='chest'){const c=200+(rnd()*600|0)+SAVE.lvl*20;addCoins(c);giveBait('golden',1);msg=`Treasure! +${c} coins and a Golden Lure`}
     else if(j.kind==='bottle'){const r=rnd();if(r<.5){const c=40+(rnd()*120|0);addCoins(c);msg=`A message in a bottle! +${c} coins`}else{const bb=rpick(['glow','cricket','shrimp','minnow']);giveBait(bb,4);msg=`Bottle bait: 4x ${BID[bb].n}`}}
@@ -1808,12 +1891,20 @@ $('baitpop').addEventListener('click',e=>{const el=e.target.closest('[data-b]');
 /* ---------- input: keyboard, pointer, joystick ---------- */
 const typing=()=>document.activeElement&&(document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='TEXTAREA');
 addEventListener('keydown',e=>{if(typing()||G.mode!=='play')return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(e.repeat)return;keys[k]=true;
-  if(G.ui)return;if(k===' '||k==='enter')actDown();else if(k==='m')openMap();else if(k==='b')openBag();else if(k==='escape')openMenu();else if(k==='x'||k==='c')cycleBait();else if(k==='g')cycleDrag();else if(k==='f')actDown()});
+  if(G.ui)return;if(k===' '||k==='enter')actDown();else if(k==='m')openMap();else if(k==='b')openBag();else if(k==='escape')openMenu();else if((k==='z'||k==='x')&&FS.st==='fight')crankTap(k);else if(k==='x'||k==='c')cycleBait();else if(k==='g')cycleDrag();else if(k==='f')actDown()});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys[k]=false;if(k===' '||k==='enter'||k==='f')actUp()});
+let lastCk='',lastCt=0;function crankTap(k){const now=performance.now();if(k!==lastCk){const d=Math.max(60,now-lastCt)/1000;inp.cr=clamp(.5/d,.8,3.2)}lastCk=k;lastCt=now}
+/* reel wheel: circular drag = crank */
+const wheelEl=$('wheel');let wd=null;
+wheelEl.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();audio();const r=wheelEl.getBoundingClientRect();wd={id:e.pointerId,a:Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2)),t:performance.now()};try{wheelEl.setPointerCapture(e.pointerId)}catch(x){}});
+wheelEl.addEventListener('pointermove',e=>{if(!wd||wd.id!==e.pointerId)return;const r=wheelEl.getBoundingClientRect(),a=Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2));let da=a-wd.a;da=Math.atan2(Math.sin(da),Math.cos(da));const now=performance.now(),dtm=Math.max(8,now-wd.t)/1000;wd.a=a;wd.t=now;inp.cr=clamp(inp.cr*.55+da/TAU/dtm*.45,0,4)});
+const wheelUp=e=>{if(wd&&wd.id===e.pointerId)wd=null};wheelEl.addEventListener('pointerup',wheelUp);wheelEl.addEventListener('pointercancel',wheelUp);
+function pollPad(){padRod=0;padSteer=0;padClu=false;padA=false;const gp=navigator.getGamepads?navigator.getGamepads()[0]:null;if(!gp)return;const ax=gp.axes,rx=ax[2]||0,ry=ax[3]||0;if(Math.abs(rx)>.15)padSteer=rx;if(ry<-.15)padRod=-ry;padClu=!!((gp.buttons[6]&&gp.buttons[6].pressed)||(gp.buttons[7]&&gp.buttons[7].pressed));padA=!!(gp.buttons[0]&&gp.buttons[0].pressed);
+  const lx=ax[0]||0,ly=ax[1]||0;if(Math.hypot(lx,ly)>.5){const a=Math.atan2(ly,lx);if(padAng!==null){let da=a-padAng;da=Math.atan2(Math.sin(da),Math.cos(da));inp.cr=clamp(inp.cr*.6+da/TAU*60*.4,0,4)}padAng=a}else padAng=null}
 function readKeys(){let x=0,z=0;if(keys.a||keys.arrowleft)x-=1;if(keys.d||keys.arrowright)x+=1;if(keys.w||keys.arrowup)z-=1;if(keys.s||keys.arrowdown)z+=1;return[x,z]}
 const joy={id:-1,ox:0,oy:0,x:0,y:0};
 function joyReset(){joy.id=-1;joy.x=joy.y=0;$('joyBase').style.display='none'}
-let drag=null;
+let drag=null;const mouseRod={v:0,s:0};
 const cvEl=$('gl');
 const _rc=new THREE.Raycaster(),_nd=new THREE.Vector2(),_pl0=new THREE.Plane(new V3(0,1,0),0),_hit=new V3(),_sp=new V3();
 function angScreen(){_sp.set(ME.x,(ME.y||0)+.8,ME.z).project(camera);return[(_sp.x*.5+.5)*innerWidth,(-_sp.y*.5+.5)*innerHeight]}
@@ -1821,26 +1912,27 @@ function setAimPoint(x,z){const dx=x-ME.x,dz=z-ME.z;ME.aim=clamp(Math.atan2(dx,-
 function aimFromPtr(e,dy=0){camera.updateMatrixWorld();_nd.set(e.clientX/innerWidth*2-1,-((e.clientY+dy)/innerHeight)*2+1);_rc.setFromCamera(_nd,camera);if(_rc.ray.intersectPlane(_pl0,_hit)){setAimPoint(_hit.x,_hit.z);return true}return false}
 cvEl.addEventListener('pointerdown',e=>{if(G.mode!=='play'||G.ui)return;audio();
   if(e.pointerType==='touch'&&e.clientX<innerWidth*.4&&joy.id<0){joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;const b=$('joyBase');b.style.display='block';b.style.left=e.clientX+'px';b.style.top=e.clientY+'px';b.firstElementChild.style.transform='';return}
-  if(FS.st==='bite'){hook();return}if(FS.st==='fight'){inp.hold=true;drag={id:e.pointerId,fight:1};return}
+  if(FS.st==='bite'){hook();return}if(FS.st==='fight'){mouseRod.v=0;mouseRod.s=0;drag={id:e.pointerId,fight:1,x0:e.clientX,y0:e.clientY};try{cvEl.setPointerCapture(e.pointerId)}catch(x){}return}
   if(FS.st==='idle'&&isSpot()&&FS.cd<=0){
     if(e.pointerType==='mouse'){if(aimFromPtr(e)&&G.sc===4&&curScn.holes&&!iceAimOK()){drillHole();return}if(aimFromPtr(e)&&startCharge()){drag={id:e.pointerId,mouse:1};try{cvEl.setPointerCapture(e.pointerId)}catch(x){}}return}
     const [sx,sy]=angScreen(),near=Math.hypot(e.clientX-sx,e.clientY-sy)<115;
     drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,t:performance.now(),on:false,near,aim:!near,a0:ME.aim};if(!near)aimFromPtr(e,-46)}});
 addEventListener('pointermove',e=>{if(joy.id===e.pointerId){let dx=e.clientX-joy.ox,dy=e.clientY-joy.oy;const m=Math.hypot(dx,dy),R=55;if(m>R){dx=dx/m*R;dy=dy/m*R}joy.x=dx/R;joy.y=dy/R;$('joyBase').firstElementChild.style.transform=`translate(${dx}px,${dy}px)`;return}
   if(e.pointerType==='mouse'&&G.mode==='play'&&!G.ui&&isSpot()&&(FS.st==='idle'||FS.st==='charge')&&(e.target===cvEl||(drag&&drag.mouse))&&(!drag||drag.mouse)){aimFromPtr(e);return}
+  if(drag&&drag.id===e.pointerId&&drag.fight){mouseRod.v=clamp(-(e.clientY-drag.y0)/80,0,1);mouseRod.s=clamp((e.clientX-drag.x0)/80,-1,1);return}
   if(drag&&drag.id===e.pointerId&&!drag.fight&&!drag.mouse){
     if(drag.aim){if(FS.st==='idle')aimFromPtr(e,-46);return}
     const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;const sc=Math.min(innerHeight,innerWidth)*.38,pull=Math.max(0,dy)/sc;
     if(!drag.on&&(dy>14)){if(startCharge()){drag.on=true}}
     if(drag.on){FS.pw=clamp(pull,0,1);ME.aim=clamp(drag.a0-dx/(innerWidth*.22)*.9,-AIM_ARC,AIM_ARC);FS.dragPw=true}}});
 function ptrUp(e){if(joy.id===e.pointerId){joyReset();return}
-  if(drag&&drag.id===e.pointerId){if(drag.fight){inp.hold=false}else if(drag.mouse){if(FS.st==='charge'&&!FS.dragPw)releaseCast(FS.pw)}else if(drag.on&&FS.st==='charge'){FS.dragPw=false;releaseCast(FS.pw)}drag=null}}
+  if(drag&&drag.id===e.pointerId){if(drag.fight){mouseRod.v=0;mouseRod.s=0}else if(drag.mouse){if(FS.st==='charge'&&!FS.dragPw)releaseCast(FS.pw)}else if(drag.on&&FS.st==='charge'){FS.dragPw=false;releaseCast(FS.pw)}drag=null}}
 addEventListener('pointerup',ptrUp);addEventListener('pointercancel',ptrUp);
 addEventListener('wheel',e=>{if(G.mode!=='play'||G.ui||!isSpot()||!(FS.st==='idle'||FS.st==='charge'))return;if(e.target!==cvEl)return;AIMS.d=clamp(AIMS.d-Math.sign(e.deltaY)*1.5,AIM_MIN,aimMax());e.preventDefault()},{passive:false});
 /* big context button */
-let actHeld=false;
-function actDown(){if(G.mode!=='play'||G.ui&&G.ui!=='photo')return;audio();actHeld=true;const c=ctxAct();if(!c)return;if(c.hold){if(FS.st==='fight')inp.hold=true;else if(c.k==='cast'){startCharge()}}else c.fn()}
-function actUp(){if(!actHeld)return;actHeld=false;if(FS.st==='fight')inp.hold=false;else if(FS.st==='charge'&&!FS.dragPw){releaseCast(FS.pw)}}
+let actHeld=false,actClu=false,padClu=false,padRod=0,padSteer=0,padA=false,padAng=null;
+function actDown(){if(G.mode!=='play'||G.ui&&G.ui!=='photo')return;audio();actHeld=true;const c=ctxAct();if(!c)return;if(c.hold){if(FS.st==='fight')actClu=true;else if(c.k==='cast'){startCharge()}}else c.fn()}
+function actUp(){if(!actHeld)return;actHeld=false;actClu=false;inp.clutch=false;if(FS.st==='fight')inp.hold=!!keys.r;else if(FS.st==='charge'&&!FS.dragPw){releaseCast(FS.pw)}}
 $('actBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();actDown()});
 $('actBtn').addEventListener('pointerup',e=>{e.preventDefault();actUp()});$('actBtn').addEventListener('pointercancel',actUp);$('actBtn').addEventListener('pointerleave',()=>{if(actHeld&&FS.st==='fight'){}});
 function nearStation(){if(G.sc!=='town')return null;let b=null,bd=1e9;for(const s of TOWN.stations){const d=Math.hypot(s.x-ME.x,s.z-ME.z);if(d<s.r&&d<bd){bd=d;b=s}}return b}
@@ -1849,7 +1941,7 @@ function ctxAct(){
   if(G.ui==='photo')return null;
   if(FS.st==='catch')return{ico:'👍',txt:'NICE!',k:'ok',fn:()=>closePhoto(false)};
   if(FS.st==='bite')return{ico:'⚡',txt:'HOOK!',k:'hook',cls:'hook',fn:hook};
-  if(FS.st==='fight')return{ico:'🌀',txt:'REEL',k:'reel',hold:1};
+  if(FS.st==='fight')return{ico:'🛑',txt:'CLUTCH',k:'reel',hold:1};
   if(FS.st==='charge')return{ico:'🎣',txt:'RELEASE',k:'charge',hold:1};
   if(FS.st==='wait'||FS.st==='cast'||FS.st==='nibble')return{ico:'↩',txt:'REEL IN',k:'retr',fn:()=>cancelCast()};
   if(G.sc==='town'){const s=nearStation();return s?{ico:s.ic,txt:s.l,k:'st',fn:()=>useStation(s)}:{ico:'🗺️',txt:'MAP',k:'map',fn:openMap}}
@@ -1867,6 +1959,7 @@ function updatePlayer(dt,t){const sc=curScn,av=ME.av,rig=ME.rig;if(!sc||!av)retu
   FS.cd=Math.max(0,FS.cd-dt);
   const [kx,kz]=readKeys();let ix=kx+joy.x,iz=kz+joy.y;const m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m}
   inp.steer=clamp(ix,-1,1);
+  if(FS.st==='fight'){pollPad();inp.rod=Math.max((keys.w||keys.arrowup)?1:0,clamp(-joy.y,0,1),mouseRod.v,padRod);inp.steer=clamp(inp.steer+mouseRod.s+padSteer,-1,1);inp.cr=(inp.cr||0)*Math.exp(-dt*9);inp.hold=!!keys.r||padA;inp.clutch=actClu||padClu}
   const aimOK=isSpot()&&(FS.st==='idle'||FS.st==='charge')&&!G.ui;
   if(G.sc==='town'||(isSpot()&&!ME.onBoat&&FS.st==='idle')){
     if(!G.ui&&m>.1){const sp=G.sc==='town'?5.2:3.6;let nx=ME.x+ix*sp*dt,nz=ME.z+iz*sp*dt;
@@ -2115,10 +2208,10 @@ function showOffer(m){openP(()=>{const f=FISH[m.item.s];return{title:'SWAP OFFER
 function openMenu(){openP(()=>{const solo=NET.role==='solo';return{title:'MENU',wide:1,html:
   `<div class="row2" style="flex-wrap:wrap">${btnS('log','📖 Collection')}${btnS('quests','📜 Quests')}${btnS('bag','🎒 Bag')}${btnS('tour','🏆 Tournament')}${btnS('trade','🤝 Trade')}${btnS('map','🗺️ Map')}</div>
   <div class="speech">${esc(SAVE.name)} · Level ${SAVE.lvl} · ${fmtN(SAVE.coins)} 💰 · played ${fmtDur(SAVE.played)}<br>${NET.role==='host'?'Room code <b>'+G.code+'</b> · '+peersList().length+' angler(s)':NET.role==='client'?'Joined room '+G.code:'Playing solo'}</div>
-  <div class="row2" style="flex-wrap:wrap">${solo?btnS('invite','🌐 Invite friends','','pink'):NET.role==='host'?btnS('share','📲 Share invite','','pink'):''}${btnS('assist','🛟 Assist: '+(SAVE.set.easy?'ON':'OFF'))}${btnS('drag','⚙ Drag: '+['Loose','Med','Tight'][SAVE.set.drag])}${btnS('save','💾 Save now')}${btnS('export','⬆ Export code')}${btnS('mute',muted?'🔇 Sound off':'🔊 Sound on')}${btnS('recap','📬 Daily reward')}${btnS('leave','🚪 Save & Exit','','ghost')}</div>
+  <div class="row2" style="flex-wrap:wrap">${solo?btnS('invite','🌐 Invite friends','','pink'):NET.role==='host'?btnS('share','📲 Share invite','','pink'):''}${btnS('assist','🛟 Assist: '+(SAVE.set.easy?'ON':'OFF'))}${btnS('pro','🔥 Pro: '+(SAVE.set.pro?'ON':'OFF'))}${btnS('prac','🎓 Practice reel: '+(FS.prac?'ON':'OFF'))}${btnS('drag','⚙ Drag: '+['Loose','Med','Tight'][SAVE.set.drag])}${btnS('save','💾 Save now')}${btnS('export','⬆ Export code')}${btnS('mute',muted?'🔇 Sound off':'🔊 Sound on')}${btnS('recap','📬 Daily reward')}${btnS('leave','🚪 Save & Exit','','ghost')}</div>
   <div class="note">Autosaves every 20s. Host's device owns the shared town; your gear stays on your device.</div>`}},{
   log:()=>{closeP();openLog()},quests:()=>{closeP();openQuests()},bag:()=>{closeP();openBag()},tour:()=>{closeP();openTour()},trade:()=>{closeP();openTrade()},map:()=>{closeP();openMap()},
-  assist:()=>{toggleAssist();rePaint()},drag:()=>{cycleDrag();rePaint()},invite:()=>{closeP();startHosting()},share:shareLink,save:()=>{saveNow();toast('Saved!')},mute:()=>{setMute(!muted);rePaint()},
+  assist:()=>{toggleAssist();rePaint()},pro:()=>{togglePro();rePaint()},prac:()=>{FS.prac=!FS.prac;toast(FS.prac?'Practice ON: your next hooked fish cannot snap the line or be lost, and is not kept':'Practice OFF');rePaint()},drag:()=>{cycleDrag();rePaint()},invite:()=>{closeP();startHosting()},share:shareLink,save:()=>{saveNow();toast('Saved!')},mute:()=>{setMute(!muted);rePaint()},
   export:async()=>{saveNow();const code=await encodeSave(SAVE);openP(()=>({title:'EXPORT SAVE',sub:'Copy this code and keep it safe',html:`<textarea id="codeBox" class="codebox" readonly style="height:110px">${code}</textarea>`,foot:`<div class="row2">${btnS('copy','Copy code','','green')}${btnS('back','Back','','ghost')}</div>`}),{copy:()=>{const b=$('codeBox');b.select();try{if(navigator.clipboard)navigator.clipboard.writeText(code);else document.execCommand('copy');toast('Copied!')}catch(e){toast('Select the text and copy it')}},back:()=>{closeP();openMenu()}})},
   recap:()=>{const r=dailyReward();if(r){showDaily(r)}else toast('Already claimed today. Come back tomorrow!')},
   leave:()=>{closeP();leaveGame()}})}
@@ -2143,7 +2236,7 @@ function netBcastWorld(){if(NET.role==='host')bcast({t:'world',w:WORLD})}
 function fsCode(){return FSC[FS.st]||0}
 let lastPres=0;
 function netPresence(force){if(!ME.rig||G.mode!=='play')return;const rg=ME.rig,st=FS.st;const bx=st==='fight'?rg.fx:rg.tgt.x,bz=st==='fight'?rg.fz:rg.tgt.z;
-  const arr=[G.sc,+ME.x.toFixed(2),+ME.z.toFixed(2),+ME.ry.toFixed(2),fsCode(),+bx.toFixed(2),+bz.toFixed(2),+(FS.ft?FS.ft.tens:0).toFixed(2),FS.ft?FS.ft.f.id:(FS.item?FS.item.s:-1),ME.onBoat?Math.min(SAVE.gear.boat,2)+1:0,+ME.aim.toFixed(2),SAVE.gear.rod,+FS.D0.toFixed(1)];
+  const arr=[G.sc,+ME.x.toFixed(2),+ME.z.toFixed(2),+ME.ry.toFixed(2),fsCode(),+bx.toFixed(2),+bz.toFixed(2),+(FS.ft?FS.ft.tens:0).toFixed(2),FS.ft?FS.ft.f.id:(FS.item?FS.item.s:-1),ME.onBoat?Math.min(SAVE.gear.boat,2)+1:0,+ME.aim.toFixed(2),SAVE.gear.rod,+FS.D0.toFixed(1),+(FS.ft&&FS.ft.L?FS.ft.L:0).toFixed(2)];
   if(NET.role==='client')netSend({t:'p',a:arr});else if(NET.role==='host'){const p=NET.PL.get(NET.id)||{id:NET.id};NET.PL.set(NET.id,Object.assign(p,{}))}
   return arr}
 /* ---- host ---- */
@@ -2163,7 +2256,7 @@ function hostMsgConn(c,m){if(!m||typeof m!=='object')return;
 function dropConn(c){const p=c._p;NET.conns=NET.conns.filter(x=>x!==c);if(!p)return;c._p=null;NET.PL.delete(p.id);removeRemote(p);sendRoster();if(TOUR)delete TOUR.sc[p.id];toast(p.n+' left')}
 function hostHandle(m,from){switch(m.t){
   case 'hello':{const p=NET.PL.get(from);if(p&&from!==NET.id){p.n=String(m.n).slice(0,10);p.ci=(m.ci|0)%4;p.hat=HID[m.hat]!==undefined?m.hat:'none';p.lvl=m.lvl|0}sendRoster();break}
-  case 'p':{const p=NET.PL.get(from);if(!p)return;const a=m.a;if(!Array.isArray(a))return;[p.sc,p.tx,p.tz,p.try,p.fs,p.bx,p.bz,p.tn,p.fid,p.boat,p.aim,p.rodT,p.d0]=a;if(p.x===undefined||p.sc!==p.lsc){p.x=p.tx;p.z=p.tz;p.lsc=p.sc}break}
+  case 'p':{const p=NET.PL.get(from);if(!p)return;const a=m.a;if(!Array.isArray(a))return;[p.sc,p.tx,p.tz,p.try,p.fs,p.bx,p.bz,p.tn,p.fid,p.boat,p.aim,p.rodT,p.d0,p.rl]=a;if(p.x===undefined||p.sc!==p.lsc){p.x=p.tx;p.z=p.tz;p.lsc=p.sc}break}
   case 'catch':{const p=NET.PL.get(from),f=FISH[m.s];if(!f)return;WORLD.fame+=Math.round(f.price*(.2+.1*f.rar))+(m.isNew?20:0);
     const msg={t:'feed',n:p?p.n:m.n,s:m.s,cm:m.cm,kg:m.kg,boss:m.boss,from};bcast(msg,from);if(from!==NET.id)clientMsg(msg);
     if(TOUR&&TOUR.st===2&&m.sc===TOUR.sp&&!m.boss){const s=TOUR.sc[from]||(TOUR.sc[from]={n:p?p.n:'?',cnt:0,best:0});s.cnt++;s.best=Math.max(s.best,m.kg)}break}
@@ -2175,9 +2268,9 @@ function hostHandle(m,from){switch(m.t){
   }}
 function hostTick(dt){NET.pt+=dt;NET.wt+=dt;
   if(NET.pt>=.1){NET.pt=0;const me=ME.rig&&G.mode==='play'?netPresence():null;const own=NET.PL.get(NET.id);
-    if(own&&me){[own.sc,own.x,own.z,own.ry,own.fs,own.bx,own.bz,own.tn,own.fid,own.boat,own.aim,own.rodT,own.d0]=me}
-    if(NET.role==='host'){const l=[];for(const p of NET.PL.values()){if(p.id===NET.id)continue;l.push([p.id,p.sc,p.tx,p.tz,p.try,p.fs,p.bx,p.bz,p.tn,p.fid,p.boat,p.aim,p.rodT,p.d0])}
-      if(own&&me)l.push([NET.id,...me.slice(0,4),me[4],me[5],me[6],me[7],me[8],me[9],me[10],me[11],me[12]]);bcast({t:'ps',l,c:G.clock,tour:tourPub()})}}
+    if(own&&me){[own.sc,own.x,own.z,own.ry,own.fs,own.bx,own.bz,own.tn,own.fid,own.boat,own.aim,own.rodT,own.d0,own.rl]=me}
+    if(NET.role==='host'){const l=[];for(const p of NET.PL.values()){if(p.id===NET.id)continue;l.push([p.id,p.sc,p.tx,p.tz,p.try,p.fs,p.bx,p.bz,p.tn,p.fid,p.boat,p.aim,p.rodT,p.d0,p.rl])}
+      if(own&&me)l.push([NET.id,...me.slice(0,4),me[4],me[5],me[6],me[7],me[8],me[9],me[10],me[11],me[12],me[13]]);bcast({t:'ps',l,c:G.clock,tour:tourPub()})}}
   if(NET.wt>=8){NET.wt=0;netBcastWorld()}
   tourTick(dt)}
 /* ---- client ---- */
@@ -2197,7 +2290,7 @@ function clientMsg(m){if(!m||typeof m!=='object')return;
     for(const id of[...NET.PL.keys()])if(!ids.has(id)){removeRemote(NET.PL.get(id));NET.PL.delete(id)}
     if(m.started&&G.mode==='lobby'){G.started=1;beginPlay()}if(G.mode==='lobby')renderLobby();break}
   case 'ps':{if(Math.abs(G.clock-m.c)>2)G.clock=m.c;else G.clock+=(m.c-G.clock)*.2;for(const a of m.l){if(a[0]===NET.id)continue;let p=NET.PL.get(a[0]);if(!p){p={id:a[0],n:'Angler',ci:0,hat:'none'};NET.PL.set(a[0],p)}
-      [,p.sc,p.tx,p.tz,p.try,p.fs,p.bx,p.bz,p.tn,p.fid,p.boat,p.aim,p.rodT,p.d0]=a;if(p.x===undefined||p.sc!==p.lsc){p.x=p.tx;p.z=p.tz;p.lsc=p.sc}}
+      [,p.sc,p.tx,p.tz,p.try,p.fs,p.bx,p.bz,p.tn,p.fid,p.boat,p.aim,p.rodT,p.d0,p.rl]=a;if(p.x===undefined||p.sc!==p.lsc){p.x=p.tx;p.z=p.tz;p.lsc=p.sc}}
     G.tour=m.tour||null;break}
   case 'world':WORLD=m.w;syncAquarium();break;
   case 'feed':if(m.lv){feed(`${esc(m.n)} reached level ${m.lv}!`)}else{const f=FISH[m.s];if(f)feed(`${esc(m.n)} caught ${m.boss?'the legendary ':'a '}<b style="color:${RAR[f.rar].c}">${esc(f.n)}</b> (${fmtKg(m.kg)})`);if(m.boss){toast(`${m.n} landed ${f.n}!`,3500);confetti(80,1)}}break;
@@ -2247,7 +2340,7 @@ function updRemotes(dt,t){for(const p of NET.PL.values()){if(p.id===NET.id)conti
     const rg=r.rig,fs=p.fs|0;
     if(fs===1&&rg.st!=='charge'&&rg.st!=='swing')rg.st='charge';
     else if(fs>=2&&fs<=4){if(rg.st==='idle'||rg.st==='charge'||rg.st==='retr'||rg.st==='hold'){rg.cast(p.bx,p.bz,p.d0||8);rg.onLand=null}else if(rg.st==='float'){rg.tgt.set(p.bx,0,p.bz);rg.dip=fs===4?2:rg.dip*.9}else if(rg.st==='fight')rg.st='float'}
-    else if(fs===5){if(rg.st!=='fight'){rg.st='fight';rg.bob.visible=true;rg.ribbon.mesh.visible=true}rg.fx=p.bx;rg.fz=p.bz;rg.tens=p.tn||0;if(Math.random()<dt*3)ripple(p.bx+rr(-.3,.3),p.bz+rr(-.3,.3),.5)}
+    else if(fs===5){if(rg.st!=='fight'){rg.st='fight';rg.bob.visible=true;rg.ribbon.mesh.visible=true}rg.fx=p.bx;rg.fz=p.bz;rg.tens=p.tn||0;rg.lift=p.rl||0;if(Math.random()<dt*3)ripple(p.bx+rr(-.3,.3),p.bz+rr(-.3,.3),.5)}
     else if(fs===6){if(rg.st!=='hold'){rg.hide();rg.st='hold'}}
     else if(fs===0&&rg.st!=='idle'&&rg.st!=='retr'&&rg.st!=='charge'){rg.retrieve()}else if(fs===0&&rg.st==='charge')rg.st='idle';
     r.av.rod.pivot.visible=true;rg.update(dt,t,sc)}}
