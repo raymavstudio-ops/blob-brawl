@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1b3a;--card:#fffdf6;--dim:#5d5a80;--yellow:#ffd23f;--pink:#ff6fb5;--blue:#4cc9ff;--green:#7ee36a;--orange:#ffa23f}
+:root{--ink:#1d1b3a;--card:#fffdf6;--dim:#5d5a80;--yellow:#ffd23f;--pink:#ff6fb5;--blue:#4cc9ff;--green:#7fd886;--orange:#ffa23f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;background:linear-gradient(#7fd0ff,#d8f5c8);color:var(--ink);font-family:'Fredoka',system-ui,sans-serif;font-weight:600;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -29,7 +29,7 @@ button{font-family:inherit;color:inherit}
 .card{background:var(--card);border:4px solid var(--ink);border-radius:26px;padding:16px 18px 14px;width:min(480px,100%);box-shadow:0 8px 0 var(--ink);margin:auto;animation:pop .3s cubic-bezier(.3,1.6,.5,1);max-height:calc(100vh - 20px);display:flex;flex-direction:column}
 .card.wide{width:min(660px,100%)}
 @keyframes pop{from{transform:scale(.88);opacity:0}to{transform:none;opacity:1}}
-h1{font-family:'Lilita One',Impact,sans-serif;font-weight:400;margin:0;font-size:clamp(44px,11vw,64px);line-height:.92;letter-spacing:1px;text-align:center;color:#8be04e;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink);transform:rotate(-3deg)}
+h1{font-family:'Lilita One',Impact,sans-serif;font-weight:400;margin:0;font-size:clamp(44px,11vw,64px);line-height:.92;letter-spacing:1px;text-align:center;color:#7fd486;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink);transform:rotate(-3deg)}
 h1 span{color:var(--yellow)}
 h2{font-family:'Lilita One',Impact,sans-serif;font-weight:400;margin:0 0 6px;font-size:32px;text-align:center;color:var(--yellow);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
 .sub{text-align:center;color:var(--dim);margin:8px 0 10px;font-size:15px}
@@ -150,6 +150,9 @@ body.touch .hs .k{display:none}
 @keyframes lv{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%)}}
 @media (max-height:420px){h1{font-size:34px!important;transform:none}.sub{margin:3px 0 3px;font-size:13px}.card{padding:8px 14px 8px;border-radius:20px}.btn{padding:3px 8px;margin-top:6px;font-size:17px}input[type=text]{padding:4px 12px}.slots{margin:4px 0;gap:5px}.slot-c{min-height:50px;padding:4px 10px}.code{font-size:34px}label{margin:3px 0 2px}.join{margin-top:6px}.join input{padding:4px}h2{font-size:24px;margin-bottom:2px}.ptabs{margin:2px 0 4px}.grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}.cell{min-height:76px}.lr{padding:4px 8px;margin-bottom:5px}#tcard{width:min(780px,100%);display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.tcol{min-width:0}}
 @media (max-height:380px){.chip{min-height:30px;padding:2px 9px;font-size:14px}#quest{top:44px}#toast{top:56px}}
+.qw{position:relative;display:inline-block}.qs{position:absolute;right:-9px;bottom:-5px;font:400 11px 'Lilita One',sans-serif;font-style:normal;color:#fff;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill}.qs.q1{color:#dfe5f0}.qs.q2{color:#ffd23f}.qs.q3{color:#d6a8ff}
+body.lefty #actBtn{right:auto;left:max(14px,env(safe-area-inset-left))}body.lefty #jhint{left:auto;right:24px}
+@media (max-height:420px){.grid.menu .cell{min-height:62px;padding-top:3px}.grid.menu .ci{height:30px;font-size:26px}.grid.menu .cn{font-size:12px}}
 </style>
 </head>
 <body>
@@ -219,7 +222,7 @@ const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:
 const PREFIX='blobarcade-farm-';
 
 /* ================= constants & data ================= */
-const GW=240,GH=44,DAY_MS=600000,SEASON_MS=3*86400000,SLOT_MS=1200000,WET_MS=1800000,SAVE_V=1;
+const GW=240,GH=44,DAY_MS=600000,SEASON_MS=3*86400000,SLOT_MS=1200000,WET_MS=1800000,SAVE_V=2;
 const SEASONS=['Spring','Summer','Fall','Winter'],SEA_E=['🌸','☀️','🍂','❄️'];
 const BODY_COLS=['#4cc9ff','#ff6fb5','#8be04e','#ffa23f','#b583ff','#ffd23f','#ff6b5a','#5fe3c0'];
 const HATS={none:{n:'No hat',e:'🚫'},cap:{n:'Red cap',e:'🧢'},bow:{n:'Yellow bow',e:'🎀'},beanie:{n:'Propeller beanie',e:'🌀'},sprout:{n:'Leaf sprout',e:'🌱'},
@@ -269,7 +272,83 @@ const DECOR={ // outdoor placeable
  flowerbed:{n:'Flower Bed',e:'🌷',price:15},lamp:{n:'Lamp Post',e:'🏮',price:60,blk:1},bench:{n:'Park Bench',e:'🪑',price:90,blk:1},scarecrow:{n:'Scarecrow',e:'🎎',price:120,blk:1,lvl:3}};
 const FURN={bed:{n:'Cozy Bed',e:'🛏️',price:200,blk:1},table:{n:'Round Table',e:'🍽️',price:120,blk:1},chair:{n:'Chair',e:'💺',price:50,blk:1},rug:{n:'Round Rug',e:'🟥',price:70},
  plant:{n:'Potted Plant',e:'🪴',price:45,blk:1},shelf:{n:'Bookshelf',e:'📚',price:150,blk:1,wall:1},lamp2:{n:'Floor Lamp',e:'💡',price:80,blk:1},couch:{n:'Couch',e:'🛋️',price:260,blk:1,lvl:4},piano:{n:'Piano',e:'🎹',price:600,blk:1,lvl:8}};
-const ANIMALS={chicken:{n:'Chicken',e:'🐔',cost:300,lvl:1,prod:'egg',cyc:6*60000,cap:6},sheep:{n:'Sheep',e:'🐑',cost:600,lvl:3,prod:'wool',cyc:15*60000,cap:4},cow:{n:'Cow',e:'🐄',cost:900,lvl:4,prod:'milk',cyc:12*60000,cap:4}};
+/* ===== DEEP UPGRADE: more crops, trees, animals, machines (data) ===== */
+Object.assign(CROPS,{
+ radish:{n:'Radish',e:'🔴',s:[0],min:5,seed:12,sell:35,xp:4,lvl:1,shape:'root',c:'#e0335a',lf:'#4dbb3f'},
+ lettuce:{n:'Lettuce',e:'🥗',s:[0],min:8,seed:20,sell:55,xp:6,lvl:1,shape:'leaf',c:'#8fe86a',lf:'#52c848'},
+ peas:{n:'Garden Peas',e:'🟢',s:[0,3],min:10,seed:28,sell:60,xp:6,lvl:2,shape:'stalk',c:'#6fd34f',lf:'#3fae4a',rg:4},
+ spinach:{n:'Spinach',e:'🌿',s:[0,2],min:9,seed:22,sell:60,xp:6,lvl:2,shape:'leaf',c:'#2f9b44',lf:'#2f9b44'},
+ cauliflower:{n:'Cauliflower',e:'🤍',s:[0,2],min:16,seed:55,sell:140,xp:12,lvl:4,shape:'leaf',c:'#f5f0dc',lf:'#5fbf4a'},
+ rhubarb:{n:'Rhubarb',e:'🎋',s:[0],min:18,seed:60,sell:130,xp:12,lvl:4,shape:'leaf',c:'#ff5a7a',lf:'#4fae45',rg:7},
+ asparagus:{n:'Asparagus',e:'🎍',s:[0],min:20,seed:70,sell:160,xp:14,lvl:4,shape:'tall',c:'#7bd05a',lf:'#59b94a',rg:8},
+ cucumber:{n:'Cucumber',e:'🥒',s:[1],min:11,seed:35,sell:80,xp:8,lvl:2,shape:'vine',c:'#4fbf4a',lf:'#2f9b44'},
+ bellpepper:{n:'Bell Pepper',e:'🫑',s:[1],min:13,seed:45,sell:100,xp:9,lvl:3,shape:'stalk',c:'#3fb03a',lf:'#3fae4a',rg:5},
+ sunflower:{n:'Sunflower',e:'🌻',s:[1,2],min:14,seed:40,sell:90,xp:8,lvl:3,shape:'tall',c:'#ffd23f',lf:'#59b94a'},
+ blueberry:{n:'Blueberry',e:'🫐',s:[1],min:14,seed:60,sell:120,xp:10,lvl:4,shape:'bush',c:'#4a5fe0',lf:'#3fae4a',rg:4},
+ pineapple:{n:'Pineapple',e:'🍍',s:[1],min:30,seed:140,sell:380,xp:26,lvl:6,shape:'leaf',c:'#ffcf3a',lf:'#3f9b3a'},
+ melon:{n:'Melon',e:'🍈',s:[1],min:22,seed:85,sell:240,xp:18,lvl:5,shape:'vine',c:'#9fe36a',lf:'#2f9b44',in:'#ffd9a0'},
+ rice:{n:'Rice',e:'🌾',s:[1],min:12,seed:30,sell:75,xp:8,lvl:3,shape:'tall',c:'#f0e2a0',lf:'#7fcf5a'},
+ hops:{n:'Hops',e:'🍺',s:[1,2],min:16,seed:60,sell:110,xp:10,lvl:4,shape:'tall',c:'#9fdc5a',lf:'#59b94a',rg:6},
+ cranberry:{n:'Cranberry',e:'🍎',s:[2],min:15,seed:60,sell:100,xp:10,lvl:3,shape:'bush',c:'#c4162a',lf:'#3fae4a',rg:5},
+ beet:{n:'Beet',e:'🟣',s:[2],min:10,seed:28,sell:75,xp:7,lvl:2,shape:'root',c:'#b0306a',lf:'#4dbb3f'},
+ artichoke:{n:'Artichoke',e:'🌵',s:[2],min:20,seed:70,sell:180,xp:14,lvl:5,shape:'leaf',c:'#7a9a5a',lf:'#5a8a4a'},
+ yam:{n:'Yam',e:'🟠',s:[2],min:14,seed:45,sell:100,xp:9,lvl:3,shape:'root',c:'#e07a30',lf:'#58b947'},
+ leek:{n:'Leek',e:'🎗️',s:[0,2],min:11,seed:30,sell:70,xp:7,lvl:2,shape:'root',c:'#9fe36a',lf:'#6cc24a'},
+ kale:{n:'Kale',e:'🍃',s:[2,3],min:10,seed:28,sell:65,xp:7,lvl:2,shape:'leaf',c:'#2a7a4a',lf:'#2a7a4a'},
+ amaranth:{n:'Amaranth',e:'🌸',s:[2],min:12,seed:40,sell:95,xp:8,lvl:3,shape:'tall',c:'#d94a8a',lf:'#59b94a'},
+ winterroot:{n:'Winter Root',e:'🔷',s:[3],min:12,seed:45,sell:90,xp:9,lvl:3,shape:'root',c:'#5ac8ff',lf:'#6fd0c8'},
+ crystalfruit:{n:'Crystal Fruit',e:'🔹',s:[3],min:16,seed:70,sell:150,xp:12,lvl:4,shape:'bush',c:'#7fe0ff',lf:'#4fa8c8',rg:6},
+ holly:{n:'Holly Berry',e:'🎄',s:[3],min:18,seed:60,sell:120,xp:10,lvl:3,shape:'bush',c:'#d0102e',lf:'#1f7a3a',rg:6},
+ frostmint:{n:'Frost Mint',e:'🍀',s:[3],min:10,seed:30,sell:70,xp:7,lvl:2,shape:'leaf',c:'#5ac8c0',lf:'#5ac8c0'}
+});
+FRUITS.push('blueberry','cranberry','melon','pineapple','rhubarb','crystalfruit','holly');
+const TREEF={ // fruit trees: fruit season(s), sapling cost, fruit price
+ cherry:{n:'Cherry',e:'🍒',s:[0],cost:400,price:75,lvl:3,col:'#ff4f7a',lf:'#f6a8c8'},
+ apple:{n:'Apple',e:'🍏',s:[2],cost:350,price:90,lvl:3,col:'#e03a3a',lf:'#4fb83e'},
+ pear:{n:'Pear',e:'🍐',s:[2],cost:450,price:105,lvl:4,col:'#c8e04a',lf:'#4fb83e'},
+ peach:{n:'Peach',e:'🍑',s:[1],cost:500,price:120,lvl:5,col:'#ffa57a',lf:'#4fb83e'},
+ mango:{n:'Mango',e:'🥭',s:[1],cost:700,price:150,lvl:6,col:'#ffb52a',lf:'#3f9b3a'},
+ pomegranate:{n:'Pomegranate',e:'🔻',s:[2],cost:900,price:190,lvl:8,col:'#b0122e',lf:'#4fb83e'},
+ orange:{n:'Orange',e:'🍊',s:[3],cost:600,price:110,lvl:5,col:'#ff9a1a',lf:'#2f9b44'},
+ lemon:{n:'Lemon',e:'🍋',s:[3],cost:550,price:100,lvl:4,col:'#ffe03a',lf:'#2f9b44'}};
+const TREE_GROW=30*60000,TREE_CYC=8*60000,TREE_MAX=3,BABY_MS=8*60000;
+const ANIMALS={
+ chicken:{n:'Chicken',e:'🐔',cost:300,lvl:1,prod:'egg',cyc:6*60000,cap:6,home:'coop'},
+ duck:{n:'Duck',e:'🦆',cost:450,lvl:2,prod:'duck_egg',cyc:8*60000,cap:4,home:'coop'},
+ rabbit:{n:'Rabbit',e:'🐇',cost:700,lvl:5,prod:'angora',cyc:14*60000,cap:4,home:'coop'},
+ sheep:{n:'Sheep',e:'🐑',cost:600,lvl:3,prod:'wool',cyc:15*60000,cap:4,home:'barn'},
+ goat:{n:'Goat',e:'🐐',cost:800,lvl:4,prod:'goat_milk',cyc:12*60000,cap:4,home:'barn'},
+ cow:{n:'Cow',e:'🐄',cost:900,lvl:4,prod:'milk',cyc:12*60000,cap:4,home:'barn'},
+ pig:{n:'Pig',e:'🐖',cost:1200,lvl:6,prod:'truffle',cyc:18*60000,cap:3,home:'barn'},
+ alpaca:{n:'Alpaca',e:'🦙',cost:1500,lvl:7,prod:'alpaca_wool',cyc:20*60000,cap:3,home:'barn'},
+ horse:{n:'Horse',e:'🐴',cost:2500,lvl:8,prod:null,cyc:10*60000,cap:2,home:'stable',ride:1,req:'stable'},
+ dog:{n:'Dog',e:'🐕',cost:600,lvl:3,prod:'trinket',cyc:25*60000,cap:1,home:'pet',pet:1},
+ cat:{n:'Cat',e:'🐈',cost:600,lvl:3,prod:'trinket',cyc:25*60000,cap:1,home:'pet',pet:1}};
+const MACH={ // artisan machines & farm stations
+ keg:{n:'Keg',e:'🛢️',buy:600,lvl:5,desc:'Ferments fruit into wine and veggies into juice (15–30 min).',mats:{wood:20,copper:3,iron:1}},
+ jar:{n:'Preserves Jar',e:'🏺',buy:350,lvl:3,desc:'Turns fruit into jam and veggies into pickles (10 min).',mats:{wood:15,stone:8}},
+ press:{n:'Cheese Press',e:'🧀',buy:450,lvl:4,desc:'Milk becomes cheese (8 min).',mats:{wood:25,stone:10,copper:1}},
+ mayo:{n:'Mayonnaise Machine',e:'🥫',buy:400,lvl:3,desc:'Eggs become mayonnaise (5 min).',mats:{wood:15,stone:10,copper:1}},
+ oil:{n:'Oil Press',e:'🌽',buy:500,lvl:5,desc:'Corn, sunflowers and truffles become oil (12 min).',mats:{wood:20,stone:15,iron:1}},
+ loom:{n:'Loom',e:'🧶',buy:500,lvl:4,desc:'Wool becomes cloth (8 min).',mats:{wood:30,fiber:10}},
+ hive:{n:'Bee House',e:'🐝',buy:650,lvl:4,desc:'Makes honey on its own, up to 3 jars (12 min each).',mats:{wood:40,copper:2}},
+ pond:{n:'Fish Pond',e:'🐟',buy:900,lvl:6,desc:'Drop fish in to farm roe. They multiply over time (max 6).',mats:{stone:30,wood:20}}};
+const FERT={fert_b:{n:'Basic Fertilizer',e:'💩',buy:40,f:'b',desc:'Better soil: +quality chance and +12% growth speed for one crop.',lvl:2},
+ fert_q:{n:'Quality Fertilizer',e:'🌟',buy:90,f:'q',desc:'Big quality-chance boost for one crop.',lvl:4},
+ fert_s:{n:'Speed-Gro',e:'⚡',buy:75,f:'s',desc:'Crop grows 25% faster.',lvl:3}};
+Object.assign(DECOR,{hedge:{n:'Hedge',e:'🌳',price:25,blk:1},arch:{n:'Garden Arch',e:'⛩️',price:140,blk:1},statue:{n:'Blob Statue',e:'🗿',price:300,blk:1,lvl:5},birdbath:{n:'Bird Bath',e:'⛲',price:120,blk:1},mailbox:{n:'Mailbox',e:'📮',price:60,blk:1},haybale:{n:'Hay Bale',e:'🌾',price:45,blk:1}});
+Object.assign(MEALS,{
+ pizza:{n:'Cheesy Pizza',e:'🍕',price:300,buff:'speed',ing:[['crop',2],['cheese',1]],desc:'Run faster'},
+ salad:{n:'Garden Salad',e:'🥗',price:120,buff:'forage',ing:[['crop',3]],desc:'Find extra forage'},
+ pancakes:{n:'Honey Pancakes',e:'🥞',price:220,buff:'xp',ing:[['egg',1],['milk',1],['honey',1]],desc:'+50% XP'},
+ stirfry:{n:'Veggie Stir-fry',e:'🥘',price:210,buff:'mine',ing:[['crop',2],['oil',1]],desc:'Extra ore from mining'},
+ sushi:{n:'Fish & Rice Roll',e:'🍙',price:260,buff:'luck',ing:[['fish',1],['rice',1]],desc:'Better crop quality'},
+ steak:{n:'Truffle Steak',e:'🥩',price:480,buff:'def',ing:[['truffle',1],['crop',1]],desc:'Take less mine damage'},
+ curry:{n:'Hearty Curry',e:'🍛',price:230,buff:'def',ing:[['crop',2],['rice',1]],desc:'Take less mine damage'},
+ fries:{n:'Crispy Fries',e:'🍟',price:190,buff:'speed',ing:[['potato',2],['oil',1]],desc:'Run faster'},
+ toast:{n:'Honey Toast',e:'🍞',price:170,buff:'charm',ing:[['honey',1],['egg',1]],desc:'Villagers adore you'},
+ cake:{n:'Celebration Cake',e:'🎂',price:520,buff:'charm',ing:[['egg',2],['milk',1],['honey',1]],desc:'Villagers adore you'}});
+Object.assign(BUFFS,{forage:{n:'Keen Eyes',e:'🔍'},mine:{n:'Rock Solid',e:'💪'},luck:{n:'Lucky',e:'🍀'},def:{n:'Sturdy',e:'🛡️'}});
 const ITEMS={};
 function reg(id,o){ITEMS[id]=Object.assign({id,n:id,e:'❓',price:0,cat:'misc'},o);return ITEMS[id]}
 reg('hoe',{n:'Hoe',tool:1,cat:'tool',e:'⚒️'});reg('can',{n:'Watering Can',tool:1,cat:'tool',e:'🪣'});reg('scythe',{n:'Scythe',tool:1,cat:'tool',e:'🌙',buy:180,lvl:2});
@@ -283,8 +362,33 @@ for(const o of ORES)reg(o[0],{n:o[1],e:o[2],cat:'ore',price:o[3]});
 for(const k in MEALS){const m=MEALS[k];reg(k,{n:m.n,e:m.e,cat:'meal',price:m.price,meal:k,desc:m.desc})}
 for(const k in DECOR)reg(k,{n:DECOR[k].n,e:DECOR[k].e,cat:'deco',price:Math.floor(DECOR[k].price/2),buy:DECOR[k].price,lvl:DECOR[k].lvl||1,deco:k});
 for(const k in FURN)reg(k,{n:FURN[k].n,e:FURN[k].e,cat:'furn',price:Math.floor(FURN[k].price/2),buy:FURN[k].price,lvl:FURN[k].lvl||1,deco:k,furn:1});
-const DECO_ALL=Object.assign({},DECOR,FURN,{sprinkler:{n:'Sprinkler',blk:1}});
-const SEL_CATS={crop:'Crops',animal:'Animal goods',fish:'Fish',ore:'Ore & stone',meal:'Meals'};
+const DECO_ALL=Object.assign({},DECOR,FURN,{sprinkler:{n:'Sprinkler',blk:1},sprinkler2:{n:'Quality Sprinkler',blk:1}});
+const SEL_CATS={artisan:'Artisan goods',crop:'Crops',animal:'Animal goods',fish:'Fish',ore:'Ore & stone',meal:'Meals'};
+/* ---- deep upgrade: items ---- */
+const SKILLS={farm:{n:'Farming',e:'🌾'},mine:{n:'Mining',e:'⛏️'},forage:{n:'Foraging',e:'🍄'},fish:{n:'Fishing',e:'🎣'},combat:{n:'Combat',e:'⚔️'},cook:{n:'Cooking',e:'🍳'}};
+const SK_XP=[0,90,250,520,950,1600,2500,3800,5600,8000]; // xp needed for level index+1
+reg('sprinkler2',{n:'Quality Sprinkler',cat:'deco',e:'💦',buy:600,lvl:6,price:150,desc:'Keeps a 5x5 patch watered'});
+reg('wood',{n:'Wood',e:'🪵',price:8,buy:18,cat:'misc',desc:'For crafting machines and buildings.'});reg('fiber',{n:'Fiber',e:'🧵',price:4,cat:'misc',desc:'Plant fibres for looms and ropes.'});
+reg('coal',{n:'Coal',e:'⚫',price:30,cat:'ore'});reg('duck_egg',{n:'Duck Egg',e:'🥚',cat:'animal',price:55});reg('goat_milk',{n:'Goat Milk',e:'🥛',cat:'animal',price:130});
+reg('truffle',{n:'Truffle',e:'🍄',cat:'animal',price:260});reg('alpaca_wool',{n:'Alpaca Wool',e:'🧶',cat:'animal',price:150});reg('angora',{n:'Angora Wool',e:'🧶',cat:'animal',price:120});
+reg('trinket',{n:'Pet Treasure',e:'🎁',cat:'misc',price:45,desc:'Something your pet dug up for you.'});
+for(const k in TREEF){const t=TREEF[k];reg(k,{n:t.n,e:t.e,cat:'crop',price:t.price,fruit:true,tf:1});reg('sap_'+k,{n:t.n+' Sapling',e:'🌱',cat:'seed',sapling:k,buy:t.cost,price:Math.floor(t.cost/2),lvl:t.lvl,hotb:1,desc:'Plant on a farm tile. Fruits in season once grown.'})}
+for(const k in MACH){const m=MACH[k];reg('m_'+k,{n:m.n,e:m.e,cat:'deco',buy:m.buy,price:Math.floor(m.buy/2),lvl:m.lvl,mach:k,hotb:1,desc:m.desc})}
+for(const k in FERT){const f=FERT[k];reg(k,{n:f.n,e:f.e,cat:'misc',buy:f.buy,price:Math.floor(f.buy/2),lvl:f.lvl,fert:f.f,hotb:1,desc:f.desc})}
+reg('honey',{n:'Honey',e:'🍯',cat:'artisan',price:140});reg('roe',{n:'Fish Roe',e:'🟠',cat:'artisan',price:110});
+const PRESERVE={};
+for(const k of Object.keys(CROPS).concat(Object.keys(TREEF))){const base=ITEMS[k],p=base.price,fr=!!base.fruit;
+  if(fr){reg('jam_'+k,{n:base.n+' Jam',e:'🍯',cat:'artisan',price:p*2+50});reg('wine_'+k,{n:base.n+' Wine',e:'🍷',cat:'artisan',price:p*3})}
+  else{reg('pickle_'+k,{n:base.n+' Pickles',e:'🥒',cat:'artisan',price:p*2+50});reg('juice_'+k,{n:base.n+' Juice',e:'🧃',cat:'artisan',price:Math.round(p*2.25)})}}
+reg('beer',{n:'Pale Ale',e:'🍺',cat:'artisan',price:300});reg('rice_wine',{n:'Rice Wine',e:'🍶',cat:'artisan',price:230});
+for(const[id,n,e,p] of[['cheese','Cheese','🧀',230],['goat_cheese','Goat Cheese','🧀',320],['mayo','Mayonnaise','🥫',190],['duck_mayo','Duck Mayo','🥫',250],['oil','Cooking Oil','🛢️',220],['truffle_oil','Truffle Oil','🛢️',600],['cloth','Cloth','🧵',200],['alpaca_cloth','Alpaca Cloth','🧵',330],['angora_cloth','Angora Cloth','🧵',280]])reg(id,{n,e,cat:'artisan',price:p});
+/* quality variants: Silver / Gold / Radiant */
+const QN=['','Silver ','Gold ','Radiant '],QM=[1,1.25,1.5,2],QSTAR=['','★','★★','✦'];
+for(const b of Object.keys(CROPS).concat(Object.keys(TREEF),['egg','milk','wool','duck_egg','goat_milk','truffle','alpaca_wool','angora'])){const base=ITEMS[b];for(let q=1;q<=3;q++){const o=Object.assign({},base);delete o.id;o.n=QN[q]+base.n;o.price=Math.round(base.price*QM[q]);o.q=q;o.base=b;delete o.buy;delete o.lvl;reg(b+'~'+q,o)}}
+const qid=(id,t)=>t>0&&ITEMS[id+'~'+t]?id+'~'+t:id;
+const baseId=id=>{const i=id.indexOf('~');return i<0?id:id.slice(0,i)};
+function qRoll(p){const x=Math.random();p=Math.min(.85,Math.max(0,p));return x<p*.12?3:x<p*.4?2:x<p?1:0}
+const isRainW=w=>w==='rain'||w==='storm';
 
 /* ---- villagers ---- */
 const VILL={
@@ -296,8 +400,26 @@ const VILL={
    say:['Every sprout has a story.','Water in the morning, harvest by lunch.','Did you know pumpkins are berries? Pumpkin facts!','I talk to my plants. They’re good listeners.','The seasons keep me on my toes!']},
  bo:{n:'Bo',col:'#ffa23f',hat:'helmet',role:'Miner',door:[29.5,27.5],home:[29.5,27.5],A:[31.5,27.5],B:[27.5,27.5],loves:['gem','gold','stew','feast'],likes:['iron','copper','grilled','omelette'],hates:['strawberry','cabbage'],
    say:['Rocks! Glorious rocks!','The mine’s deep, but my appetite’s deeper.','Got any ore? I’ll be your best friend.','Hard hat, harder work.','Shiny things make a miner smile.']}};
+/* ---- eight more villagers (12 total) ---- */
+Object.assign(VILL,{
+ olive:{n:'Olive',col:'#c77dff',hat:'straw',role:'Mayor',home:[44.5,24.5],A:[30.5,26.5],B:[41.5,26.5],loves:['cheese','wine_grapes','pie','feast','cake'],likes:['honey','mayo','stew','pumpkin'],hates:['trinket','hay'],
+   say:['Welcome to the valley! Make yourself at home.','A good town is built one favour at a time.','Have you seen the Community Board lately?','Festivals are my favourite days of the year!']},
+ fern:{n:'Fern',col:'#5fe3c0',hat:'bow',role:'Doctor',home:[39.5,24.5],A:[36.5,26.5],B:[27.5,26.5],loves:['salad','juice_carrot','stew','frostmint','honey'],likes:['spinach','lettuce','kale','omelette'],hates:['beer','wine_grapes'],
+   say:['Eat your greens and drink plenty of water!','A hard-working farmer is a healthy farmer.','Fresh herbs fix almost everything.','Remember to rest. Even the crops nap at night.']},
+ rosa:{n:'Rosa',col:'#ff8aa8',hat:'flower',role:'Florist',home:[34.5,24.5],A:[23.5,26.5],B:[43.5,26.5],loves:['sunflower','amaranth','honey','bouquet','cake'],likes:['cherry','peach','tulip','radish','jam_blueberry'],hates:['stone','coal'],
+   say:['Flowers make everyone smile.','Sunflowers follow the sun. Be like a sunflower!','Bees are my favourite coworkers.','A bouquet says what words can’t.']},
+ tuck:{n:'Tuck',col:'#c98a4b',hat:'helmet',role:'Carpenter',home:[22.5,24.5],A:[33.5,26.5],B:[24.5,26.5],loves:['wood','pizza','beer','steak','iron'],likes:['stew','copper','potato','fries'],hates:['jam_strawberry','lettuce'],
+   say:['Measure twice, cut once.','Sawdust is the smell of progress.','I could build you anything. For the right price.','Planks, nails, and a good lunch. That’s life.']},
+ luna:{n:'Luna',col:'#8fa6ff',hat:'beanie',role:'Artist',home:[45.5,26.5],A:[38.5,26.5],B:[35.5,28.5],loves:['gem','truffle_oil','alpaca_cloth','wine_blueberry','honey'],likes:['cloth','angora_cloth','sunflower','pancakes'],hates:['hay','trinket'],
+   say:['I painted the sunrise today. It sat still, mostly.','Colours taste different in every season.','Inspiration hides in the strangest places.','May I sketch your animals sometime?']},
+ hank:{n:'Hank',col:'#d9a066',hat:'cap',role:'Rancher',home:[26.5,24.5],A:[28.5,26.5],B:[37.5,24.5],loves:['cheese','goat_cheese','steak','milk','truffle'],likes:['egg','wool','alpaca_wool','pizza','mayo'],hates:['salad','kale'],
+   say:['Happy animals, happy life.','Never skip a pat on the head. Theirs, not yours.','A good dog is worth ten fences.','Cows know when it’s going to rain. Ask one.']},
+ ivy:{n:'Ivy',col:'#ffb347',hat:'party',role:'Traveler',home:[46.5,24.5],A:[32.5,28.5],B:[42.5,28.5],loves:['pineapple','rice_wine','sushi','crystalfruit','gem'],likes:['mango','orange','lemon','curry','roe'],hates:['wood','stone'],
+   say:['I’ve seen seven valleys. This one has the best snacks.','New seeds travel with me from far away.','The ocean never stops talking. You just have to listen.','I’ll be gone before you know it, so say hello!']},
+ moss:{n:'Moss',col:'#9aa38a',hat:'sprout',role:'Hermit',home:[22.5,28.5],A:[29.5,28.5],B:[22.5,26.5],loves:['mushroom','truffle','f_mushroom','coal','juice_beet'],likes:['f_berry','f_nut','kale','yam'],hates:['pizza','cake'],
+   say:['...oh. Hello.','Trees are good company. They don’t talk back.','I come out when it’s quiet. Like now.','The woods hide treasures, if you’re patient.']}});
 const VK=Object.keys(VILL);
-const PLAZA_SP=[[32.5,28.5],[34.5,28.5],[34.5,30.5],[37.5,28.5],[37.5,30.5]];
+const PLAZA_SP=[[32.5,28.5],[34.5,28.5],[34.5,30.5],[37.5,28.5],[37.5,30.5],[31.5,26.5],[33.5,24.8],[36.5,24.8],[38.5,26.5],[32.5,30.5],[37.5,26.5],[30.5,29.5]];
 function dayKey(t){return Math.floor((t-new Date().getTimezoneOffset()*60000)/864e5)}
 function weekKey(t){return Math.floor((dayKey(t)+3)/7)}
 function hasCat(id,cat){const it=ITEMS[id];if(!it)return false;if(cat==='fruit')return !!it.fruit;return it.cat===cat}
@@ -308,6 +430,7 @@ function requestFor(vk,day,w){const r=mulberry(hash(vk,day,'req')),v=VILL[vk];
   if(vk==='poppy'){const o=r();if(o<.4&&hasA){item='egg';n=2+Math.floor(r()*3);txt=`I’m low on eggs. Could you spare ${n}?`}else if(o<.6&&hasC){item='milk';n=2;txt='Two bottles of milk for the dough, please!'}else{item=pickCrop();n=3+Math.floor(r()*3);txt=`I need ${n}x ${CROPS[item].n} for today’s special!`}}
   else if(vk==='gus'){const o=r();if(o<.5){item='@fish';n=2;txt='Bring me 2 fish, any kind. Don’t tell the wife.'}else{item='@fish';n=3;txt='I’m hosting a fish fry. 3 fish, any kind!'}}
   else if(vk==='juniper'){item=pickCrop();n=3+Math.floor(r()*4);txt=`Studying ${CROPS[item].n}s! Can you bring me ${n}?`}
+  else if(vk!=='bo'){if(r()<.5){item=pickCrop();n=2+Math.floor(r()*3);txt=`Could you bring me ${n}× ${CROPS[item].n}? I’d be so grateful!`}else{const ar=['honey','cheese','mayo','cloth','oil'];item=ar[Math.floor(r()*ar.length)];n=1+Math.floor(r()*2);txt=`I’d love ${n}× ${ITEMS[item].n}. Do you have any?`}}
   else{if(mineOn&&r()<.7){item=r()<.5?'stone':'copper';n=item==='stone'?5:3;txt=`Need ${n} ${ITEMS[item].n}. For... art.`}else{item='@crop';n=3;txt='A hungry miner needs 3 crops, any kind!'}}
   const rew=60+n*(item==='@fish'?40:item==='@crop'?20:Math.round((ITEMS[item]?ITEMS[item].price:30)*.5))+Math.floor(r()*40);
   return{item,n,txt,rew};}
@@ -321,7 +444,14 @@ const PROJ={
  beach:{n:'Beach Boardwalk',e:'🏖️',need:{coins:400,fish:8},desc:'Opens the sunny beach and ocean fishing.',req:'bridge'},
  mine:{n:'Mine Entrance',e:'⛰️',need:{coins:800,crop:12,meal:2},desc:'Open the mine and mine ore with a pickaxe.',req:'bridge'},
  house2:{n:'Bigger Farmhouse',e:'🏠',need:{coins:500,crop:6},desc:'A roomier house with more space for furniture.'},
- house3:{n:'Dream Farmhouse',e:'🏰',need:{coins:1500,animal:10,meal:4},desc:'The biggest house, with a tower!',req:'house2'}};
+ house3:{n:'Dream Farmhouse',e:'🏰',need:{coins:1500,animal:10,meal:4},desc:'The biggest house, with a tower!',req:'house2'},
+ field2:{n:'North Field',e:'🌾',need:{coins:700,crop:10},desc:'Opens a big new farming field north of your farm.'},
+ barn2:{n:'Barn Extension',e:'🐄',need:{coins:900,crop:10,animal:6},desc:'+2 room for every barn animal type.'},
+ coop2:{n:'Coop Extension',e:'🐔',need:{coins:600,crop:8,animal:4},desc:'+2 room for every coop animal type.'},
+ stable:{n:'Stable',e:'🐴',need:{coins:1200,crop:12,animal:6},desc:'Lets you buy horses to ride.',req:'barn2'},
+ soil1:{n:'Rich Soil I',e:'🟫',need:{coins:400,crop:8,animal:3},desc:'Crops grow 8% faster and are better quality.'},
+ soil2:{n:'Rich Soil II',e:'🟤',need:{coins:900,crop:14,animal:6},desc:'+8% more growth speed and quality.',req:'soil1'},
+ soil3:{n:'Rich Soil III',e:'⬛',need:{coins:1800,crop:20,animal:10,meal:4},desc:'+8% more growth speed and quality.',req:'soil2'}};
 const NEEDN={coins:'Coins',crop:'Crops',animal:'Animal goods',fish:'Fish',meal:'Meals'};
 const NEEDE={coins:'💰',crop:'🥕',animal:'🥚',fish:'🐟',meal:'🍲'};
 
@@ -336,7 +466,8 @@ const TUT=[
  {id:'t7',t:'Chat with a villager',st:'talk',n:1,r:40},
  {id:'t8',t:'Buy a chicken at the General Store',st:'buyanimal',n:1,r:80},
  {id:'t9',t:'Cook a meal at the pot by your house',st:'cook',n:1,r:80},
- {id:'t10',t:'Contribute to the Community Board',st:'contrib',n:1,r:100}];
+ {id:'t10',t:'Contribute to the Community Board',st:'contrib',n:1,r:100},
+ {id:'t11',t:'Feed or pet an animal',st:'animalact',n:1,r:60},{id:'t12',t:'Check your Skills in the Menu',st:'skills',n:1,r:50},{id:'t13',t:'Make an artisan good (buy a Preserves Jar!)',st:'artisan',n:1,r:150}];
 const DAILY=[
  {id:'d_h',t:'Harvest %n crops',st:'harvest',n:[6,10,14],r:[60,90,130]},{id:'d_f',t:'Catch %n fish',st:'fish',n:[2,3,4],r:[70,100,140]},
  {id:'d_p',t:'Plant %n seeds',st:'plant',n:[6,10,14],r:[50,80,110]},{id:'d_w',t:'Water %n tiles',st:'water',n:[8,14,20],r:[40,70,100]},
@@ -359,12 +490,13 @@ let W=null; // active world
 const epoch=()=>W?W.epoch:0;
 function seasonAt(t){const e=W?W.epoch:0;return((Math.floor((t-e)/SEASON_MS)%4)+4)%4}
 function weatherAt(t){const slot=Math.floor(t/SLOT_MS),s=seasonAt(t),h=hash(slot,s,'wx')%100,rc=[28,14,28,0][s],sc=[0,0,0,30][s];
-  if(h<rc)return'rain';if(h<rc+sc)return'snow';if(h<rc+sc+16)return'cloud';return'clear'}
+  if(h<rc)return hash(slot,s,'storm')%100<[14,38,26,0][s]?'storm':'rain';if(h<rc+sc)return'snow';if(h<rc+sc+16)return'cloud';
+  const x=hash(slot,s,'ex')%100;if(s===1&&x<14)return'heat';if(s===2&&x<10)return'frost';if(s===3&&x<18)return'frost';return'clear'}
 const hourOf=t=>((t%DAY_MS)/DAY_MS)*24;
-function rainSegs(a,b){const out=[];let s=Math.floor(a/SLOT_MS);for(;s*SLOT_MS<b;s++){const t0=s*SLOT_MS;if(weatherAt(t0+1)==='rain')out.push([Math.max(a,t0),Math.min(b,t0+SLOT_MS)])}return out}
+function rainSegs(a,b){const out=[];let s=Math.floor(a/SLOT_MS);for(;s*SLOT_MS<b;s++){const t0=s*SLOT_MS;if(isRainW(weatherAt(t0+1)))out.push([Math.max(a,t0),Math.min(b,t0+SLOT_MS)])}return out}
 function unionLen(segs){segs.sort((x,y)=>x[0]-y[0]);let tot=0,cs=-1,ce=-1;for(const[a,b] of segs){if(b<=a)continue;if(a>ce){if(ce>cs)tot+=ce-cs;cs=a;ce=b}else if(b>ce)ce=b}if(ce>cs)tot+=ce-cs;return tot}
-function wetMs(tile,a,b){if(b<=a)return 0;if(tile.sp)return b-a;const segs=rainSegs(a,b);if(tile.wu>a&&tile.wf<b)segs.push([Math.max(a,tile.wf||0),Math.min(b,tile.wu)]);return unionLen(segs)}
-function wetNow(tile,t){return !!tile&&(!!tile.sp||t<(tile.wu||0)||weatherAt(t)==='rain')}
+function wetMs(tile,a,b){if(b<=a)return 0;if(tile.sp||tile.sw)return b-a;const segs=rainSegs(a,b);if(tile.wu>a&&tile.wf<b)segs.push([Math.max(a,tile.wf||0),Math.min(b,tile.wu)]);return unionLen(segs)}
+function wetNow(tile,t){return !!tile&&(!!tile.sp||!!tile.sw||t<(tile.wu||0)||isRainW(weatherAt(t)))}
 const cropValidAt=(cid,t,gh)=>gh||CROPS[cid].s.includes(seasonAt(t));
 function growthDelta(tile,c,a,b,gh){ // wet ms in valid seasons between a and b
   let tot=0,t=a;while(t<b){const s=Math.floor((t-W.epoch)/SEASON_MS),end=Math.min(b,W.epoch+(s+1)*SEASON_MS);if(cropValidAt(c.id,t+1,gh))tot+=wetMs(tile,t,end);t=end}return tot}
@@ -404,12 +536,12 @@ let SAVE=null,SLOT=0;
 const NET={role:null,peer:null,conns:[],host:null,gen:0,code:'',id:0,players:new Map(),nextId:2,pending:new Map(),rid:1};
 const slotKey=n=>'bf_slot_'+n;
 const hotDefault=()=>['hoe','can','seed_carrot','seed_potato','rod','mallet',null,null];
-function newWorld(){return{epoch:Date.now(),tiles:{},animals:[],deco:{},built:{},proj:{},house:1,ore:{},grass:{},nextId:1,lastTs:Date.now()}}
+function newWorld(){return{epoch:Date.now(),tiles:{},animals:[],deco:{},built:{},proj:{},house:1,ore:{},grass:{},nextId:1,lastTs:Date.now(),trees:{},mach:{},chest:{},forage:{},fest:{},fert:0}}
 function newSave(name,slot){const ci=slot%4;return{v:SAVE_V,name,ci,hat:['cap','bow','beanie','sprout'][ci],coins:150,xp:0,lvl:1,inv:{hoe:1,can:1,rod:1,mallet:1,seed_carrot:6,seed_potato:4},hot:hotDefault(),sel:0,
-  fr:{},gv:{},tk:{},rq:{},col:{crop:{},fish:{},meal:{},ore:{},anim:{}},st:{},goals:{claimed:{},tutc:{},daily:{k:0,list:[],base:{},cl:{}},weekly:{k:0,list:[],base:{},cl:{}},long:{}},buffs:{},hats:['none','cap','bow','beanie','sprout'],cols:[0,1,2,3],daily:{last:0,streak:0},pos:null,lastSeen:Date.now(),created:Date.now(),claimed:{},world:newWorld()}}
+  fr:{},gv:{},tk:{},rq:{},col:{crop:{},fish:{},meal:{},ore:{},anim:{},artisan:{},forage:{}},st:{},goals:{claimed:{},tutc:{},daily:{k:0,list:[],base:{},cl:{}},weekly:{k:0,list:[],base:{},cl:{}},long:{}},buffs:{},hats:['none','cap','bow','beanie','sprout'],cols:[0,1,2,3],daily:{last:0,streak:0},pos:null,lastSeen:Date.now(),created:Date.now(),claimed:{},sk:{farm:0,mine:0,forage:0,fish:0,combat:0,cook:0},perk:{},tl:{hoe:0,can:0,pickaxe:0,rod:0,sword:0},ach:{},fest:{},role:'',mu:{},ev:{},partner:'',cave:{best:0},world:newWorld()}}
 function migrate(s){const d=newSave(s.name||'Player',0);for(const k in d)if(!(k in s))s[k]=d[k];
   for(const k of['col','goals'])for(const j in d[k])if(!(j in s[k]))s[k][j]=d[k][j];
-  if(!s.world)s.world=newWorld();if(!Array.isArray(s.hot)||s.hot.length<8)s.hot=hotDefault();s.v=SAVE_V;return s}
+  for(const k of['sk','tl','cave'])for(const j in d[k])if(!s[k]||typeof s[k]!=='object'){s[k]=d[k];break}else if(!(j in s[k]))s[k][j]=d[k][j];if(!s.world)s.world=newWorld();ensureWorld(s.world);if(!Array.isArray(s.hot)||s.hot.length<8)s.hot=hotDefault();s.v=SAVE_V;return s}
 function readSlot(n){try{const r=localStorage.getItem(slotKey(n));if(!r)return null;const s=JSON.parse(r);if(!s||typeof s!=='object')return null;return migrate(s)}catch(e){return null}}
 function saveNow(){if(!SAVE)return;try{SAVE.lastSeen=Date.now();SAVE.pos={x:+ME.x.toFixed(2),z:+ME.z.toFixed(2)};if(NET.role!=='client')SAVE.world.lastTs=nowMs();localStorage.setItem(slotKey(SLOT),JSON.stringify(SAVE))}catch(e){console.warn('save failed',e)}}
 setInterval(()=>{if(G.mode==='play')saveNow()},20000);
@@ -430,8 +562,8 @@ function addXp(n){if(buffOn('xp'))n=Math.ceil(n*1.5);SAVE.xp+=n;let up=0;while(S
   if(up){SFX.lvl();$('lvtxt').textContent=LVL_UNLOCK[up]?'Unlocked: '+LVL_UNLOCK[up]:'Farm level '+up;const p=$('lvlpop');p.classList.remove('on');void p.offsetWidth;p.classList.add('on');if(avatars.me)burstAt(ME.x,.9,ME.z,'#ffd23f',24,4,.9);saveNow()}updHud()}
 const invN=id=>SAVE.inv[id]||0;
 function invAdd(id,n=1){if(!ITEMS[id])return;const had=SAVE.inv[id]||0;SAVE.inv[id]=had+n;if(SAVE.inv[id]<=0)delete SAVE.inv[id];
-  if(had===0&&n>0&&(ITEMS[id].tool||ITEMS[id].seed||ITEMS[id].deco)&&!SAVE.hot.includes(id)){const i=SAVE.hot.indexOf(null);if(i>=0)SAVE.hot[i]=id}
-  const it=ITEMS[id];if(n>0){if(it.cat==='crop')collect('crop',id,n);else if(it.cat==='fish')collect('fish',id,n);else if(it.cat==='ore')collect('ore',id,n);else if(it.cat==='meal')collect('meal',id,n)}
+  if(had===0&&n>0&&(ITEMS[id].tool||ITEMS[id].seed||ITEMS[id].deco||ITEMS[id].hotb)&&!SAVE.hot.includes(id)){const i=SAVE.hot.indexOf(null);if(i>=0)SAVE.hot[i]=id}
+  const it=ITEMS[id];if(n>0){if(it.cat==='crop')collect('crop',it.base||id,n);else if(it.cat==='fish')collect('fish',id,n);else if(it.cat==='ore')collect('ore',id,n);else if(it.cat==='meal')collect('meal',id,n);else if(it.cat==='artisan')collect('artisan',id,n);else if(it.forage)collect('forage',id,n)}
   drawHot()}
 function invTake(id,n=1){if(invN(id)<n)return false;SAVE.inv[id]-=n;if(SAVE.inv[id]<=0)delete SAVE.inv[id];drawHot();return true}
 function collect(kind,id,n){const c=SAVE.col[kind];if(!c[id]){c[id]=0;const nm=ITEMS[id]?ITEMS[id].n:id;setTimeout(()=>toast('📖 New in your collection: '+nm+'!'),600);}c[id]+=n}
@@ -440,9 +572,9 @@ function catCount(cat){return catItems(cat).reduce((s,id)=>s+SAVE.inv[id],0)}
 function takeCat(cat,n){const out=[];for(const id of catItems(cat)){while(n>0&&invN(id)>0){invTake(id);out.push(id);n--}if(n<=0)break}return out}
 const buffOn=b=>(SAVE&&SAVE.buffs[b]||0)>nowMs();
 const selItem=()=>{const id=SAVE.hot[SAVE.sel];return id&&(ITEMS[id].tool||invN(id)>0)?id:null};
-function sellPrice(id){const it=ITEMS[id];if(!it||it.tool)return 0;let p=it.price;const dm=demandOf(nowMs());if(dm===id)p=Math.round(p*1.5);return p}
+function sellPrice(id){const it=ITEMS[id];if(!it||it.tool)return 0;let p=it.price;const dm=demandOf(nowMs());if(dm===id)p=Math.round(p*1.5);return Math.round(p*sellMul(it))}
 function demandOf(t){const d=dayKey(t),pool=Object.keys(CROPS).concat(['egg','milk','wool','tuna','trout','stew','pie']);return pool[hash(d,'demand')%pool.length]}
-function applyBuff(k,mins=6){const t=nowMs()+mins*60000;if(k==='all'){for(const b of['speed','xp','fish','yield','charm'])SAVE.buffs[b]=t}else SAVE.buffs[k]=t;updHud()}
+function applyBuff(k,mins=6){mins+=(perkOn('cook5a')?3:0)+(perkOn('cook10a')?6:0)+(SAVE.role==='cook'?1:0);const t=nowMs()+mins*60000;if(k==='all'){for(const b of['speed','xp','fish','yield','charm'])SAVE.buffs[b]=t}else SAVE.buffs[k]=t;updHud()}
 
 /* ---- goals ---- */
 function dayList(src,kind,k){const r=mulberry(hash(kind,k)),pool=src.slice(),out=[],tier=Math.min(src===DAILY?2:1,Math.floor(SAVE.lvl/6));
@@ -472,57 +604,59 @@ function setAnimal(a){const i=W.animals.findIndex(x=>x.id===a.id);if(i>=0)W.anim
 function setOre(k,u){W.ore[k]=u;visOre(k);if(NET.role==='host')bcast({t:'op',o:['o',k,u]})}
 function setGrass(k,u){W.grass[k]=u;visGrass(k);if(NET.role==='host')bcast({t:'op',o:['g',k,u]})}
 function bcastFull(){if(NET.role==='host')bcast({t:'full',w:W})}
-function applyOp(o){switch(o[0]){case't':setTile(o[1],o[2],o[3]);break;case'd':setDeco(o[1],o[2]);break;case'a':setAnimal(o[1]);break;case'o':setOre(o[1],o[2]);break;case'g':setGrass(o[1],o[2]);break}}
+function applyOp(o){switch(o[0]){case't':setTile(o[1],o[2],o[3]);break;case'd':setDeco(o[1],o[2]);break;case'a':setAnimal(o[1]);break;case'o':setOre(o[1],o[2]);break;case'g':setGrass(o[1],o[2]);break;case'r':setTree(o[1],o[2]);break;case'f':setForage(o[1],o[2]);break;case'c':if(o[2])W.chest[o[1]]=o[2];else delete W.chest[o[1]];break;case'm':setMach(o[1],o[2]);break}}
 const isGH=k=>{const[x,z]=kxz(k);return FARMZ[z*GW+x]===2&&!!W.built.greenhouse};
 function advanceWorld(now){const ch=[];for(const k in W.tiles){const t=W.tiles[k],c=t.c;if(!c)continue;const a=c.l||now;
-  if(now>a){const tot=cropTotal(c.id);if(c.g<tot)c.g=Math.min(tot,c.g+growthDelta(t,c,a,now,isGH(k)));c.l=now}
+  if(t.pe)c.l=now;else if(now>a){const tot=cropTotal(c.id);if(c.g<tot)c.g=Math.min(tot,c.g+growthDelta(t,c,a,now,isGH(k))*gMul(t,c));c.l=now}
   const st=cropStage(c);if(st!==c.st){c.st=st;ch.push(k)}}W.lastTs=now;return ch}
-function hostTick(){if(!W||isClient())return;const ch=advanceWorld(nowMs());for(const k of ch){visTile(k);if(NET.role==='host')bcast({t:'op',o:['t',k,W.tiles[k],'']})}}
-function inFarmTile(x,z){if(x<0||z<0||x>=GW||z>=GH)return 0;const f=FARMZ[z*GW+x];return f===1||(f===2&&W.built.greenhouse)?f:0}
+function hostTick(){if(!W||isClient())return;const ch=advanceWorld(nowMs());if(++envN>=7){envN=0;envTick(nowMs())}for(const k of ch){visTile(k);if(NET.role==='host')bcast({t:'op',o:['t',k,W.tiles[k],'']})}}
+function inFarmTile(x,z){if(x<0||z<0||x>=GW||z>=GH)return 0;const f=FARMZ[z*GW+x];return f===1||(f===2&&W.built.greenhouse)||(f===3&&W.built.field2)?f:0}
 function tillable(x,z){const k=key(x,z);return inFarmTile(x,z)&&!blockedTile(x,z)&&!(W.tiles[k]&&(W.tiles[k].t||W.tiles[k].sp))&&!W.deco[k]}
 function decoOk(x,z,item){const k=key(x,z),d=DECO_ALL[item];if(!d)return 0;if(x<0||z<0||x>=GW||z>=GH)return 0;if(W.deco[k]||blockedTile(x,z))return 0;const t=W.tiles[k];if(t&&(t.t||t.sp||t.c))return 0;
   const ty=TYPE[z*GW+x],indoor=ty===5;if(FURN[item])return indoor&&inRoom(x,z)&&!(item==='shelf'&&z!==roomRect().z0)?1:0;
-  if(item==='sprinkler')return inFarmTile(x,z)?1:0;
+  if(item==='sprinkler'||item==='sprinkler2')return inFarmTile(x,z)?1:0;
   return !indoor&&(ty===0||ty===1||ty===2||ty===7)&&!STATION.has(k)?1:0}
 const ROOM_X=208;
 function roomRect(){const l=W?W.house:1,w=5+l*2,d=4+l;return{x0:ROOM_X-Math.floor(w/2),z0:3,w,d}}
 function inRoom(x,z){const r=roomRect();return x>=r.x0&&x<r.x0+r.w&&z>=r.z0&&z<r.z0+r.d}
 function hostExec(kind,a,pid){const now=nowMs(),R=ok=>Object.assign({ok:ok?1:0},ok&&typeof ok==='object'?ok:{});
   const give=(...g)=>g;
+  {const x2=hostExec2(kind,a,pid,now);if(x2)return x2}
   switch(kind){
-  case'till':{if(!tillable(a.x,a.z))return{ok:0,msg:'Can’t till here'};setTile(key(a.x,a.z),Object.assign({},W.tiles[key(a.x,a.z)],{t:1}),'till');return{ok:1,xp:1}}
-  case'water':{const k=key(a.x,a.z),t=W.tiles[k];if(!t||!t.t)return{ok:0,msg:'Till the soil first'};const nt=Object.assign({},t);if(!(nt.wu>now))nt.wf=now;nt.wu=now+WET_MS;setTile(k,nt,'water');return{ok:1,xp:1}}
+  case'till':{if(!tillable(a.x,a.z))return{ok:0,msg:'Can’t till here'};const tk=key(a.x,a.z),nt0=Object.assign({},W.tiles[tk],{t:1});if(sprWetIn(W,a.x,a.z))nt0.sw=1;setTile(tk,nt0,'till');return{ok:1,xp:1,sk:[['farm',1]]}}
+  case'water':{const k=key(a.x,a.z),t=W.tiles[k];if(!t||!t.t)return{ok:0,msg:'Till the soil first'};const nt=Object.assign({},t);if(!(nt.wu>now))nt.wf=now;nt.wu=now+(weatherAt(now)==='heat'&&!nt.sw?WET_MS*.5:WET_MS);setTile(k,nt,'water');return{ok:1,xp:1,sk:[['farm',1]]}}
   case'plant':{const k=key(a.x,a.z),t=W.tiles[k],cr=CROPS[a.crop];if(!t||!t.t||!cr)return{ok:0,msg:'Needs tilled soil'};if(t.c)return{ok:0,msg:'Already planted'};
     const gh=isGH(k);if(!cropValidAt(a.crop,now,gh))return{ok:0,msg:cr.n+' won’t grow in '+SEASONS[seasonAt(now)],refund:1};
-    setTile(k,Object.assign({},t,{c:{id:a.crop,p:now,g:0,l:now,st:0}}),'plant');return{ok:1,xp:2}}
-  case'harvest':case'harvestMany':{const list=kind==='harvest'?[[a.x,a.z]]:a.tiles,g=[];let xp=0,any=0;advanceWorld(now);
+    const c0={id:a.crop,p:now,g:0,l:now,st:0};if(t.fl){if(t.fl==='q')c0.fq=1;if(t.fl==='s')c0.fs=1;if(t.fl==='b'){c0.fq=.5;c0.fs=.5}}if(t.lc&&t.lc!==a.crop)c0.rot=1;const nt2=Object.assign({},t,{c:c0});delete nt2.fl;setTile(k,nt2,'plant');return{ok:1,xp:2,sk:[['farm',1]]}}
+  case'harvest':case'harvestMany':{const list=kind==='harvest'?[[a.x,a.z]]:a.tiles,g=[];let xp=0,any=0,skx=0;advanceWorld(now);
     for(const[x,z] of list){const k=key(x,z),t=W.tiles[k];if(!t||!t.c)continue;const c=t.c;if(cropStage(c)<4)continue;const cr=CROPS[c.id];any++;
-      let n=1+(a.luck&&Math.random()<.4?1:0);g.push([c.id,n]);xp+=cr.xp;
-      const nt=Object.assign({},t);if(cr.rg)nt.c={id:c.id,p:c.p,g:Math.max(0,cropTotal(c.id)-cr.rg*60000),l:now,st:2};else delete nt.c;nt.c&&(nt.c.st=cropStage(nt.c));setTile(k,nt.c||nt.t||nt.sp?nt:null,'harvest')}
-    return any?{ok:1,give:g,xp,n:any}:{ok:0,msg:'Nothing ripe here'}}
-  case'cut':{const k=key(a.x,a.z);if(!GRASSN.has(k)||(W.grass[k]||0)>now)return{ok:0,msg:'Nothing to cut'};setGrass(k,now+10*60000);return{ok:1,give:[['hay',1+(Math.random()*2|0)]],xp:1}}
-  case'spr':{const k=key(a.x,a.z);if(a.remove){const t=W.tiles[k];if(!t||!t.sp)return{ok:0};const nt=Object.assign({},t);delete nt.sp;setTile(k,nt.t||nt.c?nt:null,'');return{ok:1,give:[['sprinkler',1]]}}
-    if(!decoOk(a.x,a.z,'sprinkler'))return{ok:0,msg:'Can’t place here'};setTile(k,Object.assign({},W.tiles[k],{sp:1}),'build');return{ok:1,consume:1}}
+      let n=1+(a.luck&&Math.random()<.4?1:0)+(a.pb&&Math.random()<.2?1:0);const qp=.04+.04*(W.fert||0)+(c.fq===1?.22:c.fq?.11:0)+(c.rot?.08:0)+(a.sk||0)*.018+(a.luck?.05:0)+(a.ql||0);for(let i=0;i<n;i++){const q=t.fb?0:qRoll(qp);g.push([qid(c.id,q),1])}xp+=cr.xp;skx+=cr.xp;
+      const nt=Object.assign({},t);if(cr.rg)nt.c={id:c.id,p:c.p,g:Math.max(0,cropTotal(c.id)-cr.rg*60000),l:now,st:2};else{delete nt.c;nt.lc=c.id}delete nt.fb;nt.c&&(nt.c.st=cropStage(nt.c));setTile(k,nt.c||nt.t||nt.sp?nt:null,'harvest')}
+    return any?{ok:1,give:Object.entries(g.reduce((m,[i,n])=>(m[i]=(m[i]||0)+n,m),{})),xp,n:any,sk:[['farm',skx]]}:{ok:0,msg:'Nothing ripe here'}}
+  case'cut':{const k=key(a.x,a.z);if(!GRASSN.has(k)||(W.grass[k]||0)>now)return{ok:0,msg:'Nothing to cut'};setGrass(k,now+10*60000);return{ok:1,give:[['hay',1+(Math.random()*2|0)]].concat(Math.random()<.5?[['fiber',1]]:[]),xp:1}}
+  case'spr':{const k=key(a.x,a.z);if(a.remove){const t=W.tiles[k];if(!t||!t.sp)return{ok:0};const nt=Object.assign({},t),big=t.sp>=2;delete nt.sp;setTile(k,nt.t||nt.c?nt:null,'');fixSw(a.x,a.z);return{ok:1,give:[[big?'sprinkler2':'sprinkler',1]]}}
+    if(!decoOk(a.x,a.z,'sprinkler'))return{ok:0,msg:'Can’t place here'};setTile(k,Object.assign({},W.tiles[k],{sp:a.big?2:1}),'build');fixSw(a.x,a.z);return{ok:1,consume:1}}
   case'deco':{if(!decoOk(a.x,a.z,a.item))return{ok:0,msg:FURN[a.item]?'Furniture goes inside your house':'Can’t place here'};setDeco(key(a.x,a.z),{i:a.item});return{ok:1,consume:1,xp:1}}
   case'undeco':{const k=key(a.x,a.z),d=W.deco[k];if(!d)return{ok:0};setDeco(k,null);return{ok:1,give:[[d.i,1]]}}
   case'animal':{const an=W.animals.find(x=>x.id===a.id);if(!an)return{ok:0};const def=ANIMALS[an.t],up={id:an.id};
-    if(a.act==='feed'){if(an.fed&&!an.col)return{ok:0,msg:def.n+' is already fed. Wait for '+ITEMS[def.prod].n.toLowerCase()+'!'};up.fed=now;up.col=0;up.hp=(an.hp||0)+2;setAnimal(up);return{ok:1,consume:1,xp:2,fx:'heart'}}
-    if(a.act==='collect'){if(!(an.fed&&!an.col&&now>=an.fed+def.cyc))return{ok:0,msg:'Not ready yet'};up.col=1;up.hp=(an.hp||0)+1;setAnimal(up);const n=hearts(an)>=3&&Math.random()<.25?2:1;return{ok:1,give:[[def.prod,n]],xp:4}}
+    if(a.act==='feed'){if(animalFed(an,now))return{ok:0,msg:def.n+' is already fed.'+(def.prod?' Wait for '+ITEMS[def.prod].n.toLowerCase()+'!':'')};up.fed=now;up.col=0;up.hp=(an.hp||0)+2;setAnimal(up);return{ok:1,consume:1,xp:2,fx:'heart',sk:[['farm',1]]}}
+    if(a.act==='collect'){if(!animalReady(an,now))return{ok:0,msg:'Not ready yet'};up.col=1;up.hp=(an.hp||0)+1;setAnimal(up);const hr=hearts(an),hp=animalHappy(an,now),qp=.03+hr*.045+hp*.0015+(a.sk||0)*.01,n=hr>=3&&Math.random()<.25?2:1,gv={};
+      for(let i=0;i<n;i++){const id=def.pet?def.prod:qid(def.prod,qRoll(qp));gv[id]=(gv[id]||0)+1}return{ok:1,give:Object.entries(gv),xp:4,sk:[['farm',3]]}}
     if(a.act==='pet'){if(now-(an.pet||0)<45000)return{ok:0,msg:'Already petted. Come back soon!'};up.pet=now;up.hp=(an.hp||0)+3;setAnimal(up);return{ok:1,xp:3,fx:'heart'}}
     return{ok:0}}
-  case'buyAnimal':{const def=ANIMALS[a.type];if(!def)return{ok:0};if(W.animals.filter(x=>x.t===a.type).length>=def.cap)return{ok:0,msg:'Your '+def.n.toLowerCase()+' house is full'};
-    const an={id:W.nextId++,t:a.type,x:22.5+Math.random(),z:13.5+Math.random()*2,fed:0,col:1,hp:0,pet:0,nm:rpick(['Daisy','Bean','Clover','Pip','Mochi','Nugget','Biscuit','Waffle','Pebble','Honey','Sunny','Tofu'])};setAnimal(an);return{ok:1,name:an.nm}}
-  case'mine':{const k=key(a.x,a.z),n=ORENODES.get(k);if(!W.built.mine||!n)return{ok:0,msg:'Nothing to mine'};if((W.ore[k]||0)>now)return{ok:0,msg:'Already mined. It will regrow.'};setOre(k,now+8*60000);return{ok:1,give:[[n,n==='stone'?2:1]],xp:n==='gem'?25:n==='gold'?14:6}}
+  case'buyAnimal':{const def=ANIMALS[a.type];if(!def)return{ok:0};if(def.req&&!W.built[def.req])return{ok:0,msg:'Build the '+PROJ[def.req].n+' first'};if(W.animals.filter(x=>x.t===a.type).length>=capOf(a.type))return{ok:0,msg:'Your '+def.n.toLowerCase()+' home is full'};
+    const an={id:W.nextId++,t:a.type,x:22.5+Math.random(),z:13.5+Math.random()*2,fed:0,col:1,hp:0,pet:0,nm:rpick(ANAMES)};setAnimal(an);return{ok:1,name:an.nm}}
+  case'mine':{const k=key(a.x,a.z),n=ORENODES.get(k);if(!W.built.mine||!n)return{ok:0,msg:'Nothing to mine'};if((W.ore[k]||0)>now)return{ok:0,msg:'Already mined. It will regrow.'};setOre(k,now+8*60000);return{ok:1,give:[[n,(n==='stone'?2:1)+(a.t|0)+(a.b?1:0)]],xp:n==='gem'?25:n==='gold'?14:6,sk:[['mine',n==='gem'?14:n==='gold'?9:5]]}}
   case'contribute':{const p=PROJ[a.proj];if(!p||W.built[a.proj])return{ok:0};if(p.req&&!W.built[p.req])return{ok:0,msg:'Build the '+PROJ[p.req].n+' first'};const have=W.proj[a.proj]=W.proj[a.proj]||{},need=p.need[a.cat];if(!need)return{ok:0};
     const acc=Math.min(a.n,need-(have[a.cat]||0));if(acc<=0)return{ok:0,msg:'That part is full!'};have[a.cat]=(have[a.cat]||0)+acc;let done=true;for(const c in p.need)if((have[c]||0)<p.need[c])done=false;
-    if(done){W.built[a.proj]=true;if(a.proj==='house2')W.house=2;if(a.proj==='house3')W.house=3;refreshBuilt(true)}bcastFull();return{ok:1,acc,done}}
+    if(done){W.built[a.proj]=true;if(a.proj==='house2')W.house=2;if(a.proj==='house3')W.house=3;if(/^soil/.test(a.proj))W.fert=['soil1','soil2','soil3'].filter(x=>W.built[x]).length;refreshBuilt(true)}bcastFull();return{ok:1,acc,done}}
   }
   return{ok:0}}
 const hearts=an=>Math.min(5,Math.floor((an.hp||0)/6));
 /* run an action on the world: local when hosting/solo, else over the wire */
 function act(kind,a){if(!isClient())return Promise.resolve(hostExec(kind,a,0));
   return new Promise(res=>{const id=NET.rid++;NET.pending.set(id,res);send(NET.host,{t:'req',id,k:kind,a});setTimeout(()=>{if(NET.pending.has(id)){NET.pending.delete(id);res({ok:0,msg:'No answer from host'})}},4000)})}
-function applyResult(r,opts={}){if(!r)return r;if(r.msg&&!r.ok)toast(r.msg);if(r.give)for(const[id,n] of r.give)invAdd(id,n);if(r.xp)addXp(r.xp);return r}
+function applyResult(r,opts={}){if(!r)return r;if(r.msg&&!r.ok)toast(r.msg);if(r.give)for(const[id,n] of r.give)invAdd(id,n);if(r.xp)addXp(r.xp);if(r.sk&&r.ok)for(const[sk2,n2] of r.sk)skillXp(sk2,n2);return r}
 
 /* ================= renderer & materials ================= */
 const G={mode:'title',t:0,ui:null,fish:null,lock:0,inside:false};
@@ -599,19 +733,19 @@ const LK=[[0,'#0c1238','#27346a','#8fa2ff',.55,'#6b7bd0','#2a2e55',.9,'#26325f']
 const ENV={top:new THREE.Color(),bot:new THREE.Color(),sunC:new THREE.Color(),sunI:1,hemiS:new THREE.Color(),hemiG:new THREE.Color(),hemiI:1,fog:new THREE.Color(),night:0,wx:'clear',rainK:0,h:12,season:0};
 const GRAY=new THREE.Color('#8d9bab'),_c=new THREE.Color();
 scene.fog=new THREE.Fog(0xcdeaff,45,125);
-const SEA_GRASS=['#8fd16a','#78c850','#c8b352','#e9f2f6'],SEA_FOL=['#6fd04a','#4fb83e','#f08a2e','#cfe6ee'],SEA_FOL2=['#f6a8c8','#3fa840','#d9482a','#9fc4d6'];
+const SEA_GRASS=['#88c87c','#74bf6a','#c8b352','#e9f2f6'],SEA_FOL=['#66c26c','#4aad58','#f08a2e','#cfe6ee'],SEA_FOL2=['#f6a8c8','#3fa840','#d9482a','#9fc4d6'];
 const foliageMats=[];
 let sunAz=0;
 function updateEnv(dt){const t=nowMs(),h=hourOf(t);ENV.h=h;
   let i=0;while(i<LK.length-2&&h>=LK[i+1][0])i++;const A=LK[i],B=LK[i+1],k=clamp((h-A[0])/(B[0]-A[0]),0,1),ks=k*k*(3-2*k);
   ENV.top.copy(A[1]).lerp(B[1],ks);ENV.bot.copy(A[2]).lerp(B[2],ks);ENV.sunC.copy(A[3]).lerp(B[3],ks);ENV.sunI=lerp(A[4],B[4],ks);ENV.hemiS.copy(A[5]).lerp(B[5],ks);ENV.hemiG.copy(A[6]).lerp(B[6],ks);ENV.hemiI=lerp(A[7],B[7],ks);ENV.fog.copy(A[8]).lerp(B[8],ks);
-  const wx=weatherAt(t);ENV.wx=wx;const oc=wx==='rain'?.55:wx==='snow'?.35:wx==='cloud'?.25:0;ENV.rainK+=(oc-ENV.rainK)*Math.min(1,dt*.8);const ok=ENV.rainK;
-  ENV.top.lerp(GRAY,ok*.6);ENV.bot.lerp(GRAY,ok*.8);ENV.fog.lerp(GRAY,ok*.75);ENV.sunI*=1-ok*.55;
+  const wx=weatherAt(t);ENV.wx=wx;const oc=wx==='storm'?.8:wx==='rain'?.55:wx==='snow'?.35:wx==='cloud'?.25:0;ENV.rainK+=(oc-ENV.rainK)*Math.min(1,dt*.8);const ok=ENV.rainK;
+  ENV.top.lerp(GRAY,ok*.6);ENV.bot.lerp(GRAY,ok*.8);ENV.fog.lerp(GRAY,ok*.75);ENV.sunI*=1-ok*.55;if(wx==='heat'){ENV.sunC.lerp(HEATC,.5);ENV.bot.lerp(HEATC,.15);ENV.fog.lerp(HEATC,.12)}else if(wx==='frost'){ENV.top.lerp(FROSTC,.2);ENV.bot.lerp(FROSTC,.28);ENV.fog.lerp(FROSTC,.35)}
   ENV.night=1-clamp((ENV.sunI/(1-ok*.55)-.55)/(1.9-.55),0,1);window.__night=ENV.night>.5;
   const inside=G.inside;
   scene.fog.color.copy(ENV.fog);scene.fog.near=lerp(46,22,ok*1.2>1?1:ok*1.2);scene.fog.far=lerp(125,80,Math.min(1,ok*1.2));
   hemi.color.copy(ENV.hemiS);hemi.groundColor.copy(ENV.hemiG);hemi.intensity=inside?Math.max(1.1,ENV.hemiI):ENV.hemiI*(1-ok*.15);
-  sun.color.copy(ENV.sunC);sun.intensity=inside?Math.max(.9,ENV.sunI*.9):ENV.sunI;
+  sun.color.copy(ENV.sunC);sun.intensity=inside?Math.max(.9,ENV.sunI*.9):ENV.sunI;if(wx==='storm'&&!inside){ENV.flash=(ENV.flash||0)-dt*3.2;if(ENV.flash<=0&&Math.random()<dt*.1){ENV.flash=1;setTimeout(()=>SFX.thunder(),250+Math.random()*900)}}else ENV.flash=0;if(ENV.flash>0){sun.intensity+=ENV.flash*2.4;hemi.intensity+=ENV.flash*1.4}
   // sky vertex colors
   if(!updateEnv.sc||updateEnv.sc<G.t-.25){updateEnv.sc=G.t;const p=skyGeo.attributes.position,c=skyGeo.attributes.color;for(let v=0;v<p.count;v++){const y=p.getY(v)/380,f=clamp(y*1.7,0,1);_c.copy(ENV.bot).lerp(ENV.top,Math.pow(f,.7));c.setXYZ(v,_c.r,_c.g,_c.b)}c.needsUpdate=true}
   stars.material.opacity=clamp((ENV.night-.45)*2,0,1)*(1-ok);stars.visible=stars.material.opacity>.01;
@@ -626,7 +760,7 @@ function updateEnv(dt){const t=nowMs(),h=hourOf(t);ENV.h=h;
   const glowK=clamp((ENV.night-.25)*1.6+ok*.3,0,1);const wc=_c.set('#aee0ff').lerp(new THREE.Color('#ffd978'),glowK);for(const m of WINMATS)m.color.copy(wc);matLamp.color.copy(_c.set('#c9c4a0').lerp(new THREE.Color('#ffe28a'),glowK));
   {const wcol=_c.set('#ffffff').multiplyScalar(lerp(1,.38,ENV.night)).lerp(GRAY,ok*.25);for(const m of waterMats){m.color.copy(wcol);m.map.offset.x+=dt*.012;m.map.offset.y+=dt*.006}}
   // rain & snow
-  const raining=wx==='rain',snowing=wx==='snow';rain.visible=raining;snow.visible=snowing;
+  const raining=isRainW(wx),snowing=wx==='snow';rain.visible=raining;snow.visible=snowing;
   if(raining){for(let r=0;r<RN;r++){const s=rainSeed[r];s[1]-=dt*26*s[3];if(s[1]<0)s[1]+=22;const x=camTarget.x+s[0],z=camTarget.z+s[2],y=s[1];rainPos.set([x,y,z,x-.05,y+.55,z-.02],r*6)}rainGeo.attributes.position.needsUpdate=true}
   if(snowing){for(let r=0;r<SN;r++){const s=snowSeed[r];s[1]-=dt*s[3]*3;s[4]+=dt;if(s[1]<0)s[1]+=22;snowPos[r*3]=camTarget.x+s[0]+Math.sin(s[4])*.6;snowPos[r*3+1]=s[1];snowPos[r*3+2]=camTarget.z+s[2]}snowGeo.attributes.position.needsUpdate=true}
   renderer.setClearColor(ENV.fog)}
@@ -671,7 +805,7 @@ function layout(){
   fill(46,0,48,43,3,2);fill(49,40,63,43,3,3);fill(49,31,63,39,2);fill(52,2,62,13,4);
   for(let z=24;z<=35;z++)for(let x=3;x<=16;x++){const dx=(x+.5-9.5)/3.5,dz=(z+.5-29.5)/2.6,d=dx*dx+dz*dz;if(d<1){TYPE[I_(x,z)]=3;ZONE[I_(x,z)]=1}else if(d<1.9&&TYPE[I_(x,z)]===0)TYPE[I_(x,z)]=2}
   for(let z=9;z<=24;z++)for(let x=3;x<=20;x++)FARMZ[I_(x,z)]=1;
-  fill(15,26,19,28,0);for(let z=26;z<=28;z++)for(let x=15;x<=19;x++)FARMZ[I_(x,z)]=2;
+  for(let z=1;z<=5;z++)for(let x=12;x<=20;x++)FARMZ[I_(x,z)]=3;fill(15,26,19,28,0);for(let z=26;z<=28;z++)for(let x=15;x<=19;x++)FARMZ[I_(x,z)]=2;
   fill(14,25,20,29,2);fill(15,26,19,28,0);
   fill(32,25,37,31,7);
   const path=(x0,z0,x1,z1)=>fill(x0,z0,x1,z1,1);
@@ -701,7 +835,7 @@ function nearType(x,z,ty,rad){for(let dz=-rad;dz<=rad;dz++)for(let dx=-rad;dx<=r
 layout();
 function blockedTile(x,z){if(x<1||z<1||x>=GW||z>=GH||(x<190&&(x>62||z>42)))return true;const i=z*GW+x,ty=TYPE[i];if(ty===6)return true;
   if(ty===3&&!(W&&W.built.bridge&&BRIDGE.has(i)))return true;if(BLK[i])return true;
-  if(W){if(!W.built.beach&&BARRIER.has(i))return true;if(W.built.greenhouse&&GHRING.has(i))return true;const k=x+','+z;const d=W.deco[k];if(d&&DECO_ALL[d.i]&&DECO_ALL[d.i].blk)return true;const t=W.tiles[k];if(t&&t.sp)return true;
+  if(W){if(!W.built.beach&&BARRIER.has(i))return true;if(W.built.greenhouse&&GHRING.has(i))return true;const k=x+','+z;const d=W.deco[k];if(d&&DECO_ALL[d.i]&&DECO_ALL[d.i].blk)return true;const t=W.tiles[k];if(t&&t.sp)return true;if(W.trees&&W.trees[k]||W.mach&&W.mach[k])return true;
     if(ty===5){const r=roomRect();if(x===r.x0+1&&z===r.z0)return true;if(!(x>=r.x0&&x<r.x0+r.w&&z>=r.z0&&z<r.z0+r.d)&&!(x===ROOM_X&&z===r.z0+r.d))return true}}
   return false}
 
@@ -903,7 +1037,7 @@ const soilSet=new InstSet(soilGeo,new THREE.MeshToonMaterial({color:0xffffff,gra
 const C_DRY=new THREE.Color('#b9804a'),C_WET=new THREE.Color('#7b4b2a');
 const sprReg=new Map();
 function makeSprinkler(){const g=new THREE.Group(),b=new Bld();b.cyl(.05,.7,0,.35,0,'#9aa0ad');b.cyl(.14,.12,0,.05,0,'#8d93a0');bldMeshes(b,.02,g,true,null);const head=new THREE.Group();head.position.y=.72;const h=new THREE.Mesh(GS,toon('#4cc9ff'));h.scale.set(.1,.07,.1);head.add(h);hull(h,.02);const arm=new THREE.Mesh(GCY,toon('#4cc9ff'));arm.scale.set(.2,.03,.03);arm.rotation.z=0;head.add(arm);g.add(head);g.userData.head=head;return g}
-function visTile(k,fx){if(!W)return;const[x,z]=kxz(k),t=W.tiles[k];
+function visTile(k,fx){if(!W)return;const[x,z]=kxz(k),t=W.tiles[k];visPest(k,t);
   if(t&&t.t){const w=wetNow(t,nowMs());soilWet.set(k,w);soilSet.set(k,mat4(x+.5,0,z+.5,0,1),w?C_WET:C_DRY)}else{soilSet.del(k);soilWet.delete(k)}
   if(t&&t.sp&&!sprReg.has(k)){const g=makeSprinkler();g.position.set(x+.5,0,z+.5);scene.add(g);sprReg.set(k,g)}else if((!t||!t.sp)&&sprReg.has(k)){scene.remove(sprReg.get(k));sprReg.delete(k)}
   const want=t&&t.c?'crop_'+t.c.id+'_'+cropStage(t.c):null,have=cropReg.get(k);
@@ -917,7 +1051,7 @@ const PFENCE=new Set();
 function fenceFn(mask){return b=>{b.cyl(.075,.95,0,.475,0,'#d9a066');b.sph(.1,0,.98,0,'#e8b982',.8);const rail=(w,x,z,ry)=>{b.box(w,.09,.06,x,.4,z,'#e8b982',0,ry);b.box(w,.09,.06,x,.7,z,'#e8b982',0,ry)};
   if(mask&1)b.box(.06,.09,.5,0,.4,-.25,'#e8b982'),b.box(.06,.09,.5,0,.7,-.25,'#e8b982');if(mask&2)rail(.5,.25,0,0);if(mask&4)b.box(.06,.09,.5,0,.4,.25,'#e8b982'),b.box(.06,.09,.5,0,.7,.25,'#e8b982');if(mask&8)rail(.5,-.25,0,0)}}
 function fenceMask(x,z){return(isFenceAt(x,z-1)?1:0)|(isFenceAt(x+1,z)?2:0)|(isFenceAt(x,z+1)?4:0)|(isFenceAt(x-1,z)?8:0)}
-function decoDef(type,v){switch(type){
+function decoDef(type,v){{const xd=decoDefX(type,v);if(xd)return xd}switch(type){
  case'path_stone':return[`ps${v%3}`,b=>{const c=['#c9c3b5','#bdb7aa','#d2ccbe'][v%3];b.box(.97,.07,.97,0,.03,0,c);b.sph(.1,-.25,.075,.2,lighter(c,.2),.3);b.sph(.09,.28,.075,-.25,darker(c,.9),.3)},{nohull:1,cast:false}];
  case'path_wood':return['pw',b=>{for(let i=0;i<4;i++)b.box(.97,.06,.22,0,.03,-.37+i*.25,i%2?'#c98a4b':'#b87a3b')},{nohull:1,cast:false}];
  case'flowerbed':return[`fb${v%3}`,b=>{b.box(.92,.14,.92,0,.07,0,'#7a4e2d');const r=mulberry(v+7);for(let i=0;i<9;i++){const x=(r()-.5)*.7,z=(r()-.5)*.7,c=FLC[(i+v)%6];b.cyl(.015,.3,x,.28,z,'#4fae45');for(let j=0;j<5;j++){const a=j/5*6.283;b.sph(.06,x+Math.cos(a)*.07,.45,z+Math.sin(a)*.07,c,.8)}b.sph(.045,x,.46,z,'#ffd23f')}},{}];
@@ -962,7 +1096,7 @@ function buildInterior(){if(intGroup){scene.remove(intGroup);intGroup.traverse(o
   scene.add(g);STATION.set(key(r.x0+1,r.z0),{id:'wardrobe'});for(const z of[]);
   /* remove stale */ }
 /* ---- built-state refresh ---- */
-function refreshBuilt(){const B=W?W.built:{};
+function refreshBuilt(){const B=W?W.built:{};if(builtGroups.fieldLot)builtGroups.fieldLot.visible=!B.field2;if(builtGroups.fieldG)builtGroups.fieldG.visible=!!B.field2;
   if(builtGroups.bridge)builtGroups.bridge.visible=!!B.bridge;
   if(builtGroups.greenhouse)builtGroups.greenhouse.visible=!!B.greenhouse;if(builtGroups.ghLot)builtGroups.ghLot.visible=!B.greenhouse;
   if(builtGroups.mineO){builtGroups.mineO.visible=!!B.mine;builtGroups.mineC.visible=!B.mine}
@@ -972,9 +1106,9 @@ function refreshBuilt(){const B=W?W.built:{};
   const lvl=W?W.house:1;if(refreshBuilt.lvl!==lvl){refreshBuilt.lvl=lvl;rebuildFarmhouse();buildInterior();for(const k in(W?W.deco:{}))visDeco(k)}
   if(arguments[0])SFX.build()}
 function resetDynamic(){for(const[k,v] of cropReg)SETS.get(v).main.del(k);cropReg.clear();soilSet.clear();soilWet.clear();for(const[k,g] of sprReg)scene.remove(g);sprReg.clear();
-  for(const[k,v] of decoReg){const s=SETS.get(v.key);s.main.del(k);if(s.glow)s.glow.del(k)}decoReg.clear();for(const[k,s] of oreReg)s.del(k);oreReg.clear();for(const k of grassReg)tallSet.del(k);grassReg.clear();refreshBuilt.lvl=0}
-function loadWorldVisuals(){resetDynamic();if(!W)return;refreshBuilt();for(const k in W.tiles)visTile(k);for(const k in W.deco)visDeco(k);for(const k of GRASSN)visGrass(k);for(const k of ORENODES.keys())visOre(k);syncAnimals()}
-function initStatic(){scatter();fenceDefs();buildStaticProps();recolorGround();ENV.season=-1}
+  for(const[k,v] of decoReg){const s=SETS.get(v.key);s.main.del(k);if(s.glow)s.glow.del(k)}decoReg.clear();for(const[k,s] of oreReg)s.del(k);oreReg.clear();for(const k of grassReg)tallSet.del(k);grassReg.clear();refreshBuilt.lvl=0;for(const[k,v] of treeReg)SETS.get(v).main.del(k);treeReg.clear();for(const[k,v] of machReg)SETS.get(v).main.del(k);machReg.clear();for(const k of doneReg)machDoneSet.del(k);doneReg.clear();for(const k of pestReg)pestSet.del(k);pestReg.clear();for(const k of forageReg)forageSet.del(k);forageReg.clear()}
+function loadWorldVisuals(){resetDynamic();if(!W)return;refreshBuilt();for(const k in W.tiles)visTile(k);for(const k in W.deco)visDeco(k);for(const k of GRASSN)visGrass(k);for(const k of ORENODES.keys())visOre(k);for(const k in W.trees)visTree(k);for(const k in W.mach)visMach(k);for(const k in W.forage)visForage(k);syncAnimals()}
+function initStatic(){scatter();fenceDefs();buildStaticProps();buildDeepProps();buildDeepProps2();recolorGround();ENV.season=-1}
 
 /* ================= avatars ================= */
 const avatars={me:null};
@@ -1058,11 +1192,12 @@ function makeAnimal(type){const g=new THREE.Group(),inner=new THREE.Group();g.ad
   else if(type==='sheep'){body=new THREE.Group();inner.add(body);for(const[x,y,z,rx,ry,rz] of[[0,.5,0,.3,.27,.38],[.17,.55,.15,.2,.2,.2],[-.17,.55,.15,.2,.2,.2],[.15,.52,-.2,.2,.2,.2],[-.15,.52,-.2,.2,.2,.2],[0,.68,0,.22,.14,.3]])M(GS,'#fbf8f0',x,y,z,rx,ry,rz,body,.02);
     head=new THREE.Group();head.position.set(0,.55,.4);inner.add(head);M(GS,'#3b3340',0,0,.04,.12,.13,.15,head,.016);M(GS,'#fbf8f0',0,.1,0,.12,.07,.1,head);for(const s of[-1,1]){M(GS,'#3b3340',s*.13,.0,.0,.07,.04,.04,head).rotation.z=s*-.4;M(GSL,'#ffffff',s*.055,.03,.15,.025,.025,.02,head)}
     M(GS,'#fbf8f0',0,.55,-.38,.1,.1,.1,inner,.014);for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.14,.26,sz*.2,.26,.035,'#3b3340')}
-  else{body=M(GS,'#ffffff',0,.62,0,.27,.26,.45,inner,.025);for(const[x,y,z,sx,sy,sz] of[[.2,.7,.1,.09,.13,.17],[-.22,.62,-.15,.09,.15,.13],[.0,.88,-.2,.2,.05,.15]])M(GS,'#2b2735',x,y,z,sx,sy,sz,inner);
+  else if(type==='cow'){body=M(GS,'#ffffff',0,.62,0,.27,.26,.45,inner,.025);for(const[x,y,z,sx,sy,sz] of[[.2,.7,.1,.09,.13,.17],[-.22,.62,-.15,.09,.15,.13],[.0,.88,-.2,.2,.05,.15]])M(GS,'#2b2735',x,y,z,sx,sy,sz,inner);
     head=new THREE.Group();head.position.set(0,.7,.5);inner.add(head);M(GS,'#ffffff',0,0,.04,.17,.16,.19,head,.018);M(GS,'#ffb3c7',0,-.06,.2,.11,.075,.08,head);for(const s of[-1,1]){M(GSL,'#1d1b3a',s*.09,.05,.17,.025,.025,.02,head);M(GC,'#fff2c8',s*.12,.12,-.02,.03,.12,.03,head).rotation.z=-s*.4;M(GS,'#ffffff',s*.2,.07,-.02,.08,.04,.05,head,.01).rotation.z=-s*.2;M(GSL,'#2b2735',s*.07,-.06,.28,.012,.014,.012,head)}
     M(GS,'#ffb3c7',0,.4,-.22,.1,.07,.1,inner);const tl=M(GCY,'#ffffff',0,.62,-.46,.015,.35,.015,inner);tl.rotation.x=.3;M(GS,'#2b2735',0,.42,-.52,.04,.07,.04,inner);
     for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.17,.4,sz*.28,.4,.05,'#ffffff')}
-  const sc=type==='chicken'?1:type==='sheep'?1.02:1.08;g.scale.setScalar(sc);scene.add(g);return{g,inner,legs,head,body,bs:body.scale.clone(),ph:Math.random()*6,type,hb:0}}
+  else{const r=extraAnimal(type,M,leg,inner);body=r.body;head=r.head}
+  const sc=ANIM_SC[type]||1;g.scale.setScalar(sc);scene.add(g);return{g,inner,legs,head,body,bs:body.scale.clone(),ph:Math.random()*6,type,hb:0}}
 function animalSync(){if(!W)return;const ids=new Set(W.animals.map(a=>a.id));
   for(const[id,o] of animalObjs)if(!ids.has(id)){scene.remove(o.g);if(o.tag)o.tag.remove();animalObjs.delete(id);animRT.delete(id)}
   for(const a of W.animals){if(!animalObjs.has(a.id)){const o=makeAnimal(a.t);o.id=a.id;o.tag=document.createElement('div');o.tag.className='tag';o.tag.style.display='none';$('tags').appendChild(o.tag);animalObjs.set(a.id,o);
@@ -1073,14 +1208,14 @@ function simAnimals(dt){for(const a of W.animals){const rt=animRT.get(a.id);if(!
   rt.x=clamp(rt.x,PA.x0,PA.x1);rt.z=clamp(rt.z,PA.z0,PA.z1);a.x=rt.x;a.z=rt.z}}
 function updAnimalVis(dt,t){for(const[id,o] of animalObjs){const rt=animRT.get(id);if(!rt)continue;
   if(isClient()){rt.rx=lerp(rt.rx,rt.tx,Math.min(1,dt*6));rt.rz=lerp(rt.rz,rt.tz,Math.min(1,dt*6));rt.x=rt.rx;rt.z=rt.rz;rt.mv=Math.hypot(rt.tx-rt.rx,rt.tz-rt.rz)>.05?1:0}
-  o.g.position.set(rt.x,0,rt.z);o.g.rotation.y=turnTo(o.g.rotation.y,rt.yaw,dt*8);
+  o.g.position.set(rt.x,0,rt.z);o.g.rotation.y=turnTo(o.g.rotation.y,rt.yaw,dt*8);{const ab=W.animals.find(q=>q.id===id),bb=ab&&isBaby(ab,nowMs())?.58:1;if(o.bsc!==bb){o.bsc=bb;o.g.scale.setScalar((ANIM_SC[o.type]||1)*bb)}}
   const mv=rt.mv,ph=t*(o.type==='chicken'?14:8)+o.ph;o.inner.position.y=mv?Math.abs(Math.sin(ph))*.04:0;o.legs.forEach((l,i)=>l.rotation.x=mv?Math.sin(ph+(i%2||(i>>1&1)?Math.PI:0))*.55:0);
   if(o.head){o.hb-=dt;const peck=o.type==='chicken'&&!mv&&Math.sin(t*3+o.ph)>.85;o.head.rotation.x=peck?.6:(!mv&&o.type!=='chicken'&&Math.sin(t*.7+o.ph)>.6?.4:Math.sin(t*2+o.ph)*.04)}
   if(o.body&&o.type!=='sheep'){const b=Math.sin(t*2.4+o.ph);o.body.scale.set(o.bs.x*(1+b*.01),o.bs.y*(1-b*.015),o.bs.z*(1+b*.01))}}}
 /* ================= villagers ================= */
 const villObjs={},VS={};
 const SCHED=[[0,'home'],[6,'A'],[10.5,'P0'],[12.5,'B'],[16.5,'P1'],[20.5,'home']];
-function spotOf(vk,s){const v=VILL[vk],i=VK.indexOf(vk);if(s==='home')return v.home;if(s==='A')return v.A;if(s==='B')return v.B;return PLAZA_SP[(i*2+(s==='P0'?0:2))%5]}
+function spotOf(vk,s){const v=VILL[vk],i=VK.indexOf(vk);if(s==='home')return v.home;if(s==='A')return v.A;if(s==='B')return v.B;return PLAZA_SP[(i*(s==='P0'?1:5)+(s==='P0'?0:3))%PLAZA_SP.length]}
 function villPos(vk,h){let si=0;for(let i=0;i<SCHED.length;i++)if(h>=SCHED[i][0])si=i;const prev=SCHED[(si+SCHED.length-1)%SCHED.length],cur=SCHED[si];
   const a=spotOf(vk,prev[1]),b=spotOf(vk,cur[1]);const pts=[a,[a[0],26.5],[b[0],26.5],b];let tot=0;const seg=[];for(let i=0;i<3;i++){const l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
   const es=(h-cur[0])/24*DAY_MS/1000,dist=es*1.6;
@@ -1102,11 +1237,11 @@ function collides(x,z){const h=.27;return blockedTile(Math.floor(x-h),Math.floor
 function movePlayer(dt){let ix=inp.ix,iy=inp.iy;if(!G.ui&&!(G.fish&&G.fish.phase==='reel')){if(KEYS.a||KEYS.arrowleft)ix-=1;if(KEYS.d||KEYS.arrowright)ix+=1;if(KEYS.w||KEYS.arrowup)iy-=1;if(KEYS.s||KEYS.arrowdown)iy+=1}else{ix=iy=0}
   const m=Math.hypot(ix,iy);if(m>1){ix/=m;iy/=m}
   const c=Math.cos(camYaw),s=Math.sin(camYaw);const wx=ix*c+iy*s,wz=-ix*s+iy*c;
-  const sp=4.3*(buffOn('speed')?1.3:1);const busy=ME.av&&ME.av.swing||G.lock>.25&&ME.av&&ME.av.swing;
+  const sp=4.3*(buffOn('speed')?1.3:1)*(G.ride?1.7:1);const busy=ME.av&&ME.av.swing||G.lock>.25&&ME.av&&ME.av.swing;
   const tvx=busy?0:wx*sp,tvz=busy?0:wz*sp;ME.vx=lerp(ME.vx,tvx,Math.min(1,dt*14));ME.vz=lerp(ME.vz,tvz,Math.min(1,dt*14));
   let nx=ME.x+ME.vx*dt,nz=ME.z+ME.vz*dt;if(collides(nx,ME.z))nx=ME.x;if(collides(nx,nz))nz=ME.z;
   for(const k of VK){const o=villObjs[k];if(o&&!o.hidden){const dx=nx-o.x,dz=nz-o.z,d=Math.hypot(dx,dz);if(d<.6&&d>.001){nx=o.x+dx/d*.6;nz=o.z+dz/d*.6}}}
-  for(const[id,rt] of animRT){const dx=nx-rt.x,dz=nz-rt.z,d=Math.hypot(dx,dz);if(d<.5&&d>.001){nx=rt.x+dx/d*.5;nz=rt.z+dz/d*.5}}
+  for(const[id,rt] of animRT){if(id===G.ride)continue;const dx=nx-rt.x,dz=nz-rt.z,d=Math.hypot(dx,dz);if(d<.5&&d>.001){nx=rt.x+dx/d*.5;nz=rt.z+dz/d*.5}}
   if(!collides(nx,nz)){ME.x=nx;ME.z=nz}
   const spd=Math.hypot(ME.vx,ME.vz);ME.moving=spd>.4;
   if(m>.15&&!busy){const ln=Math.hypot(wx,wz)||1;ME.fx=wx/ln;ME.fz=wz/ln}
@@ -1119,18 +1254,23 @@ function targetTile(){if(forcedTile)return forcedTile;const d=faceDir();return[M
 /* ================= context & actions ================= */
 const iconCache={};
 function iconHTML(id,sz){const it=ITEMS[id];if(!it)return'';if(iconCache[id])return`<img src="${iconCache[id]}" alt="">`;
-  if(it.cat==='fish')return`<span style="filter:hue-rotate(${it.hue||0}deg) saturate(1.3);display:inline-block">${it.e}</span>`;return`<span>${it.e}</span>`}
+  if(it.cat==='fish')return`<span style="filter:hue-rotate(${it.hue||0}deg) saturate(1.3);display:inline-block">${it.e}</span>`;return it.q?`<span class="qw">${it.e}<i class="qs q${it.q}">${QSTAR[it.q]}</i></span>`:`<span>${it.e}</span>`}
 function nearestVill(maxd=1.9){const fx=ME.x+ME.fx*.6,fz=ME.z+ME.fz*.6;let best=null,bd=maxd;for(const k of VK){const o=villObjs[k];if(!o||o.hidden)continue;const d=Math.hypot(o.x-fx,o.z-fz);if(d<bd){bd=d;best=k}}return best}
 function nearestAnimal(maxd=1.35){const fx=ME.x+ME.fx*.7,fz=ME.z+ME.fz*.7;let best=null,bd=maxd;for(const a of W.animals){const rt=animRT.get(a.id);if(!rt)continue;const d=Math.hypot(rt.x-fx,rt.z-fz);if(d<bd){bd=d;best=a}}return best}
 function nearestPlayer(maxd=2){let best=null,bd=maxd;for(const p of NET.players.values()){if(!p.av)continue;const d=Math.hypot(p.x-ME.x,p.z-ME.z);if(d<bd){bd=d;best=p}}return best}
-const STLABEL={house:['ENTER','🚪'],animals:['ANIMALS','🐄'],store:['SHOP','🛒'],market:['SELL','🧺'],board:['BOARD','📋'],cook:['COOK','🍳'],mine:['MINE','⛏️'],fountain:['WISH','⛲'],wardrobe:['STYLE','👕'],home:['KNOCK','🏠']};
+const STLABEL={house:['ENTER','🚪'],animals:['ANIMALS','🐄'],store:['SHOP','🛒'],market:['SELL','🧺'],board:['BOARD','📋'],cook:['COOK','🍳'],mine:['MINE','⛏️'],fountain:['WISH','⛲'],chest:['CHEST','📦'],fest:['PARTY','🎉'],wardrobe:['STYLE','👕'],home:['KNOCK','🏠']};
 function getCtx(){if(!W||G.mode!=='play')return null;const sel=selItem(),[tx,tz]=targetTile(),k=key(tx,tz),tile=W.tiles[k],now=nowMs();const C=(label,icon,kind,extra)=>Object.assign({label,icon,kind,tx,tz,valid:true},extra);const nope={label:'—',icon:'✋',kind:'none',tx,tz,valid:false};
   if(G.fish)return G.fish.phase==='wait'?C('REEL IN','🎣','reelin'):G.fish.phase==='bite'?C('HOOK!','❗','hook'):C('HOLD','🎣','hold');
+  if(G.ride)return C('HOP OFF','🐴','ride',{});
   const nv=nearestVill();if(nv)return C('TALK','💬','talk',{v:nv});
   const np=nearestPlayer(1.8);if(np)return C('GIFT','🎁','giftp',{p:np});
-  const an=nearestAnimal();if(an){const def=ANIMALS[an.t],ready=an.fed&&!an.col&&now>=an.fed+def.cyc;if(ready)return C('COLLECT',ITEMS[def.prod].e,'acollect',{an});
-    if(sel==='hay'&&!(an.fed&&!an.col))return C('FEED','🌾','afeed',{an});return C('PET','💕','apet',{an})}
+  const an=nearestAnimal();if(an){const def=ANIMALS[an.t];if(animalReady(an,now))return C('COLLECT',ITEMS[def.prod].e,'acollect',{an});
+    if(sel==='hay'&&!animalFed(an,now))return C('FEED','🌾','afeed',{an});if(def.ride&&!isBaby(an,now))return C('RIDE','🐴','ride',{an});return C('PET','💕','apet',{an})}
   const st=STATION.get(k);if(st&&st.id!=='home'||st&&st.id==='home'){const l=STLABEL[st.id];if(st.id==='mine'&&W.built.mine)return C('MINE','⛏️','station',{st:st.id});if(l)return C(l[0],l[1],'station',{st:st.id,b:st.b})}
+  if(tile&&tile.pe&&sel!=='mallet')return C('SHOO','🐦','shoo');
+  if(W.mach[k]&&sel!=='mallet'){const ms=machState(W.mach[k],now);return C(ms.ready?'COLLECT':'USE',MACH[W.mach[k].m].e,'mach',{ready:ms.ready})}
+  if(W.trees[k]&&sel!=='mallet'){const n=treeFruits(W.trees[k],now);return n>0?C('PICK',TREEF[W.trees[k].s].e,'shake'):C('TREE','🌳','tree',{n})}
+  if(W.forage[k]&&sel!=='mallet')return C('GATHER','🧺','gather');
   if(tile&&tile.c&&cropStage(tile.c)>=4&&sel!=='mallet')return C('HARVEST',CROPS[tile.c.id].e,'harvest');
   if(!sel)return nope;const it=ITEMS[sel];
   switch(sel){
@@ -1139,9 +1279,12 @@ function getCtx(){if(!W||G.mode!=='play')return null;const sel=selItem(),[tx,tz]
   case'scythe':{if(GRASSN.has(k)&&!((W.grass[k]||0)>now))return C('CUT','🌾','cut');const d=faceDir(),px=-d[1],pz=d[0];for(const o of[0,-1,1]){const t2=W.tiles[key(tx+px*o,tz+pz*o)];if(t2&&t2.c&&cropStage(t2.c)>=4)return C('HARVEST','🌾','scythe')}return nope}
   case'rod':{const ty=TYPE[tz*GW+tx];if(inG(tx,tz)&&ty===3&&!(W.built.bridge&&BRIDGE.has(I_(tx,tz)))&&ZONE[I_(tx,tz)])return C('CAST','🎣','cast');return nope}
   case'pickaxe':return ORENODES.has(k)&&W.built.mine&&!((W.ore[k]||0)>now)?C('MINE','⛏️','mine'):nope;
-  case'mallet':{const d=W.deco[k];if(d)return C('REMOVE','🔨','undeco');if(tile&&tile.sp)return C('REMOVE','🔨','unspr');return nope}
-  case'sprinkler':return decoOk(tx,tz,'sprinkler')?C('PLACE','💦','spr'):nope;
+  case'mallet':{if(W.mach[k])return C('REMOVE','🔨','mpick');if(W.trees[k])return C('REMOVE','🔨','tpick');const d=W.deco[k];if(d)return C('REMOVE','🔨','undeco');if(tile&&tile.sp)return C('REMOVE','🔨','unspr');return nope}
+  case'sprinkler':case'sprinkler2':return decoOk(tx,tz,'sprinkler')?C('PLACE','💦','spr',{big:sel==='sprinkler2'}):nope;
   default:
+    if(it.fert)return tile&&tile.t&&!tile.c&&!tile.fl?C('FERTILIZE',it.e,'fert',{f:it.fert}):nope;
+    if(it.sapling)return treeOk(tx,tz)?C('PLANT','🌱','tplant',{tree:it.sapling}):nope;
+    if(it.mach)return machOk(tx,tz)?C('PLACE',it.e,'mplace',{m:it.mach}):nope;
     if(it.seed){return tile&&tile.t&&!tile.c?C('PLANT','🌱','plant'):nope}
     if(it.meal)return C('EAT',it.e,'eat');
     if(it.deco)return decoOk(tx,tz,sel)?C('PLACE',it.e,'place'):nope;
@@ -1157,20 +1300,31 @@ async function doAction(){if(G.mode!=='play'||G.ui||G.lock>0)return;const c=getC
   case'talk':G.talk=c.v;openVillager(c.v);return;
   case'giftp':openGiftTo(c.p);return;
   case'station':return stationAct(c.st,c.b);
-  case'till':return tool('till','chop',async()=>{SFX.till();const r=await act('till',{x:c.tx,z:c.tz});applyResult(r);if(r.ok){stat('till')}});
-  case'water':return tool('water','pour',async()=>{SFX.water();pourFx();const r=await act('water',{x:c.tx,z:c.tz});applyResult(r);if(r.ok)stat('water')});
+  case'till':return tool('till','chop',async()=>{SFX.till();const r=await act('till',{x:c.tx,z:c.tz});applyResult(r);if(r.ok){stat('till')}const tl=SAVE.tl.hoe|0,d=faceDir();for(let i=1;i<=tl;i++){const x2=c.tx+d[0]*i,z2=c.tz+d[1]*i;if(tillable(x2,z2)){const r2=await act('till',{x:x2,z:z2});applyResult(r2);if(r2.ok)stat('till')}}});
+  case'water':return tool('water','pour',async()=>{SFX.water();pourFx();const r=await act('water',{x:c.tx,z:c.tz});applyResult(r);if(r.ok)stat('water');const tl=SAVE.tl.can|0,d=faceDir();for(let i=1;i<=tl;i++){const x2=c.tx+d[0]*i,z2=c.tz+d[1]*i,t2=W.tiles[key(x2,z2)];if(t2&&t2.t){const r2=await act('water',{x:x2,z:z2});applyResult(r2);if(r2.ok)stat('water')}}});
   case'plant':{const sid=sel,cid=ITEMS[sid].seed;if(!invTake(sid)){SFX.no();return}return tool('plant','poke',async()=>{SFX.plant();const r=await act('plant',{x:c.tx,z:c.tz,crop:cid});if(!r.ok){invAdd(sid,1);toast(r.msg||'Can’t plant here')}else{applyResult(r);stat('plant')}})}
-  case'harvest':return tool('harvest','poke',async()=>{const r=await act('harvest',{x:c.tx,z:c.tz,luck:buffOn('yield')});harvestDone(r,c.tx,c.tz)});
-  case'scythe':{const d=faceDir(),px=-d[1],pz=d[0],tiles=[];for(const o of[-1,0,1]){const x=c.tx+px*o,z=c.tz+pz*o,t2=W.tiles[key(x,z)];if(t2&&t2.c&&cropStage(t2.c)>=4)tiles.push([x,z])}return tool('scythe','sweep',async()=>{SFX.swing();const r=await act('harvestMany',{tiles,luck:buffOn('yield')});harvestDone(r,c.tx,c.tz)})}
+  case'harvest':return tool('harvest','poke',async()=>{const r=await act('harvest',{x:c.tx,z:c.tz,luck:buffOn('yield'),sk:skLv('farm'),ql:(perkOn('farm5a')?.1:0)+(SAVE.role==='farmer'?.05:0)+(buffOn('luck')?.1:0),pb:perkOn('farm5b')});harvestDone(r,c.tx,c.tz)});
+  case'scythe':{const d=faceDir(),px=-d[1],pz=d[0],tiles=[];for(const o of[-1,0,1]){const x=c.tx+px*o,z=c.tz+pz*o,t2=W.tiles[key(x,z)];if(t2&&t2.c&&cropStage(t2.c)>=4)tiles.push([x,z])}return tool('scythe','sweep',async()=>{SFX.swing();const r=await act('harvestMany',{tiles,luck:buffOn('yield'),sk:skLv('farm'),ql:(perkOn('farm5a')?.1:0)+(SAVE.role==='farmer'?.05:0)+(buffOn('luck')?.1:0),pb:perkOn('farm5b')});harvestDone(r,c.tx,c.tz)})}
   case'cut':return tool('cut','sweep',async()=>{const r=await act('cut',{x:c.tx,z:c.tz});applyResult(r);if(r.ok){SFX.harvest();giveFx(r,c.tx,c.tz);stat('cut')}});
-  case'mine':return tool('mine','chop',async()=>{SFX.mine();burstAt(c.tx+.5,.5,c.tz+.5,'#c9ceda',10,3,.5);const r=await act('mine',{x:c.tx,z:c.tz});applyResult(r);if(r.ok){giveFx(r,c.tx,c.tz);stat('mine');SFX.harvest()}});
+  case'mine':return tool('mine','chop',async()=>{SFX.mine();burstAt(c.tx+.5,.5,c.tz+.5,'#c9ceda',10,3,.5);const r=await act('mine',{x:c.tx,z:c.tz,t:toolTier('pickaxe'),b:perkOn('mine5a')||buffOn('mine')||SAVE.role==='miner'});applyResult(r);if(r.ok){giveFx(r,c.tx,c.tz);stat('mine');SFX.harvest()}});
   case'undeco':return tool('undeco','chop',async()=>{const r=await act('undeco',{x:c.tx,z:c.tz});applyResult(r);if(r.ok)SFX.build()});
   case'unspr':return tool('unspr','chop',async()=>{const r=await act('spr',{x:c.tx,z:c.tz,remove:1});applyResult(r);if(r.ok)SFX.build()});
-  case'spr':{if(!invTake('sprinkler')){SFX.no();return}return tool('spr','poke',async()=>{const r=await act('spr',{x:c.tx,z:c.tz});if(!r.ok){invAdd('sprinkler',1);toast(r.msg||'Can’t place')}else{SFX.build();stat('build')}})}
+  case'spr':{if(!invTake(sel)){SFX.no();return}return tool('spr','poke',async()=>{const r=await act('spr',{x:c.tx,z:c.tz,big:c.big});if(!r.ok){invAdd(sel,1);toast(r.msg||'Can’t place')}else{SFX.build();stat('build')}})}
   case'place':{if(!invTake(sel)){SFX.no();return}const item=sel;return tool('place','poke',async()=>{const r=await act('deco',{x:c.tx,z:c.tz,item});if(!r.ok){invAdd(item,1);toast(r.msg||'Can’t place here')}else{SFX.build();applyResult(r);stat('build')}})}
   case'eat':{const it=ITEMS[sel];if(!invTake(sel))return;swingFor(av,'eat',c.tx,c.tz,()=>{SFX.eat();const m=MEALS[it.meal];applyBuff(m.buff,6);burstAt(ME.x,1.1,ME.z,'#ffd23f',14,3,.8);toast(`${it.e} ${m.desc}! (6 min)`);stat('eat');addXp(3)});return}
   case'afeed':case'apet':case'acollect':{const an=c.an,a=c.kind==='afeed'?'feed':c.kind==='apet'?'pet':'collect';if(a==='feed'&&!invTake('hay')){SFX.no();return}
-    swingFor(av,'poke',Math.floor(animRT.get(an.id).x),Math.floor(animRT.get(an.id).z),async()=>{const r=await act('animal',{id:an.id,act:a});if(!r.ok){if(a==='feed')invAdd('hay',1);toast(r.msg||'Not now')}else{applyResult(r);stat('animalact');const rt=animRT.get(an.id);if(a==='pet'||a==='feed'){SFX.pet();burstAt(rt.x,1.1,rt.z,'#ff6fb5',8,2,.9,.09,-2,2);popAt(rt.x,1.3,rt.z,'❤️')}else{SFX.harvest();popAt(rt.x,1.1,rt.z,`+${r.give[0][1]} ${ITEMS[r.give[0][0]].e}`)}}});return}
+    swingFor(av,'poke',Math.floor(animRT.get(an.id).x),Math.floor(animRT.get(an.id).z),async()=>{const r=await act('animal',{id:an.id,act:a,sk:skLv('farm')+(SAVE.role==='rancher'?2:0)});if(!r.ok){if(a==='feed')invAdd('hay',1);toast(r.msg||'Not now')}else{applyResult(r);stat('animalact');const rt=animRT.get(an.id);if(a==='pet'||a==='feed'){SFX.pet();burstAt(rt.x,1.1,rt.z,'#ff6fb5',8,2,.9,.09,-2,2);popAt(rt.x,1.3,rt.z,'❤️')}else{SFX.harvest();popAt(rt.x,1.1,rt.z,`+${r.give[0][1]} ${ITEMS[r.give[0][0]].e}`)}}});return}
+  case'gather':return tool('gather','sweep',async()=>{const r=await act('gather',{x:c.tx,z:c.tz,p:perkOn('forage5a')||buffOn('forage'),b:perkOn('forage5b')});applyResult(r);if(r.ok){SFX.harvest();giveFx(r,c.tx,c.tz);stat('gather');burstAt(c.tx+.5,.3,c.tz+.5,'#ffd23f',6,2,.5)}});
+  case'ride':{if(G.ride)stopRide();else startRide(c.an);return}
+  case'shoo':return tool('shoo','sweep',async()=>{const r=await act('shoo',{x:c.tx,z:c.tz});applyResult(r);if(r.ok){SFX.harvest();burstAt(c.tx+.5,.5,c.tz+.5,'#2a2a3a',8,3,.5);popAt(c.tx+.5,1,c.tz+.5,'Shoo!');stat('shoo')}});
+  case'mach':{const mm=W.mach[key(c.tx,c.tz)];if(c.ready&&mm&&mm.m!=='pond'){return tool('mcol','poke',async()=>{const r=await act('mcollect',{x:c.tx,z:c.tz});applyResult(r);if(r.ok){SFX.harvest();giveFx(r,c.tx,c.tz);stat('artisan',r.n||1)}})}openMachine(key(c.tx,c.tz));return}
+  case'tree':{const tr=W.trees[key(c.tx,c.tz)],d=TREEF[tr.s];toast(c.n<0?`${d.e} ${d.n} sapling · grown in ${fmtMin(tr.p+TREE_GROW-now)}`:`${d.e} ${d.n} tree · fruits in ${d.s.map(q=>SEASONS[q]).join('/')}`);return}
+  case'shake':return tool('shake','sweep',async()=>{const r=await act('shake',{x:c.tx,z:c.tz,sk:skLv('farm')});applyResult(r);if(r.ok){SFX.harvest();giveFx(r,c.tx,c.tz);stat('harvest',r.n||1);burstAt(c.tx+.5,1.4,c.tz+.5,'#ffd23f',10,3,.7)}});
+  case'tpick':return tool('tpick','chop',async()=>{const r=await act('tpick',{x:c.tx,z:c.tz});applyResult(r);if(r.ok)SFX.build()});
+  case'mpick':return tool('mpick','chop',async()=>{const r=await act('mpick',{x:c.tx,z:c.tz});applyResult(r);if(r.ok)SFX.build();else if(r.msg)toast(r.msg)});
+  case'fert':{if(!invTake(sel)){SFX.no();return}const sid=sel,f=c.f;return tool('fert','poke',async()=>{const r=await act('fert',{x:c.tx,z:c.tz,f});if(!r.ok){invAdd(sid,1);toast(r.msg||'Can’t fertilize here')}else{applyResult(r);SFX.plant();burstAt(c.tx+.5,.2,c.tz+.5,'#a6f06a',8,2,.5)}})}
+  case'tplant':{if(!invTake(sel)){SFX.no();return}const sid=sel,tr=c.tree;return tool('tplant','poke',async()=>{const r=await act('tplant',{x:c.tx,z:c.tz,tree:tr});if(!r.ok){invAdd(sid,1);toast(r.msg||'Can’t plant here')}else{applyResult(r);SFX.plant();stat('plant')}})}
+  case'mplace':{if(!invTake(sel)){SFX.no();return}const sid=sel,m=c.m;return tool('mplace','poke',async()=>{const r=await act('mplace',{x:c.tx,z:c.tz,m});if(!r.ok){invAdd(sid,1);toast(r.msg||'Can’t place here')}else{applyResult(r);SFX.build();stat('build')}})}
   case'cast':return tool('cast','cast',()=>startFishing(c.tx,c.tz));
   case'reelin':return cancelFishing('You reeled in too early.');
   case'hook':return hookFish();
@@ -1182,7 +1336,7 @@ const bobber=new THREE.Group();{const t=new THREE.Mesh(GS,toon('#ff4a4a'));t.sca
 const lineGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const lineObj=new THREE.Line(lineGeo,new THREE.LineBasicMaterial({color:0xffffff}));lineObj.frustumCulled=false;lineObj.visible=false;scene.add(lineObj);
 function pickFish(zone){const t=nowMs(),h=hourOf(t),night=h<6||h>=20,se=seasonAt(t);const cand=Object.values(FISHD).filter(f=>f.zone===zone&&(f.time===0||(f.time===2)===night)&&(!f.se||f.se.includes(se)));
   const lk=buffOn('fish')?.75:1;let tot=0;const ws=cand.map(f=>{const w=Math.pow(f.w,lk);tot+=w;return w});let r=Math.random()*tot;for(let i=0;i<cand.length;i++){r-=ws[i];if(r<=0)return cand[i]}return cand[0]}
-function startFishing(tx,tz){const zone=ZONE[I_(tx,tz)];G.fish={phase:'wait',t:0,wait:1.8+Math.random()*3.8-Math.min(1.2,SAVE.lvl*.05),tx,tz,zone,fish:null,bx:tx+.5,bz:tz+.5};ME.av.holdRx=-.62;bobber.visible=true;lineObj.visible=true;bobber.position.set(G.fish.bx,-.1,G.fish.bz);burstAt(G.fish.bx,-.05,G.fish.bz,'#ffffff',8,1.6,.5,.05);SFX.splash();toast('Wait for a bite…',1800)}
+function startFishing(tx,tz){const zone=ZONE[I_(tx,tz)];G.fish={phase:'wait',t:0,wait:Math.max(.7,1.8+Math.random()*3.8-Math.min(1.2,SAVE.lvl*.05)-toolTier('rod')*.4-(perkOn('fish5a')?.6:0)),tx,tz,zone,fish:null,bx:tx+.5,bz:tz+.5};ME.av.holdRx=-.62;bobber.visible=true;lineObj.visible=true;bobber.position.set(G.fish.bx,-.1,G.fish.bz);burstAt(G.fish.bx,-.05,G.fish.bz,'#ffffff',8,1.6,.5,.05);SFX.splash();toast('Wait for a bite…',1800)}
 function cancelFishing(msg){if(msg)toast(msg);if(ME.av)ME.av.holdRx=null;bobber.visible=false;lineObj.visible=false;G.fish=null;$('fishUI').classList.remove('on');$('fmsg').classList.remove('on');updAct()}
 function hookFish(){const f=G.fish;if(!f||f.phase!=='bite')return;f.phase='reel';f.fish=pickFish(f.zone);const d=f.fish.diff;f.zp=.2;f.zv=0;f.fp=.5;f.ft=.5;f.fv=0;f.prog=.3;f.tm=0;f.chg=0;f.zs=.27+(buffOn('fish')?.1:0)+Math.min(.08,SAVE.lvl*.003);$('fishUI').classList.add('on');$('ffish').textContent=ITEMS[f.fish.id].e;$('ffish').style.filter=`hue-rotate(${f.fish.hue}deg)`;$('fzone').style.height=(f.zs*100)+'%';$('fmsg').classList.remove('on');SFX.splash();ME.av.holdRx=-.9}
 function fishUpdate(dt,t){const f=G.fish;if(!f)return;
@@ -1198,7 +1352,7 @@ function fishUpdate(dt,t){const f=G.fish;if(!f)return;
     if(f.prog>=1)finishFish(true);else if(f.prog<=0||f.tm>30)finishFish(false)}
   lineGeo.attributes.position.setXYZ(0,tip.x,tip.y,tip.z);lineGeo.attributes.position.setXYZ(1,bobber.position.x,bobber.position.y,bobber.position.z);lineGeo.attributes.position.needsUpdate=true}
 function finishFish(win){const f=G.fish,fd=f.fish;$('fishUI').classList.remove('on');
-  if(win){invAdd(fd.id,1);stat('fish');addXp(Math.round(6+fd.price/12));SFX.catchf();popAt(ME.x,1.6,ME.z,`${ITEMS[fd.id].e} ${fd.n}!`,'#fff');burstAt(f.bx,.2,f.bz,'#6fd3ff',16,3.5,.7);toast(`Caught a ${fd.n}!  (${fd.price} 💰)`,2600);
+  if(win){invAdd(fd.id,1);stat('fish');skillXp('fish',Math.round(4+fd.price/15));addXp(Math.round(6+fd.price/12));SFX.catchf();popAt(ME.x,1.6,ME.z,`${ITEMS[fd.id].e} ${fd.n}!`,'#fff');burstAt(f.bx,.2,f.bz,'#6fd3ff',16,3.5,.7);toast(`Caught a ${fd.n}!  (${fd.price} 💰)`,2600);
     if(fd.price>=300)setTimeout(()=>toast('✨ Wow, a rare catch!'),1500)}
   else{SFX.no();toast('The fish got away…')}
   ME.av.holdRx=null;bobber.visible=false;lineObj.visible=false;G.fish=null;$('fmsg').classList.remove('on')}
@@ -1215,7 +1369,7 @@ const portCache={};
 function blobPortrait(col,hat,key){key=key||col+hat;if(portCache[key])return portCache[key];try{const av=makeBlob(col,hat);av.yawNow=.35;animAvatar(av,0,0,false);iScene.add(av.g);av.g.rotation.y=.0;iCam.position.set(0,.75,3.3);iCam.lookAt(0,.52,0);iCam.updateProjectionMatrix();const u=grabRT();iScene.remove(av.g);return portCache[key]=u}catch(e){console.warn(e);return''}}
 function makeIcons(){for(const id of['hoe','can','scythe','rod','pickaxe','mallet','hay','sprinkler']){const u=toolIcon(id);if(u)iconCache[id]=u}drawHot()}
 /* ================= HUD ================= */
-const wxE={clear:'☀️',cloud:'⛅',rain:'🌧️',snow:'🌨️'};
+const wxE={clear:'☀️',cloud:'⛅',rain:'🌧️',snow:'🌨️',storm:'⛈️',heat:'🥵',frost:'🥶'};
 function pad2(n){return(n<10?'0':'')+n}
 function updHud(){if(!SAVE||!W)return;const t=nowMs(),h=hourOf(t),se=seasonAt(t),dn=Math.floor((t-W.epoch)/864e5)%3+1,hh=Math.floor(h),mm=Math.floor((h-hh)*60);
   $('vCoin').textContent=SAVE.coins;$('vLvl').textContent=SAVE.lvl;$('xpFill').style.width=(SAVE.lvl>=30?100:SAVE.xp/xpNeed(SAVE.lvl)*100)+'%';
@@ -1245,7 +1399,7 @@ function cell(id,extra=''){const it=ITEMS[id];return`<div class="cell ${extra}" 
 function lrow(ico,title,sub,right,cls=''){return`<div class="lr ${cls}"><div class="ico">${ico}</div><div class="tx">${title}<small>${sub||''}</small></div>${right||''}</div>`}
 const btnS=(a,txt,data='',cls='')=>`<button class="btn sm ${cls}" data-a="${a}" ${data}>${txt}</button>`;
 /* ---- inventory ---- */
-const INVT=[['all','All'],['tool','Tools'],['seed','Seeds'],['crop','Crops'],['animal','Goods'],['fish','Fish'],['ore','Ore'],['meal','Meals'],['deco','Decor']];
+const INVT=[['all','All'],['tool','Tools'],['seed','Seeds'],['crop','Crops'],['animal','Goods'],['artisan','Artisan'],['fish','Fish'],['ore','Ore'],['meal','Meals'],['misc','Items'],['deco','Decor']];
 function openInventory(){let tab='all',sel=null;
   openP(()=>{const ids=Object.keys(SAVE.inv).filter(id=>SAVE.inv[id]>0&&ITEMS[id]);const catOk=id=>{const c=ITEMS[id].cat;return tab==='all'||c===tab||(tab==='animal'&&c==='feed')||(tab==='deco'&&c==='furn')};
     const list=ids.filter(catOk).sort((a,b)=>(ITEMS[a].tool?0:1)-(ITEMS[b].tool?0:1)||ITEMS[a].cat.localeCompare(ITEMS[b].cat)||ITEMS[a].n.localeCompare(ITEMS[b].n));
@@ -1262,17 +1416,18 @@ function openGiftTo(p){let sel=null;openP(()=>{const ids=Object.keys(SAVE.inv).f
   html:(sel?`<div class="row2" style="margin:0 0 8px">${btnS('g1','Send 1','','pink')}${invN(sel)>1?btnS('g5','Send all '+invN(sel),'','pink'):''}</div>`:'')+`<div class="grid">${ids.map(id=>cell(id,id===sel?'sel':'')).join('')||'<div class="note">Your backpack is empty.</div>'}</div>`}},
   {item:d=>{sel=d.id;rePaint()},g1:()=>{giveToPlayer(p,sel,1);if(!invN(sel))sel=null;rePaint()},g5:()=>{giveToPlayer(p,sel,invN(sel));sel=null;rePaint()}})}
 /* ---- shop ---- */
-function openShop(tab='seed'){const T=[['seed','Seeds'],['tool','Tools'],['animal','Animals'],['feed','Feed'],['deco','Decor'],['furn','Indoor']];
+function openShop(tab='seed'){const T=[['seed','Seeds'],['orch','Orchard'],['farm','Supplies'],['mach','Machines'],['animal','Animals'],['tool','Tools'],['feed','Feed'],['deco','Decor'],['furn','Indoor']];
   openP(()=>{const se=seasonAt(nowMs());let rows='';const buy=(id,qty)=>btnS('buy',qty>1?'×'+qty:'Buy',`data-id="${id}" data-n="${qty}" data-q="1"`,'green');
     const cost=id=>ITEMS[id].buy;
-    if(tab==='seed')rows=Object.keys(CROPS).sort((a,b)=>CROPS[a].lvl-CROPS[b].lvl||CROPS[a].seed-CROPS[b].seed).map(k=>{const c=CROPS[k],id='seed_'+k,lk=c.lvl>SAVE.lvl,inS=c.s.includes(se);
+    if(tab==='seed')rows=`<button class="btn sm ${SHOP_SEASON?'green':'ghost'}" data-a="sf" style="margin:0 0 8px;width:100%">${SHOP_SEASON?'Showing crops that grow now — tap for all':'Showing all crops — tap for in-season only'}</button>`+Object.keys(CROPS).filter(k=>!SHOP_SEASON||CROPS[k].s.includes(se)).sort((a,b)=>CROPS[a].lvl-CROPS[b].lvl||CROPS[a].seed-CROPS[b].seed).map(k=>{const c=CROPS[k],id='seed_'+k,lk=c.lvl>SAVE.lvl,inS=c.s.includes(se);
       return lrow(c.e,`${c.n} Seeds <span class="pill ${inS?'g':'r'}">${c.s.map(s=>SEA_E[s]).join('')}</span>`,`${lk?'Unlocks at level '+c.lvl+' · ':''}Grows in ~${c.min} min · sells ${c.sell} 💰${c.rg?' · regrows':''} · you have ${invN(id)}`,lk?'<span class="pill">🔒</span>':`<div style="display:flex;gap:6px"><button class="btn sm green" data-a="buy" data-id="${id}" data-n="1" data-q="1">${cost(id)} 💰</button><button class="btn sm" data-a="buy" data-id="${id}" data-n="5" data-q="1">×5</button></div>`)}).join('');
-    else if(tab==='tool')rows=['scythe','pickaxe','sprinkler'].map(id=>{const it=ITEMS[id],own=it.tool&&invN(id)>0,lk=it.lvl>SAVE.lvl;return lrow(iconHTML(id),it.n,(it.desc||(id==='scythe'?'Harvests 3 crops in a row & cuts tall grass for hay':'Mine ore in the mine'))+(lk?` · unlocks at level ${it.lvl}`:''),own?'<span class="pill g">Owned</span>':lk?'<span class="pill">🔒</span>':`<button class="btn sm green" data-a="buy" data-id="${id}" data-n="1" data-q="1">${it.buy} 💰</button>`)}).join('');
-    else if(tab==='animal'){rows='<div class="note">Feed animals hay every day, pet them for hearts, and collect their goods! Visit the Barn or Coop to check on them.</div>'+Object.keys(ANIMALS).map(k=>{const a=ANIMALS[k],have=W.animals.filter(x=>x.t===k).length,lk=a.lvl>SAVE.lvl;return lrow(a.e,a.n,`${lk?'Unlocks at level '+a.lvl+' · ':''}Makes ${ITEMS[a.prod].n} (${Math.round(a.cyc/60000)} min) · ${have}/${a.cap}`,lk?'<span class="pill">🔒</span>':have>=a.cap?'<span class="pill">Full</span>':`<button class="btn sm green" data-a="buya" data-t="${k}" data-q="1">${a.cost} 💰</button>`)}).join('')}
+    else if(tab==='orch'||tab==='mach'||tab==='farm')rows=shopList(tab==='orch'?Object.keys(TREEF).map(k=>'sap_'+k):tab==='mach'?Object.keys(MACH).map(k=>'m_'+k):['fert_b','fert_s','fert_q','sprinkler','sprinkler2','wood','bouquet']);
+    else if(tab==='tool')rows=['scythe','pickaxe','sword','sprinkler'].map(id=>{const it=ITEMS[id],own=it.tool&&invN(id)>0,lk=it.lvl>SAVE.lvl;return lrow(iconHTML(id),it.n,(it.desc||(id==='scythe'?'Harvests 3 crops in a row & cuts tall grass for hay':'Mine ore in the mine'))+(lk?` · unlocks at level ${it.lvl}`:''),own?'<span class="pill g">Owned</span>':lk?'<span class="pill">🔒</span>':`<button class="btn sm green" data-a="buy" data-id="${id}" data-n="1" data-q="1">${it.buy} 💰</button>`)}).join('')+'<div class="note" style="text-align:left"><b>Tool upgrades</b></div>'+upgradeRows();
+    else if(tab==='animal'){rows='<div class="note">Feed animals hay every day, pet them for hearts, and collect their goods! Visit the Barn or Coop to check on them.</div>'+Object.keys(ANIMALS).map(k=>{const a=ANIMALS[k],have=W.animals.filter(x=>x.t===k).length,cp=capOf(k),lk=a.lvl>SAVE.lvl,nb=a.req&&!W.built[a.req];return lrow(a.e,a.n,`${lk?'Unlocks at level '+a.lvl+' · ':''}${nb?'Needs the '+PROJ[a.req].n+' · ':''}${a.prod?'Makes '+ITEMS[a.prod].n+' (every '+Math.round(a.cyc/60000)+' min)':a.ride?'Rideable — much faster travel!':'Loyal pet — digs up treasures'} · ${have}/${cp}`,lk||nb?'<span class="pill">🔒</span>':have>=cp?'<span class="pill">Full</span>':`<button class="btn sm green" data-a="buya" data-t="${k}" data-q="1">${a.cost} 💰</button>`)}).join('')}
     else if(tab==='feed')rows=lrow(ITEMS.hay.e,'Hay','Feeds one animal. You can also cut tall grass with a scythe! You have '+invN('hay'),`<div style="display:flex;gap:6px"><button class="btn sm green" data-a="buy" data-id="hay" data-n="1" data-q="1">8 💰</button><button class="btn sm" data-a="buy" data-id="hay" data-n="10" data-q="1">×10</button></div>`);
     else rows=Object.keys(ITEMS).filter(id=>(tab==='deco'?ITEMS[id].deco&&!ITEMS[id].furn:ITEMS[id].furn)&&ITEMS[id].buy).map(id=>{const it=ITEMS[id],lk=it.lvl>SAVE.lvl;return lrow(it.e,it.n,(lk?`Unlocks at level ${it.lvl} · `:'')+`you have ${invN(id)}`,lk?'<span class="pill">🔒</span>':`<button class="btn sm green" data-a="buy" data-id="${id}" data-n="1" data-q="1">${it.buy} 💰</button>`)}).join('')+(tab==='furn'?'<div class="note">Furniture goes inside your farmhouse. Use the 🔨 mallet to pick things up again.</div>':'<div class="note">Select an item on the hotbar and press ACTION on a free tile. The 🔨 mallet removes things.</div>');
     return{title:'GENERAL STORE',sub:`💰 ${SAVE.coins} · ${SEA_E[se]} ${SEASONS[se]}`,wide:1,tabs:`<div class="ptabs">${T.map(t=>`<button class="ptab ${tab===t[0]?'sel':''}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>`,html:rows}},
-   {tab:d=>{tab=d.t;rePaint()},buy:d=>{const id=d.id,n=+d.n,it=ITEMS[id],c=it.buy*n;if(SAVE.coins<c){SFX.no();toast('Not enough coins');return}if(it.tool&&invN(id)){return}SAVE.coins-=c;invAdd(id,n);SFX.coin();toast(`Bought ${n}× ${it.n}`);updHud();rePaint()},
+   {tab:d=>{tab=d.t;rePaint()},sf:()=>{SHOP_SEASON=!SHOP_SEASON;rePaint()},upg:d=>{const id=d.id,t=toolTier(id);if(t>=3)return;const[cost,mats]=UPG[id][t];if(SAVE.coins<cost||!Object.entries(mats).every(([i,n])=>invN(i)>=n)){SFX.no();toast('Need more coins or ore');return}SAVE.coins-=cost;for(const[i,n] of Object.entries(mats))invTake(i,n);SAVE.tl[id]=t+1;SFX.build();toast(`${ITEMS[id].n} upgraded to ${TIERN[t+1]}!`);updHud();rePaint()},buy:d=>{const id=d.id,n=+d.n,it=ITEMS[id],c=it.buy*n;if(SAVE.coins<c){SFX.no();toast('Not enough coins');return}if(it.tool&&invN(id)){return}SAVE.coins-=c;invAdd(id,n);SFX.coin();toast(`Bought ${n}× ${it.n}`);updHud();rePaint()},
     buya:async d=>{const a=ANIMALS[d.t];if(SAVE.coins<a.cost){SFX.no();toast('Not enough coins');return}const r=await act('buyAnimal',{type:d.t});if(!r.ok){toast(r.msg||'Can’t buy');return}SAVE.coins-=a.cost;SFX.coin();stat('buyanimal');collect('anim',d.t,1);toast(`${a.e} ${r.name} the ${a.n.toLowerCase()} joined your farm!`);updHud();rePaint()}})}
 /* ---- market ---- */
 function openMarket(){openP(()=>{const dm=demandOf(nowMs()),ids=Object.keys(SAVE.inv).filter(id=>SAVE.inv[id]>0&&!ITEMS[id].tool&&ITEMS[id].cat!=='deco'&&ITEMS[id].cat!=='furn');
@@ -1288,7 +1443,7 @@ function openCook(){openP(()=>{const rows=Object.keys(MEALS).map(k=>{const m=MEA
   {cook:d=>{const m=MEALS[d.k];for(const[x,n] of m.ing){const have=['crop','fish','fruit'].includes(x)?catCount(x):invN(x);if(have<n){SFX.no();return}}
     for(const[x,n] of m.ing){if(['crop','fish','fruit'].includes(x))takeCat(x,n);else invTake(x,n)}closeP();cookAnim(d.k)}})}
 function cookAnim(k){G.lock=2.4;SFX.cook();const pot=builtGroups.pot;const a=ME.av;ME.av.yawNow=Math.atan2(10.5-ME.x,5.5-ME.z);ME.yaw=ME.av.yawNow;swingFor(a,'poke',10,5,()=>{});
-  let n=0;const iv=setInterval(()=>{burstAt(10.5,1.2,5.5,'#ffffff',4,.8,.9,.1,-1.5,2.5);burstAt(10.5,1.25,5.5,'#ffb35a',2,1,.6,.06,-1,2);if(++n>=12){clearInterval(iv);const m=MEALS[k];invAdd(k,1);stat('cook');addXp(15);SFX.lvl();popAt(10.5,1.8,5.5,`${m.e} ${m.n}!`,'#fff');toast(`${m.e} You cooked ${m.n}!`)}},200);if(NET.role)netSend({t:'swing',k:'poke',x:10,z:5,id:NET.id})}
+  let n=0;const iv=setInterval(()=>{burstAt(10.5,1.2,5.5,'#ffffff',4,.8,.9,.1,-1.5,2.5);burstAt(10.5,1.25,5.5,'#ffb35a',2,1,.6,.06,-1,2);if(++n>=12){clearInterval(iv);const m=MEALS[k];invAdd(k,1);stat('cook');addXp(15);skillXp('cook',10);SFX.lvl();popAt(10.5,1.8,5.5,`${m.e} ${m.n}!`,'#fff');toast(`${m.e} You cooked ${m.n}!`)}},200);if(NET.role)netSend({t:'swing',k:'poke',x:10,z:5,id:NET.id})}
 /* ---- board ---- */
 function openBoard(){let proj=null;openP(()=>{if(!proj){const rows=Object.keys(PROJ).map(k=>{const p=PROJ[k],done=W.built[k],lk=p.req&&!W.built[p.req],have=W.proj[k]||{};let pc=0,tot=0;for(const c in p.need){pc+=Math.min(have[c]||0,p.need[c])/p.need[c];tot++}pc=pc/tot;
       return lrow(p.e,p.n+(done?' <span class="pill g">Built ✔</span>':lk?` <span class="pill">needs ${PROJ[p.req].n}</span>`:''),p.desc+(done?'':`<div class="bar"><i style="width:${pc*100}%"></i></div>`),done||lk?'':btnS('proj',`Help`,`data-k="${k}"`,'green'))}).join('');
@@ -1302,30 +1457,28 @@ function openBoard(){let proj=null;openP(()=>{if(!proj){const rows=Object.keys(P
     gc:async d=>{const n=Math.min(+d.n,SAVE.coins);if(n<=0){SFX.no();return}const r=await act('contribute',{proj,cat:'coins',n});if(!r.ok){toast(r.msg||'Already full');return}SAVE.coins-=r.acc;SFX.coin();stat('contrib');addXp(8);updHud();afterContrib(r);rePaint()}})}
 function afterContrib(r){if(r.done){setTimeout(()=>{SFX.lvl();toast('🎉 Town project complete!',3500)},300)}}
 /* ---- villager dialog ---- */
-function openVillager(vk){const v=VILL[vk],dk=dayKey(nowMs());let line=rpick(v.say),react='';const rq=()=>requestFor(vk,dk,W);
+function openVillager(vk){{const ev=nextEvent(vk);if(ev){openEvent(vk,ev);return}}const v=VILL[vk],dk=dayKey(nowMs());let line=rpick(v.say),react='';const rq=()=>requestFor(vk,dk,W);
   const hearts=()=>Math.min(10,Math.floor((SAVE.fr[vk]||0)/100));
   const addFr=n=>{if(n>0&&buffOn('charm'))n*=2;const before=SAVE.fr[vk]||0;SAVE.fr[vk]=clamp(before+n,0,1000);if(before<500&&SAVE.fr[vk]>=500){const hk=v.hat;if(!SAVE.hats.includes(hk))SAVE.hats.push(hk);toast(`${v.n} gave you the ${HATS[hk].n}! ${HATS[hk].e}`,3500)}};
-  openP(()=>{const r=rq(),isCat=r.item[0]==='@',cat=r.item.slice(1),have=isCat?catCount(cat):invN(r.item),done=SAVE.rq[vk]===dk;
+  openP(()=>{const r=rq(),isCat=r.item[0]==='@',cat=r.item.slice(1),have=isCat?catCount(cat):cropHave(r.item),done=SAVE.rq[vk]===dk;
     const rname=isCat?(cat==='fish'?'fish (any)':'crops (any)'):ITEMS[r.item].n,ico=isCat?(cat==='fish'?'🐟':'🥕'):ITEMS[r.item].e;
     const reqH=done?`<div class="lr done"><div class="ico">✅</div><div class="tx">Request complete!<small>Come back tomorrow for a new one.</small></div></div>`:`<div class="lr cur"><div class="ico">${ico}</div><div class="tx"><b>Today’s request</b>: ${r.n}× ${rname}<small>${esc(r.txt)} Reward: ${r.rew} 💰 +friendship (you have ${have})</small></div>${btnS('deliver','Give',`data-q="1"`,have>=r.n?'green':'dis')}</div>`;
     return{title:v.n.toUpperCase(),sub:`${v.role} · <span class="hearts">${'♥'.repeat(hearts())}${'♡'.repeat(10-hearts())}</span>`,wide:1,
-     html:`<div style="display:flex;gap:12px;align-items:center"><img src="${blobPortrait(v.col,v.hat,'v_'+vk)}" width="84" height="84" alt=""><div class="speech" style="flex:1;margin:0">${esc(line)}${react?`<br><b style="color:#e0457b">${esc(react)}</b>`:''}</div></div>${reqH}<div class="row2" style="margin-top:8px">${btnS('chat',SAVE.tk[vk]===dk?'Chat (done today)':'Chat','',SAVE.tk[vk]===dk?'ghost':'blue')}${btnS('gift','Give gift','','pink')}</div><div class="note">Gifts: once a day. Loved gifts earn the most!</div>`}},
+     html:`<div style="display:flex;gap:12px;align-items:center"><img src="${blobPortrait(v.col,v.hat,'v_'+vk)}" width="84" height="84" alt=""><div class="speech" style="flex:1;margin:0">${esc(line)}${react?`<br><b style="color:#e0457b">${esc(react)}</b>`:''}</div></div>${reqH}<div class="row2" style="margin-top:8px">${btnS('chat',SAVE.tk[vk]===dk?'Chat (done today)':'Chat','',SAVE.tk[vk]===dk?'ghost':'blue')}${btnS('gift','Give gift','','pink')}${hearts()>=8&&!SAVE.partner&&invN('bouquet')>0?btnS('propose','💐 Give bouquet','','pink'):''}</div>${SAVE.partner===vk?'<div class="note">💕 Your partner</div>':''}<div class="note">Gifts: once a day. Loved gifts earn the most!</div>`}},
    {chat:()=>{if(SAVE.tk[vk]===dk){line=rpick(v.say);react='';rePaint();return}SAVE.tk[vk]=dk;addFr(20);stat('talk');addXp(3);line=rpick(v.say);react='+ friendship!';SFX.pet();rePaint()},
-    deliver:()=>{const r=rq(),isCat=r.item[0]==='@',cat=r.item.slice(1);if(SAVE.rq[vk]===dk)return;if(isCat){if(catCount(cat)<r.n){SFX.no();return}takeCat(cat,r.n)}else{if(!invTake(r.item,r.n)){SFX.no();return}}
+    deliver:()=>{const r=rq(),isCat=r.item[0]==='@',cat=r.item.slice(1);if(SAVE.rq[vk]===dk)return;if(isCat){if(catCount(cat)<r.n){SFX.no();return}takeCat(cat,r.n)}else{if(!takeAnyQ(r.item,r.n)){SFX.no();return}}
       SAVE.rq[vk]=dk;addCoins(r.rew);addFr(60);stat('request');addXp(20);SFX.lvl();line='Thank you so much, you’re the best!';react=`+${r.rew} 💰 and friendship!`;rePaint()},
+    propose:()=>{if(SAVE.partner||!invTake('bouquet'))return;SAVE.partner=vk;SFX.lvl();line='…You make me so happy. I’d love to be your partner!';react='💕 Partner!';stat('partner');rePaint()},
     gift:()=>{let sel=null;const back=P;openP(()=>{const ids=Object.keys(SAVE.inv).filter(id=>SAVE.inv[id]>0&&!ITEMS[id].tool&&ITEMS[id].cat!=='seed'&&ITEMS[id].cat!=='deco'&&ITEMS[id].cat!=='furn');
         return{title:'GIFT TO '+v.n.toUpperCase(),sub:SAVE.gv[vk]===dk?'You already gave a gift today':'Tap an item to give 1',wide:1,foot:'<button class="btn ghost" data-a="back">◀ Back</button>',html:`<div class="grid">${ids.map(id=>cell(id)).join('')||'<div class="note">Nothing to give.</div>'}</div>`}},
         {back:()=>{P=back;paintP()},item:d=>{if(SAVE.gv[vk]===dk){toast('You already gave '+v.n+' a gift today');return}const sc=giftScore(vk,d.id);if(!invTake(d.id))return;SAVE.gv[vk]=dk;addFr(sc);stat('gift');
           const rx=sc>=80?'Oh wow, I LOVE it!! 😍':sc>=45?'Aww, thank you! I like it.':sc>0?'Oh... thanks! How thoughtful.':'Ugh... not really my thing. 😬';line=rx;react=sc>0?`+${sc*(buffOn('charm')?2:1)} friendship`:`${sc} friendship`;SFX.pet();P=back;paintP()}})}})}
 function stationAct(id,b){switch(id){
   case'house':enterHouse();break;case'animals':openAnimals();break;case'store':openShop();break;case'market':openMarket();break;case'board':openBoard();break;case'cook':openCook();break;
-  case'mine':toast(W.built.mine?'Swing the pickaxe at ore nodes around the mine!':'The mine is boarded up. Fund it on the Community Board!');break;
+  case'mine':if(W.built.mine)openDeepMine();else toast('The mine is boarded up. Fund it on the Community Board!');break;case'chest':openChest();break;case'fest':openFestival();break;
   case'wardrobe':openWardrobe();break;case'home':{const v=BUILD[b]&&BUILD[b].v;toast(`${VILL[v].n}’s home — look for them around town!`);break}
   case'fountain':{if(SAVE.coins<10){toast('Wishing costs 10 coins');return}addCoins(-10);SFX.coin();burstAt(36,1.4,30,'#6fd3ff',16,3,.8);applyBuff('charm',6);toast('⛲ You made a wish! Villagers will love you extra (6 min).');break}}}
 /* ---- animals ---- */
-function openAnimals(){openP(()=>{const now=nowMs();const rows=W.animals.map(a=>{const d=ANIMALS[a.t],ready=a.fed&&!a.col&&now>=a.fed+d.cyc,growing=a.fed&&!a.col&&!ready,left=growing?Math.ceil((a.fed+d.cyc-now)/60000):0;const st=ready?`<span class="pill g">${ITEMS[d.prod].e} Ready!</span>`:growing?`<span class="pill">${left} min</span>`:`<span class="pill r">Hungry</span>`;
-    return lrow(d.e,`${esc(a.nm||d.n)} ${st}`,`<span class="hearts">${'♥'.repeat(hearts(a))}${'♡'.repeat(5-hearts(a))}</span>`)}).join('');
-  return{title:'YOUR ANIMALS',sub:'Feed hay, pet daily, then collect goods in the pasture.',wide:1,html:rows||'<div class="note">No animals yet! Buy a chicken, sheep or cow at the General Store.</div>'}})}
 /* ---- goals ---- */
 function openGoals(){openP(()=>{ensureGoals();const g=SAVE.goals;let h='';const t=tutCur();
   if(t)h+=`<div class="note" style="text-align:left"><b>Getting started</b> (${Object.keys(g.tutc).length}/${TUT.length})</div>`+lrow('🎯',t.t,`Reward ${t.r} 💰<div class="bar"><i style="width:${Math.min(100,(SAVE.st[t.st]||0)/t.n*100)}%"></i></div>`,'','cur');
@@ -1334,7 +1487,7 @@ function openGoals(){openP(()=>{ensureGoals();const g=SAVE.goals;let h='';const 
   for(const d of LONG){if(d.hide)continue;const done=g.long[d.id],ok=d.f(SAVE);h+=lrow(done?'✅':ok?'🎁':'⭐',d.t,`Reward ${d.r} 💰`,ok&&!done?btnS('claim','Claim',`data-k="long" data-id="${d.id}" data-q="1"`,'green'):'',done?'done':'')}
   return{title:'GOALS',wide:1,html:h}},{claim:d=>{claimGoal(d.k,d.id);rePaint()}})}
 /* ---- collection ---- */
-function openCollection(){let tab='crop';openP(()=>{const T=[['crop','Crops',Object.keys(CROPS)],['fish','Fish',FISH.map(f=>f[0])],['meal','Meals',Object.keys(MEALS)],['ore','Ore',ORES.map(o=>o[0])]];
+function openCollection(){let tab='crop';openP(()=>{const T=[['crop','Crops',Object.keys(CROPS)],['fish','Fish',FISH.map(f=>f[0])],['meal','Meals',Object.keys(MEALS)],['ore','Ore',ORES.map(o=>o[0])],['artisan','Artisan',Object.keys(ITEMS).filter(i=>ITEMS[i].cat==='artisan')],['forage','Forage',FORAGE.flat().map(q=>q[0])]];
   const cur=T.find(t=>t[0]===tab),have=cur[2].filter(id=>SAVE.col[tab][id]).length,tot=cur[2].length;let claim='';
   for(const[pc,rw] of[[50,300],[100,1000]]){const kk=tab+pc,ok=have/tot*100>=pc;if(ok&&!SAVE.claimed[kk])claim+=btnS('claimc',`Claim ${pc}% reward: ${rw} 💰`,`data-k="${kk}" data-r="${rw}" data-q="1"`,'green')}
   return{title:'COLLECTION',sub:`${cur[1]}: ${have}/${tot} discovered`,wide:1,tabs:`<div class="ptabs">${T.map(t=>`<button class="ptab ${tab===t[0]?'sel':''}" data-a="tab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>`,
@@ -1348,12 +1501,12 @@ function openWardrobe(){let tab='hat';openP(()=>{const col=BODY_COLS[SAVE.ci];co
   {tab:d=>{tab=d.t;rePaint()},hat:d=>{if(!hatOk(d.id)){SFX.no();return}SAVE.hat=d.id;rebuildMe();rePaint()},col:d=>{const i=+d.i;if(SAVE.lvl<COL_LVL[i]){SFX.no();return}SAVE.ci=i;rebuildMe();rePaint()}})}
 function rebuildMe(){if(!ME.av)return;const old=ME.av;scene.remove(old.g);const a=makeBlob(BODY_COLS[SAVE.ci],SAVE.hat);a.yawNow=old.yawNow;scene.add(a.g);ME.av=a;avatars.me=a;syncHeld();if(NET.role)netSend({t:'prof',id:NET.id,ci:SAVE.ci,hat:SAVE.hat,name:SAVE.name});saveNow()}
 /* ---- menu hub ---- */
-function openMenu(){openP(()=>{const gr=goalsReady();return{title:'MENU',sub:`${esc(SAVE.name)} · Level ${SAVE.lvl}`,html:`<div class="grid" style="grid-template-columns:repeat(2,1fr)">
+function openMenu(){openP(()=>{const gr=goalsReady();return{title:'MENU',sub:`${esc(SAVE.name)} · Level ${SAVE.lvl}`,wide:1,html:`<div class="grid menu" style="grid-template-columns:repeat(auto-fill,minmax(118px,1fr))">
   <div class="cell" data-a="m" data-k="goals"><div class="ci">🎯</div><div class="cn">Goals ${gr?`<span class="pill g">${gr}</span>`:''}</div></div><div class="cell" data-a="m" data-k="coll"><div class="ci">📖</div><div class="cn">Collection</div></div>
   <div class="cell" data-a="m" data-k="friends"><div class="ci">👥</div><div class="cn">${NET.role?'Friends ('+(NET.players.size+1)+')':'Play with friends'}</div></div><div class="cell" data-a="m" data-k="style"><div class="ci">👕</div><div class="cn">Style</div></div>
   <div class="cell" data-a="m" data-k="level"><div class="ci">⭐</div><div class="cn">Farm level</div></div><div class="cell" data-a="m" data-k="save"><div class="ci">💾</div><div class="cn">Save &amp; backup</div></div>
-  <div class="cell" data-a="m" data-k="help"><div class="ci">❓</div><div class="cn">How to play</div></div><div class="cell" data-a="m" data-k="quit"><div class="ci">🏠</div><div class="cn">Quit to title</div></div></div>`}},
-  {m:d=>{const k=d.k;if(k==='goals')openGoals();else if(k==='coll')openCollection();else if(k==='friends')openFriends();else if(k==='style')openWardrobe();else if(k==='level')openLevel();else if(k==='save')openSave();else if(k==='help')openHelp();else if(k==='quit')quitToTitle()}})}
+  <div class="cell" data-a="m" data-k="help"><div class="ci">❓</div><div class="cn">How to play</div></div><div class="cell" data-a="m" data-k="craft"><div class="ci">🔨</div><div class="cn">Crafting</div></div><div class="cell" data-a="m" data-k="ach"><div class="ci">🏅</div><div class="cn">Achievements</div></div><div class="cell" data-a="m" data-k="cfg"><div class="ci">⚙️</div><div class="cn">Settings</div></div><div class="cell" data-a="m" data-k="skills"><div class="ci">🌟</div><div class="cn">Skills</div></div><div class="cell" data-a="m" data-k="quit"><div class="ci">🏠</div><div class="cn">Quit to title</div></div></div>`}},
+  {m:d=>{const k=d.k;if(k==='goals')openGoals();else if(k==='coll')openCollection();else if(k==='friends')openFriends();else if(k==='style')openWardrobe();else if(k==='level')openLevel();else if(k==='save')openSave();else if(k==='help')openHelp();else if(k==='skills')openSkills();else if(k==='craft')openCraft();else if(k==='ach')openAch();else if(k==='cfg')openSettings();else if(k==='quit')quitToTitle()}})}
 function openLevel(){openP(()=>{const need=xpNeed(SAVE.lvl);let un='';for(const l in LVL_UNLOCK)un+=lrow(SAVE.lvl>=l?'✅':'🔒',`Level ${l}`,LVL_UNLOCK[l].replace('Violet, Yellow & Mint? body colors','Violet, Yellow & Mint body colors'),'',SAVE.lvl>=l?'done':'');
   return{title:'FARM LEVEL '+SAVE.lvl,sub:SAVE.lvl>=30?'Max level!':`${SAVE.xp}/${need} XP`,html:`<div class="bar" style="height:18px"><i style="width:${SAVE.lvl>=30?100:SAVE.xp/need*100}%;background:var(--blue)"></i></div><div class="note">Earn XP by farming, fishing, cooking, petting animals and helping the town.</div>${un}`}})}
 function openHelp(){openP(()=>({title:'HOW TO PLAY',wide:1,html:`<div class="lr"><div class="ico">🕹️</div><div class="tx">Move with the joystick (WASD on desktop). Face a tile and press <b>ACTION</b> (Space/E, or click a nearby tile).<small>The white tile highlight shows where your tool will act.</small></div></div>
@@ -1410,7 +1563,7 @@ function hostMsg(conn,m){if(!m||typeof m!=='object')return;
   const id=conn._id;if(!id)return;const p=NET.players.get(id);if(!p)return;
   switch(m.t){
   case'req':{const r=hostExec(m.k,m.a||{},id);send(conn,{t:'res',id:m.id,r});break}
-  case'pos':p.tx=+m.x||0;p.tz=+m.z||0;p.yawT=+m.y||0;p.mv=!!m.m;if(!p.seen){p.seen=true;p.x=p.tx;p.z=p.tz;p.av.yawNow=p.yawT}m.id=id;bcast(m,conn);break;
+  case'pos':p.ride=!!m.r;p.tx=+m.x||0;p.tz=+m.z||0;p.yawT=+m.y||0;p.mv=!!m.m;if(!p.seen){p.seen=true;p.x=p.tx;p.z=p.tz;p.av.yawNow=p.yawT}m.id=id;bcast(m,conn);break;
   case'swing':case'held':m.id=id;if(m.t==='swing')remoteSwing(p,m);else setHeld(p.av,m.h||null);bcast(m,conn);break;
   case'prof':addPlayer(id,String(m.name||p.name).slice(0,10),clamp(m.ci|0,0,7),HATS[m.hat]?m.hat:'none',p.lvl);m.id=id;sendRoster();break;
   case'to':{const dest=m.to===NET.id?null:NET.players.get(m.to);if(m.to===NET.id){m.m.from=m.m.from||p.name;onMsg(m.m)}else if(dest&&dest.conn)send(dest.conn,m.m);break}
@@ -1430,19 +1583,19 @@ function netLeave(manual){const was=NET.role;NET.gen++;netCleanup();clearPlayers
   history.replaceState(null,'',location.pathname+location.search);netUI();if(manual&&was)toast(was==='host'?'Stopped hosting':'You left the farm')}
 function remoteSwing(p,m){const av=p.av;av.yawNow=Math.atan2(m.x+.5-p.x,m.z+.5-p.z);startSwing(av,m.k||'poke',.62,.48,()=>{})}
 function onMsg(m){if(!m||typeof m!=='object')return;switch(m.t){
-  case'welcome':{NET.id=m.id;clockOff=m.now-Date.now();W=m.w;G.inside=false;ME.x=6.5;ME.z=8.5;ME.vx=ME.vz=0;camTarget.set(6.5,0,8.5);loadWorldVisuals();netUI();toast(`Joined ${m.host||'the'} farm ${NET.code}!`);SFX.coin();syncHeld();updHud();break}
+  case'welcome':{NET.id=m.id;clockOff=m.now-Date.now();W=ensureWorld(m.w);G.inside=false;ME.x=6.5;ME.z=8.5;ME.vx=ME.vz=0;camTarget.set(6.5,0,8.5);loadWorldVisuals();netUI();toast(`Joined ${m.host||'the'} farm ${NET.code}!`);SFX.coin();syncHeld();updHud();break}
   case'roomfull':toast('That farm is full (4 players max)');netLeave(false);break;
   case'roster':{if(NET.role!=='client')break;const ids=new Set();for(const q of m.players){if(q.id===NET.id)continue;ids.add(q.id);addPlayer(q.id,q.name,q.ci,q.hat,q.lvl)}for(const p of[...NET.players.values()])if(!ids.has(p.id)){toast(p.name+' left');dropPlayer(p)}netUI();break}
-  case'pos':{const p=NET.players.get(m.id);if(!p)break;p.tx=+m.x||0;p.tz=+m.z||0;p.yawT=+m.y||0;p.mv=!!m.m;if(!p.seen){p.seen=true;p.x=p.tx;p.z=p.tz;p.av.yawNow=p.yawT}break}
+  case'pos':{const p=NET.players.get(m.id);if(!p)break;p.ride=!!m.r;p.tx=+m.x||0;p.tz=+m.z||0;p.yawT=+m.y||0;p.mv=!!m.m;if(!p.seen){p.seen=true;p.x=p.tx;p.z=p.tz;p.av.yawNow=p.yawT}break}
   case'swing':{const p=NET.players.get(m.id);if(p)remoteSwing(p,m);break}
   case'held':{const p=NET.players.get(m.id);if(p)setHeld(p.av,m.h||null);break}
   case'op':if(isClient())applyOp(m.o);break;
-  case'full':if(isClient()){W=m.w;loadWorldVisuals()}break;
+  case'full':if(isClient()){W=ensureWorld(m.w);loadWorldVisuals()}break;
   case'an':if(isClient())for(const[id,x,z,y,mv] of m.a){const rt=animRT.get(id);if(rt){rt.tx=x;rt.tz=z;rt.yaw=y;rt.mv=mv}}break;
   case'res':{const f=NET.pending.get(m.id);if(f){NET.pending.delete(m.id);f(m.r)}break}
   case'gift':{if(!ITEMS[m.item])break;const n=clamp(m.n|0,1,999);invAdd(m.item,n);SFX.coin();toast(`🎁 ${m.from||'A friend'} sent you ${n}× ${ITEMS[m.item].e} ${ITEMS[m.item].n}!`,3500);drawHot();break}}}
 function updRemote(dt,t){for(const p of NET.players.values()){const dx=p.tx-p.x,dz=p.tz-p.z;const d=Math.hypot(dx,dz);const k=Math.min(1,dt*10);p.x+=dx*k;p.z+=dz*k;if(d>8){p.x=p.tx;p.z=p.tz}
-  const mv=d>.05||p.mv&&d>.01;if(mv&&d>.05&&!p.av.swing)p.av.yawNow=turnTo(p.av.yawNow,Math.atan2(dx,dz),dt*12);else if(!p.av.swing)p.av.yawNow=turnTo(p.av.yawNow,p.yawT||0,dt*8);p.moving=mv;p.av.g.position.set(p.x,0,p.z);animAvatar(p.av,t,dt,mv)}}
+  const mv=d>.05||p.mv&&d>.01;if(mv&&d>.05&&!p.av.swing)p.av.yawNow=turnTo(p.av.yawNow,Math.atan2(dx,dz),dt*12);else if(!p.av.swing)p.av.yawNow=turnTo(p.av.yawNow,p.yawT||0,dt*8);p.moving=mv;remoteRideSync(p);p.av.g.position.set(p.x,0,p.z);animAvatar(p.av,t,dt,mv)}}
 /* ================= game start / title ================= */
 let selSlot=0;
 function slotSummary(n){const s=readSlot(n);return s}
@@ -1460,17 +1613,17 @@ $('btnImport').onclick=()=>openP(()=>({title:'IMPORT SAVE',sub:`Replaces slot ${
 $('btnDel').onclick=()=>{if(!readSlot(selSlot)){return}openP(()=>({title:'DELETE FARM?',sub:`Slot ${selSlot+1} will be erased forever`,html:'<div class="note">Export a backup first if you might want it back.</div>',foot:'<div class="row2"><button class="btn pink" data-a="del">DELETE</button><button class="btn ghost" data-a="close">Keep it</button></div>'}),{del:()=>{try{localStorage.removeItem(slotKey(selSlot))}catch(e){}closeP();renderSlots();toast('Deleted')}})};
 function countCrops(){const now=Date.now();let ripe=0,thirsty=0;for(const k in W.tiles){const t=W.tiles[k],c=t.c;if(!c)continue;if(cropStage(c)>=4)ripe++;else if(!wetNow(t,now))thirsty++}return{ripe,thirsty}}
 async function startGame(opts){
-  W=SAVE.world;const now=Date.now(),away=now-(SAVE.lastSeen||now);clockOff=0;const sBefore=seasonAt(SAVE.lastSeen||now);
+  W=ensureWorld(SAVE.world);const now=Date.now(),away=now-(SAVE.lastSeen||now);clockOff=0;const sBefore=seasonAt(SAVE.lastSeen||now);
   const c0=countCrops();const ch=advanceWorld(now);const c1=countCrops();const se=seasonAt(now);
-  let prod=0,hungry=0;for(const a of W.animals){const d=ANIMALS[a.t];if(a.fed&&!a.col&&now>=a.fed+d.cyc)prod++;if(!(a.fed&&!a.col))hungry++}
+  let prod=0,hungry=0;for(const a of W.animals){if(animalReady(a,now))prod++;if(!animalFed(a,now))hungry++}
   const recap={away,ripe:c1.ripe,thirsty:c1.thirsty,grown:ch.length,prod,hungry,season:sBefore!==se?{from:sBefore,to:se}:null,daily:null};
-  const dk=dayKey(now);if(SAVE.daily.last!==dk){const streak=SAVE.daily.last===dk-1?SAVE.daily.streak+1:1;SAVE.daily={last:dk,streak};const coins=50+Math.min(streak,7)*25;SAVE.coins+=coins;let seed=false;if(streak>=3){const pool=Object.keys(CROPS).filter(k=>CROPS[k].lvl<=SAVE.lvl&&CROPS[k].s.includes(se));if(pool.length){invAdd('seed_'+rpick(pool),3);seed=true}}recap.daily={coins,streak,seed}}
-  const isNew=!(SAVE.lastSeen&&SAVE.st&&Object.keys(SAVE.st).length)&&away<2000;
+  const dk=dayKey(now);if(SAVE.daily.last!==dk){const streak=SAVE.daily.last===dk-1?SAVE.daily.streak+1:1;SAVE.daily={last:dk,streak};if(SAVE.partner&&VILL[SAVE.partner]){const pv=VILL[SAVE.partner];SAVE.coins+=60;const gi=pv.loves.find(i=>ITEMS[i]&&!ITEMS[i].tool);if(gi)invAdd(gi,1);setTimeout(()=>toast(`💕 ${pv.n} left you a gift!`,3200),2500)}const coins=50+Math.min(streak,7)*25;SAVE.coins+=coins;let seed=false;if(streak>=3){const pool=Object.keys(CROPS).filter(k=>CROPS[k].lvl<=SAVE.lvl&&CROPS[k].s.includes(se));if(pool.length){invAdd('seed_'+rpick(pool),3);seed=true}}recap.daily={coins,streak,seed}}
+  const isNew=!(SAVE.lastSeen&&SAVE.st&&Object.keys(SAVE.st).length)&&away<2000;if(!isNew&&!SAVE.seen2){SAVE.seen2=1;setTimeout(()=>toast('✨ Blob Farm grew! 42 crops, orchards, machines, 11 animals, 12 villagers, festivals, deep mine & skills. Open the Menu to explore!',7000),2800)}
   loadWorldVisuals();
   if(ME.av){scene.remove(ME.av.g)}ME.av=makeBlob(BODY_COLS[SAVE.ci],SAVE.hat);ME.av.yawNow=Math.PI;avatars.me=ME.av;scene.add(ME.av.g);
   const p=SAVE.pos||{x:6.5,z:8.5};ME.x=p.x;ME.z=p.z;if(collides(ME.x,ME.z)||ME.x>=64||ME.x<0||G.inside){ME.x=6.5;ME.z=8.5}ME.vx=ME.vz=0;ME.fx=0;ME.fz=1;ME.yaw=0;ME.av.yawNow=0;camTarget.set(ME.x,0,ME.z);
   G.inside=false;initVillagers();ensureGoals();checkTut();SAVE.sel=clamp(SAVE.sel|0,0,7);syncHeld();drawHot();
-  $('title').classList.remove('on');document.body.classList.add('playing');G.mode='play';window.__musicOn=true;wake();updHud();updAct();saveNow();
+  $('title').classList.remove('on');document.body.classList.add('playing');G.mode='play';window.__musicOn=CFG.music;wake();updHud();updAct();saveNow();
   if(!isNew&&(away>180000||recap.daily||recap.season))openRecap(recap);else if(isNew)setTimeout(()=>{toast('Welcome to Blob Farm! Follow the quest at the top-left.',4500)},700);
   if(opts.host)hostGame();else if(opts.join)joinGame(opts.join)}
 /* ================= input ================= */
@@ -1481,7 +1634,7 @@ addEventListener('keyup',e=>{const k=e.key.toLowerCase();KEYS[k]=false;if(k===' 
 addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=false;inp.hold=false});
 const joy={id:-1,cx:0,cy:0};const jb=$('joyBase'),jk=jb.firstElementChild;
 glc.addEventListener('pointerdown',e=>{if(G.mode!=='play'||G.ui)return;audio();
-  if(e.pointerType==='touch'||(IS_TOUCH&&e.pointerType!=='mouse')){if(e.clientX<innerWidth*.6&&joy.id<0){joy.id=e.pointerId;joy.cx=e.clientX;joy.cy=e.clientY;jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.style.display='block';jk.style.transform='translate(0,0)';try{glc.setPointerCapture(e.pointerId)}catch(_){}}return}
+  if(e.pointerType==='touch'||(IS_TOUCH&&e.pointerType!=='mouse')){if((CFG.left?e.clientX>innerWidth*.4:e.clientX<innerWidth*.6)&&joy.id<0){joy.id=e.pointerId;joy.cx=e.clientX;joy.cy=e.clientY;jb.style.left=e.clientX+'px';jb.style.top=e.clientY+'px';jb.style.display='block';jk.style.transform='translate(0,0)';try{glc.setPointerCapture(e.pointerId)}catch(_){}}return}
   if(e.button===2){glc._drag=e.clientX;return}
   if(e.button===0){const t=pickTile(e);if(t){const dx=t[0]-ME.tile[0],dz=t[1]-ME.tile[1];if(Math.max(Math.abs(dx),Math.abs(dz))<=1&&(dx||dz)){const v=Math.abs(dx)>=Math.abs(dz)?[Math.sign(dx),0]:[0,Math.sign(dz)];ME.fx=dx||v[0];ME.fz=dz||v[1];const l=Math.hypot(ME.fx,ME.fz);ME.fx/=l;ME.fz/=l;forcedTile=t;doAction();forcedTile=null}else if(Math.max(Math.abs(dx),Math.abs(dz))<=3){toast('Move closer to that tile',1200)}}}});
 glc.addEventListener('pointermove',e=>{if(e.pointerId===joy.id){let dx=e.clientX-joy.cx,dy=e.clientY-joy.cy;const d=Math.hypot(dx,dy),R=55;if(d>R){dx*=R/d;dy*=R/d}jk.style.transform=`translate(${dx}px,${dy}px)`;const m=Math.min(1,d/R);inp.ix=d>8?dx/R:0;inp.iy=d>8?dy/R:0;if(d>R*1.6){joy.cx+=dx*.05;joy.cy+=dy*.05}}
@@ -1499,7 +1652,7 @@ $('cLvl').onclick=()=>{if(G.mode==='play'&&!G.ui)openLevel()};$('quest').onclick
 $('topC').onclick=()=>{if(G.mode!=='play'||G.ui)return;const t=nowMs(),left=W.epoch+(Math.floor((t-W.epoch)/SEASON_MS)+1)*SEASON_MS-t;toast(`${SEA_E[seasonAt(t)]} ${SEASONS[seasonAt(t)]} ends in ${fmtAway(left)}`)};
 /* ================= house transitions ================= */
 function fadeThen(fn){const f=$('fade');f.classList.add('on');setTimeout(()=>{fn();setTimeout(()=>{f.classList.remove('on');G.trans=0},80)},300)}
-function enterHouse(){if(G.inside||G.trans)return;G.trans=1;SFX.door();fadeThen(()=>{const r=roomRect();ME.x=ROOM_X+.5;ME.z=r.z0+r.d-.6;ME.vx=ME.vz=0;ME.yaw=Math.PI;ME.fx=0;ME.fz=-1;ME.av.yawNow=Math.PI;G.inside=true;ME.grace=1.3;camTarget.set(ME.x,0,ME.z);if(G.fish)cancelFishing()})}
+function enterHouse(){if(G.inside||G.trans)return;if(G.ride)stopRide();G.trans=1;SFX.door();fadeThen(()=>{const r=roomRect();ME.x=ROOM_X+.5;ME.z=r.z0+r.d-.6;ME.vx=ME.vz=0;ME.yaw=Math.PI;ME.fx=0;ME.fz=-1;ME.av.yawNow=Math.PI;G.inside=true;ME.grace=1.3;camTarget.set(ME.x,0,ME.z);if(G.fish)cancelFishing()})}
 function exitHouse(){if(!G.inside||G.trans)return;G.trans=1;SFX.door();fadeThen(()=>{ME.x=6.5;ME.z=7.6;ME.vx=ME.vz=0;ME.yaw=0;ME.fx=0;ME.fz=1;ME.av.yawNow=0;G.inside=false;ME.grace=1.3;camTarget.set(ME.x,0,ME.z)})}
 /* ================= labels, camera, highlight ================= */
 const _pv=new THREE.Vector3();
@@ -1507,8 +1660,8 @@ function placeTag(el,x,y,z,vis=true){if(!vis){el.style.display='none';return}_pv
 function updTags(){const now=nowMs();
   for(const k of VK){const o=villObjs[k];if(!o)continue;const d=Math.hypot(o.x-ME.x,o.z-ME.z);const vis=!o.hidden&&d<9&&G.mode==='play';const hr=Math.min(10,Math.floor((SAVE?SAVE.fr[k]||0:0)/100));if(vis&&o.tag._h!==hr){o.tag._h=hr;o.tag.innerHTML=`${VILL[k].n} <small>♥${hr}</small>`}placeTag(o.tag,o.x,1.5,o.z,vis);
     if(o.say>0&&vis){o.sp.style.display='block';o.sp.textContent=o.sp.textContent;placeTag(o.sp,o.x,2.05,o.z,true);o.tag.style.display='none'}else o.sp.style.display='none'}
-  for(const[id,o] of animalObjs){const rt=animRT.get(id),a=W.animals.find(x=>x.id===id);if(!rt||!a){o.tag.style.display='none';continue}const d=Math.hypot(rt.x-ME.x,rt.z-ME.z);const def=ANIMALS[a.t],ready=a.fed&&!a.col&&now>=a.fed+def.cyc,hung=!(a.fed&&!a.col);
-    const txt=ready?ITEMS[def.prod].e:hung?'🌾':'';const vis=d<8&&G.mode==='play'&&(txt||d<3.5);if(vis){const html=`${txt} <small>${'♥'.repeat(hearts(a))}</small>`;if(o.tag._t!==html){o.tag._t=html;o.tag.innerHTML=html;o.tag.style.padding='0 6px'}}placeTag(o.tag,rt.x,a.t==='cow'?1.35:a.t==='sheep'?1.05:.78,rt.z,vis)}
+  for(const[id,o] of animalObjs){const rt=animRT.get(id),a=W.animals.find(x=>x.id===id);if(!rt||!a){o.tag.style.display='none';continue}const d=Math.hypot(rt.x-ME.x,rt.z-ME.z);const def=ANIMALS[a.t],ready=animalReady(a,now),hung=!animalFed(a,now);
+    const txt=ready?ITEMS[def.prod].e:hung?'🌾':'';const vis=d<8&&G.mode==='play'&&(txt||d<3.5);if(vis){const html=`${txt} <small>${'♥'.repeat(hearts(a))}</small>`;if(o.tag._t!==html){o.tag._t=html;o.tag.innerHTML=html;o.tag.style.padding='0 6px'}}placeTag(o.tag,rt.x,({cow:1.35,sheep:1.05,horse:1.9,alpaca:1.6,goat:1.05,pig:.85,dog:.75,cat:.6,duck:.6,rabbit:.6}[a.t]||.78)*(isBaby(a,now)?.6:1),rt.z,vis)}
   for(const p of NET.players.values())placeTag(p.tag,p.x,1.55,p.z,!G.inside===(p.x<190))}
 function segBox(ax,az,bx,bz,b){let t0=0,t1=1;const dx=bx-ax,dz=bz-az;for(const[p,q,lo,hi] of[[dx,ax,b[0],b[2]],[dz,az,b[1],b[3]]]){if(Math.abs(p)<1e-6){if(q<lo||q>hi)return false}else{let a=(lo-q)/p,c=(hi-q)/p;if(a>c)[a,c]=[c,a];t0=Math.max(t0,a);t1=Math.min(t1,c);if(t0>t1)return false}}return true}
 function updFades(dt){const c=camera.position;for(const f of fadeList){const hit=!G.inside&&segBox(c.x,c.z,ME.x,ME.z,f.box)&&ME.z<f.box[3]+6;const tgt=hit?.28:1;f.op=lerp(f.op,tgt,Math.min(1,dt*9));if(Math.abs(f.op-(f.last||0))>.004||f.op===1&&f.last!==1){f.last=f.op;for(const m of f.mats){m.opacity=f.op;m.transparent=f.op<.995||m.map!==undefined&&m.map!==null;m.depthWrite=f.op>.9}}}}
@@ -1519,6 +1672,304 @@ function updHighlight(t){const c=ctxNow;if(!c||G.mode!=='play'||G.ui||G.trans||(
 function updCamera(dt){const dxz=Math.hypot(ME.x-camTarget.x,ME.z-camTarget.z);const k=dxz>8?1:Math.min(1,dt*7);camTarget.x=lerp(camTarget.x,ME.x,k);camTarget.z=lerp(camTarget.z,ME.z,k);
   let d=G.inside?camDist*.78:camDist;const pitch=G.inside?1.0:.93;if(innerHeight>innerWidth)d*=1.15;
   camera.position.set(camTarget.x+Math.sin(camYaw)*d*Math.cos(pitch),d*Math.sin(pitch),camTarget.z+Math.cos(camYaw)*d*Math.cos(pitch));camera.lookAt(camTarget.x,.5,camTarget.z-.9)}
+/* ================= DEEP UPGRADE: farm depth (trees, machines, pests, soil, animals, skills) ================= */
+function sprWetIn(w,x,z){for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){const t=w.tiles[key(x+dx,z+dz)];if(t&&t.sp&&Math.max(Math.abs(dx),Math.abs(dz))<=(t.sp>=2?2:1))return true}return false}
+function fixSw(x,z){for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){const k=key(x+dx,z+dz),t=W.tiles[k];if(t&&t.t){const want=sprWetIn(W,x+dx,z+dz);if(!!t.sw!==want){const nt=Object.assign({},t);if(want)nt.sw=1;else delete nt.sw;setTile(k,nt)}}}}
+function ensureWorld(w){if(!w)return w;for(const k of['trees','mach','chest','forage','fest'])if(!w[k]||typeof w[k]!=='object')w[k]={};if(!(w.fert>0))w.fert=0;
+  for(const k in w.tiles){const t=w.tiles[k];if(t&&t.t){const[x,z]=kxz(k),sw=sprWetIn(w,x,z);if(sw&&!t.sw)t.sw=1;else if(!sw&&t.sw)delete t.sw}}return w}
+const gMul=(t,c)=>1+.08*(W.fert||0)+(c.fs===1?.25:c.fs?.12:0)+(c.rot?.1:0)+(SAVE&&perkOn('farm10b')?.1:0);
+/* ---- skills ---- */
+const PERKS={farm5a:['Green Fingers','+10% crop quality chance'],farm5b:['Bountiful','20% chance of an extra crop'],farm10a:['Master Gardener','Crops and goods sell for +10%'],farm10b:['Soil Whisperer','Crops grow 10% faster'],
+ mine5a:['Prospector','+1 ore from every node'],mine5b:['Geologist','Gems & gold are more common in the cave'],mine10a:['Blaster','Ore nodes regrow twice as fast'],mine10b:['Sturdy','+30 max health in the cave'],
+ forage5a:['Gatherer','Forage gives +1 item'],forage5b:['Botanist','Forage is often higher quality'],forage10a:['Wild Soul','Sell forage for +25%'],forage10b:['Keen Eyes','More forage spawns each day'],
+ fish5a:['Angler','Fish bite sooner'],fish5b:['Trophy Hunter','Fish sell for +15%'],fish10a:['Master Angler','Bigger fish are easier'],fish10b:['Lucky Line','Rare fish are more common'],
+ combat5a:['Fighter','+25% sword damage'],combat5b:['Tank','+25 max health in the cave'],combat10a:['Slayer','+50% sword damage'],combat10b:['Lifesteal','Heal a little on every kill'],
+ cook5a:['Efficient Chef','Meal buffs last +3 minutes'],cook5b:['Gourmet','Meals sell for +15%'],cook10a:['Master Chef','Meal buffs last +6 minutes'],cook10b:['Leftovers','Cooking sometimes returns an ingredient']};
+const perkOn=id=>!!(SAVE&&SAVE.perk&&SAVE.perk[id]);
+const skLv=s=>{const x=(SAVE&&SAVE.sk&&SAVE.sk[s])||0;let l=0;while(l<10&&x>=SK_XP[l])l++;return l};
+function skillXp(s,n){if(!SAVE||!SKILLS[s]||!(n>0))return;const before=skLv(s);SAVE.sk[s]=(SAVE.sk[s]||0)+Math.round(n);const after=skLv(s);if(after>before){SFX.lvl();setTimeout(()=>toast(`${SKILLS[s].e} ${SKILLS[s].n} level ${after}!${after===5||after===10?' Pick a perk in Menu > Skills.':''}`,3600),300);if(avatars.me)burstAt(ME.x,.9,ME.z,'#7ee36a',20,4,.9);updHud()}}
+/* ---- weather helpers: storms, heat waves & frost ---- */
+const HEATC=new THREE.Color('#ffb066'),FROSTC=new THREE.Color('#dff3ff');
+/* ---- fruit trees ---- */
+const treeReg=new Map(),machReg=new Map(),pestReg=new Set(),doneReg=new Set();
+function treeFruits(tr,now){const d=TREEF[tr.s];if(!d||now<tr.p+TREE_GROW)return -1;if(!d.s.includes(seasonAt(now)))return 0;return Math.min(TREE_MAX,Math.floor((now-Math.max(tr.lh||0,tr.p+TREE_GROW))/TREE_CYC))}
+function treeFn(s,n){const d=TREEF[s];return b=>{if(n<0){b.cyl(.04,.4,0,.2,0,'#8a5a35');b.sph(.2,0,.5,0,d.lf,1,1);b.sph(.13,.08,.62,.05,lighter(d.lf,.2));return}
+  b.cyl(.14,1.0,0,.5,0,'#8a5a35');b.cyl(.2,.2,0,.08,0,'#7a4e2d');b.sph(.75,0,1.55,0,d.lf,.85,.9);b.sph(.5,.45,1.25,.1,lighter(d.lf,.12),.9,.9);b.sph(.5,-.4,1.3,-.1,darker(d.lf,.92),.9,.9);b.sph(.4,0,1.95,0,lighter(d.lf,.2));
+  const fs=[[.5,1.55,.45],[-.45,1.4,.4],[.1,1.2,-.62],[-.35,1.75,-.3],[.35,1.8,.2],[0,1.15,.65]];for(let i=0;i<n*2;i++){const f=fs[i%6];b.sph(.11,f[0],f[1],f[2],d.col)}}}
+function visTree(k){const[x,z]=kxz(k),tr=W&&W.trees[k],have=treeReg.get(k);const want=tr&&TREEF[tr.s]?'tr_'+tr.s+'_'+treeFruits(tr,nowMs()):null;
+  if(have!==want){if(have)SETS.get(have).main.del(k);if(want){const p=want.split('_');const st=setFor(want,treeFn(p[1],+p[2]),{cap:90,hullT:.03});st.main.set(k,mat4(x+.5,0,z+.5,(hash(k)%628)/100,1));treeReg.set(k,want)}else treeReg.delete(k)}}
+function setTree(k,u){if(u)W.trees[k]=u;else delete W.trees[k];visTree(k);if(NET.role==='host')bcast({t:'op',o:['r',k,u]})}
+/* ---- machines ---- */
+function machFn(m){return b=>{switch(m){
+  case'keg':b.cyl(.36,.7,0,.38,0,'#b8793c');b.cyl(.38,.07,0,.2,0,'#6a6f7d');b.cyl(.38,.07,0,.58,0,'#6a6f7d');b.cyl(.14,.1,0,.76,0,'#8a5a35');b.box(.12,.1,.12,0,.5,.38,'#ffd23f');break;
+  case'jar':b.cyl(.3,.55,0,.3,0,'#cfe9f6');b.cyl(.2,.16,0,.62,0,'#c9783a');b.cyl(.22,.3,0,.3,0,'#ff9fb8');b.sph(.08,.1,.45,.1,'#ffd23f');break;
+  case'press':b.box(.8,.4,.7,0,.3,0,'#c98a4b');b.box(.6,.1,.5,0,.55,0,'#ffe27a');b.cyl(.04,.7,.32,.85,0,'#8a5a35');b.box(.7,.1,.14,0,1.2,0,'#8a5a35');b.cyl(.14,.3,0,.8,0,'#ffcf4a');break;
+  case'mayo':b.box(.7,.55,.6,0,.33,0,'#e8eef8');b.cyl(.2,.3,0,.8,0,'#ffffff');b.cone(.18,.25,0,1.05,0,'#ffe9a0');b.cyl(.06,.2,.2,.35,.32,'#9aa0ad',Math.PI/2);b.sph(.09,.2,.32,.4,'#ffd23f');break;
+  case'oil':b.box(.8,.5,.7,0,.28,0,'#8a6a46');b.cyl(.26,.4,0,.72,0,'#b8793c');b.cyl(.08,.5,0,1.1,0,'#6a6f7d');b.cyl(.12,.14,.4,.15,.3,'#6a6f7d',Math.PI/2);b.sph(.09,.45,.12,.4,'#ffd23f');break;
+  case'loom':for(const s of[-1,1])b.cyl(.05,1.1,s*.42,.55,0,'#8a5a35');b.box(.95,.07,.12,0,1.1,0,'#a8703c');b.box(.95,.07,.12,0,.35,0,'#a8703c');for(let i=0;i<6;i++)b.cyl(.012,.75,-.3+i*.12,.72,0,i%2?'#ff6fb5':'#fff6d8');b.box(.7,.1,.3,0,.18,.3,'#c98a4b');break;
+  case'hive':b.box(.55,.3,.55,0,.2,0,'#ffd23f');b.box(.55,.3,.55,0,.5,0,'#f2b92a');b.box(.6,.07,.6,0,.7,0,'#c98a4b');b.cone(.42,.25,0,.75,0,'#e8a038');b.box(.2,.12,.06,0,.2,.29,'#3d2a1a');break;
+  case'pond':b.cyl(.62,.2,0,.1,0,'#a9aebf');b.cyl(.5,.22,0,.12,0,'#4fb9ee');for(let i=0;i<5;i++){const a=i*1.26;b.sph(.12,Math.cos(a)*.56,.2,Math.sin(a)*.56,'#c9ceda',.6)}b.sph(.1,.08,.25,-.05,'#ff9a3d',.6,1.4);break}}}
+const machDoneSet=setFor('mach_done',b=>{b.sph(.14,0,0,0,'#ffd23f');b.sph(.07,0,.14,0,'#fff6a8')},{cap:60,cast:false,nohull:true}).main;
+function machState(mm,now){if(mm.m==='hive'){const el=now-(mm.l||now),n=Math.min(3,Math.floor(el/(12*60000)));return{ready:n>0,n,left:12*60000-(el%(12*60000))}}
+  if(mm.m==='pond'){const f=mm.f||0,n=f?Math.min(6,Math.floor((now-(mm.l||now))/(10*60000)*f)):0;return{ready:n>0,n,fish:f}}
+  if(!mm.o)return{idle:true};if(now>=mm.d)return{ready:true,n:1};return{busy:true,left:mm.d-now}}
+function visMach(k){const[x,z]=kxz(k),mm=W&&W.mach[k],have=machReg.get(k),want=mm&&MACH[mm.m]?'mach_'+mm.m:null;
+  if(have!==want){if(have)SETS.get(have).main.del(k);if(want){const st=setFor(want,machFn(mm.m),{cap:60,hullT:.03});st.main.set(k,mat4(x+.5,0,z+.5,(hash(k)%4)*1.57,1));machReg.set(k,want)}else machReg.delete(k)}
+  const rd=!!(mm&&MACH[mm.m]&&machState(mm,nowMs()).ready);if(rd&&!doneReg.has(k)){machDoneSet.set(k,mat4(x+.5,1.5,z+.5,0,1));doneReg.add(k)}else if(!rd&&doneReg.has(k)){machDoneSet.del(k);doneReg.delete(k)}}
+function setMach(k,u){if(u)W.mach[k]=u;else delete W.mach[k];visMach(k);if(NET.role==='host')bcast({t:'op',o:['m',k,u]})}
+function machRecipe(m,id){const it=ITEMS[id];if(!it)return null;const b=it.base||id,bi=ITEMS[b],fr=bi&&bi.fruit,cp=bi&&bi.cat==='crop'&&(CROPS[b]||TREEF[b]);
+  switch(m){
+  case'jar':return cp?{o:(fr?'jam_':'pickle_')+b,ms:10*60000}:null;
+  case'keg':if(!cp)return null;if(b==='hops')return{o:'beer',ms:30*60000};if(b==='rice')return{o:'rice_wine',ms:30*60000};return fr?{o:'wine_'+b,ms:30*60000}:{o:'juice_'+b,ms:15*60000};
+  case'press':return b==='milk'?{o:'cheese',ms:8*60000}:b==='goat_milk'?{o:'goat_cheese',ms:8*60000}:null;
+  case'mayo':return b==='egg'?{o:'mayo',ms:5*60000}:b==='duck_egg'?{o:'duck_mayo',ms:5*60000}:null;
+  case'oil':return b==='corn'||b==='sunflower'?{o:'oil',ms:12*60000}:b==='truffle'?{o:'truffle_oil',ms:12*60000}:null;
+  case'loom':return b==='wool'?{o:'cloth',ms:8*60000}:b==='alpaca_wool'?{o:'alpaca_cloth',ms:8*60000}:b==='angora'?{o:'angora_cloth',ms:8*60000}:null;
+  case'pond':return it.cat==='fish'?{pond:1}:null}return null}
+const fmtMin=ms=>{const m=Math.ceil(ms/60000);return m<=1?'<1 min':m+' min'};
+function openMachine(k){openP(()=>{const mm=W.mach[k];if(!mm||!MACH[mm.m])return{title:'MACHINE',html:'<div class="note">This machine is gone.</div>'};const d=MACH[mm.m],st=machState(mm,nowMs());let h=`<div class="lr cur"><div class="ico">${d.e}</div><div class="tx"><b>${d.n}</b><small>${d.desc}</small></div></div>`;
+  if(st.ready)h+=`<button class="btn green" data-a="mcol" data-q="1">${mm.m==='hive'?'🍯 Collect '+st.n+' honey':mm.m==='pond'?'🟠 Collect '+st.n+' roe':'✨ Collect '+ITEMS[mm.o].n}</button>`;
+  if(st.busy)h+=lrow('⏳',`Working on ${esc(ITEMS[mm.o].n)}`,`Ready in ${fmtMin(st.left)}`);
+  if(mm.m==='hive'&&!st.ready)h+=lrow('⏳','Making honey',`Next jar in ${fmtMin(st.left)}`);
+  if(mm.m==='pond')h+=lrow('🐟',`Fish in pond: ${mm.f||0}/6`,'Add fish from your backpack. They breed over time and lay roe.');
+  if(st.idle||mm.m==='pond'){const ids=Object.keys(SAVE.inv).filter(id=>SAVE.inv[id]>0&&ITEMS[id]&&machRecipe(mm.m,id));
+    h+=ids.length?'<div class="note" style="text-align:left"><b>Put in:</b></div>'+ids.map(id=>{const rc=machRecipe(mm.m,id);return lrow(iconHTML(id),`${esc(ITEMS[id].n)} ×${invN(id)}`,rc.pond?'Adds a fish to the pond':`Makes ${esc(ITEMS[rc.o].n)} (${fmtMin(rc.ms)})`,btnS('mload','Load',`data-id="${id}" data-q="1"`,'green'))}).join(''):(st.idle?'<div class="note">Nothing in your backpack fits this machine yet.</div>':'');}
+  h+=`<button class="btn ghost" data-a="mpick" data-q="1">🔨 Pick up machine</button>`;
+  return{title:d.n.toUpperCase(),wide:1,html:h}},
+ {mcol:async()=>{const[x,z]=kxz(k),r=await act('mcollect',{x,z,sk:skLv('farm')});applyResult(r);if(r.ok){SFX.harvest();stat('artisan',r.n||1);giveFx(r,x,z)}rePaint()},
+  mload:async d=>{const[x,z]=kxz(k);if(!invTake(d.id))return;const r=await act('mload',{x,z,id:d.id});if(!r.ok){invAdd(d.id,1);toast(r.msg||'Can’t do that');}else{applyResult(r);SFX.build()}rePaint()},
+  mpick:async()=>{const[x,z]=kxz(k),r=await act('mpick',{x,z});applyResult(r);if(r.ok){SFX.build();closeP()}else rePaint()}})}
+/* ---- orchard / machine / pest ops (host-authoritative) ---- */
+const treeOk=(x,z)=>inFarmTile(x,z)&&!blockedTile(x,z)&&!W.tiles[key(x,z)]&&!W.deco[key(x,z)];
+const machOk=(x,z)=>x>=0&&z>=0&&x<GW&&z<GH&&decoOk(x,z,'lamp');
+function hostExec2(kind,a,pid,now){
+  switch(kind){
+  case'fert':{const k=key(a.x,a.z),t=W.tiles[k];if(!t||!t.t||t.c)return{ok:0,msg:'Fertilize tilled, empty soil'};if(t.fl)return{ok:0,msg:'Already fertilized'};setTile(k,Object.assign({},t,{fl:a.f}),'plant');return{ok:1,consume:1,xp:2}}
+  case'shoo':{const k=key(a.x,a.z),t=W.tiles[k];if(!t||!t.pe)return{ok:0};const nt=Object.assign({},t);delete nt.pe;if(nt.c)nt.c=Object.assign({},nt.c,{l:now});setTile(k,nt,'harvest');return{ok:1,xp:4,sk:[['farm',3]]}}
+  case'tplant':{const k=key(a.x,a.z),d=TREEF[a.tree];if(!d)return{ok:0};if(!treeOk(a.x,a.z))return{ok:0,msg:'Saplings need a free farm tile'};setTree(k,{s:a.tree,p:now,lh:0});setTile(k,null,'plant');return{ok:1,consume:1,xp:3,sk:[['farm',4]]}}
+  case'shake':{const k=key(a.x,a.z),tr=W.trees[k];if(!tr)return{ok:0};const n=treeFruits(tr,now);if(n<0)return{ok:0,msg:'Still a sapling… '+fmtMin(tr.p+TREE_GROW-now)+' to grow'};if(n===0)return{ok:0,msg:'No ripe fruit right now'};setTree(k,Object.assign({},tr,{lh:now}));
+    const g={},qp=.05+(a.sk||0)*.02;for(let i=0;i<n;i++){const id=qid(tr.s,qRoll(qp));g[id]=(g[id]||0)+1}return{ok:1,give:Object.entries(g),xp:5*n,sk:[['farm',3*n],['forage',2*n]],n}}
+  case'tpick':{const k=key(a.x,a.z),tr=W.trees[k];if(!tr)return{ok:0};setTree(k,null);return{ok:1,give:[['sap_'+tr.s,1]]}}
+  case'mplace':{const k=key(a.x,a.z);if(!MACH[a.m]||!machOk(a.x,a.z))return{ok:0,msg:'Needs a free spot outdoors'};const o={m:a.m};if(a.m==='hive'||a.m==='pond')o.l=now;if(a.m==='pond')o.f=0;setMach(k,o);return{ok:1,consume:1,xp:2}}
+  case'mpick':{const k=key(a.x,a.z),mm=W.mach[k];if(!mm)return{ok:0};if(mm.o&&machState(mm,now).busy)return{ok:0,msg:'It’s still working!'};setMach(k,null);return{ok:1,give:[['m_'+mm.m,1]].concat(mm.o?[[mm.o,1]]:[])}}
+  case'mload':{const k=key(a.x,a.z),mm=W.mach[k];if(!mm||mm.m==='hive')return{ok:0,msg:'Not now'};const rc=machRecipe(mm.m,a.id);if(!rc)return{ok:0,msg:'That doesn’t fit in there'};
+    if(rc.pond){if((mm.f||0)>=6)return{ok:0,msg:'The pond is full'};setMach(k,Object.assign({},mm,{f:(mm.f||0)+1,l:mm.f?mm.l:now}));return{ok:1,consume:1,xp:3,sk:[['fish',3]]}}
+    if(mm.o)return{ok:0,msg:'Busy'};setMach(k,Object.assign({},mm,{o:rc.o,d:now+rc.ms}));return{ok:1,consume:1,xp:3,sk:[['cook',2]]}}
+  case'mcollect':{const k=key(a.x,a.z),mm=W.mach[k];if(!mm)return{ok:0};const st=machState(mm,now);if(!st.ready)return{ok:0,msg:'Not ready yet'};
+    if(mm.m==='hive'){setMach(k,Object.assign({},mm,{l:now}));return{ok:1,give:[['honey',st.n]],xp:4*st.n,n:st.n,sk:[['farm',2*st.n]]}}
+    if(mm.m==='pond'){const nm=Object.assign({},mm,{l:now});if((mm.f||0)<6&&Math.random()<.55)nm.f=(mm.f||0)+1;setMach(k,nm);return{ok:1,give:[['roe',st.n]],xp:5*st.n,n:st.n,sk:[['fish',3*st.n]]}}
+    const nm=Object.assign({},mm);const o=nm.o;delete nm.o;delete nm.d;setMach(k,nm);return{ok:1,give:[[o,1]],xp:6,n:1,sk:[['cook',3]]}}
+  case'breed':{const def=ANIMALS[a.type];if(!def||def.pet||def.ride)return{ok:0};const ad=W.animals.filter(x=>x.t===a.type&&hearts(x)>=3&&!isBaby(x,now));if(ad.length<2)return{ok:0,msg:'Needs two adults with 3+ hearts'};
+    if(W.animals.filter(x=>x.t===a.type).length>=capOf(a.type))return{ok:0,msg:'No room for a baby'};if(now-(W.lastBreed||0)<3*60000)return{ok:0,msg:'The parents need a few minutes to rest'};W.lastBreed=now;
+    const an={id:W.nextId++,t:a.type,x:23+Math.random()*3,z:10+Math.random()*3,fed:0,col:1,hp:0,pet:0,b:now,nm:rpick(ANAMES)};setAnimal(an);return{ok:1,name:an.nm,consume:2,xp:15,sk:[['farm',10]]}}
+  }return null}
+const ANAMES=['Daisy','Bean','Clover','Pip','Mochi','Nugget','Biscuit','Waffle','Pebble','Honey','Sunny','Tofu','Maple','Peanut','Button','Olive','Pickle','Noodle','Cocoa','Ziggy'];
+const capOf=type=>{const d=ANIMALS[type];return d.cap+(d.home==='barn'&&W.built.barn2?2:0)+(d.home==='coop'&&W.built.coop2?2:0)};
+const isBaby=(an,now)=>!!(an.b&&now<an.b+BABY_MS);
+function animalFed(an,now){const d=ANIMALS[an.t];return d.prod?!!(an.fed&&!an.col):!!(an.fed&&now<an.fed+d.cyc)}
+function animalReady(an,now){const d=ANIMALS[an.t];return !!(d&&d.prod&&an.fed&&!an.col&&now>=an.fed+d.cyc&&!isBaby(an,now))}
+function animalHappy(an,now){return clamp(hearts(an)*10+(animalFed(an,now)||an.col?25:0)+(now-(an.pet||0)<20*60000?25:0),0,100)}
+/* ---- pests, frost (host only) ---- */
+let envN=0,frostSlot=-1;
+function envTick(now){if(!W||isClient())return;forageTick(now);const se=seasonAt(now),wx=weatherAt(now);let growing=0,pests=0;const keys=Object.keys(W.tiles);
+  for(const k of keys){const t=W.tiles[k];if(t.c&&cropStage(t.c)<4)growing++;if(t.pe)pests++}
+  if(se!==3&&growing>=4&&pests<2+Math.floor(growing/25)&&Math.random()<.06){const scs=[];for(const k in W.deco)if(W.deco[k].i==='scarecrow')scs.push(kxz(k));
+    const cand=keys.filter(k=>{const t=W.tiles[k];return t.c&&cropStage(t.c)<4&&!t.pe});
+    if(cand.length){const k=cand[Math.random()*cand.length|0],[x,z]=kxz(k);if(!scs.some(s=>Math.hypot(s[0]-x,s[1]-z)<7))setTile(k,Object.assign({},W.tiles[k],{pe:now}),'')}}
+  for(const k of keys){const t=W.tiles[k];if(t.pe&&now-t.pe>10*60000){const nt=Object.assign({},t);delete nt.pe;if(t.c)nt.lc=t.c.id;delete nt.c;setTile(k,nt.t||nt.sp?nt:null,'harvest');if(G.mode==='play')toast('🐦 Crows ate a crop! Scarecrows keep pests away — shoo them quickly.')}}
+  if(wx==='frost'){const sl=Math.floor(now/SLOT_MS);if(sl!==frostSlot){frostSlot=sl;let n=0;for(const k of keys){const t=W.tiles[k];if(t.c&&!t.fb&&!isGH(k)&&!CROPS[t.c.id].s.includes(3)&&Math.random()<.5){setTile(k,Object.assign({},t,{fb:1}),'');n++}}if(n&&G.mode==='play')toast('🥶 Frost nipped some crops! Their quality will suffer. Greenhouse crops are safe.')}}
+  for(const k in W.trees)visTree(k);for(const k in W.mach)visMach(k)}
+/* pests: little crows */
+const pestSet=setFor('pest',b=>{b.sph(.14,0,.2,0,'#2a2a3a',.9,1,1.3);b.sph(.09,0,.32,.14,'#2a2a3a');b.cone(.03,.09,0,.31,.26,'#ffa23f',Math.PI/2);b.sph(.02,.04,.35,.2,'#fff');b.cone(.05,.14,0,.22,-.2,'#2a2a3a',-1.2)},{cap:40,hullT:.02}).main;
+function visPest(k,t){const on=!!(t&&t.pe),have=pestReg.has(k);if(on&&!have){const[x,z]=kxz(k);pestSet.set(k,mat4(x+.5,.28,z+.5,hash(k)%6,1));pestReg.add(k)}else if(!on&&have){pestSet.del(k);pestReg.delete(k)}}
+/* ---- animal models for the Ranch Valley ---- */
+const ANIM_SC={chicken:1,sheep:1.02,cow:1.08,duck:1,rabbit:1,goat:1,pig:1,alpaca:1,horse:1.05,dog:1,cat:1};
+function extraAnimal(type,M,leg,inner){let body,head=new THREE.Group();inner.add(head);const E=(x,y,z,c='#1d1b3a',r=.02)=>M(GSL,c,x,y,z,r,r,r,head);
+  switch(type){
+  case'duck':body=M(GS,'#fff3c8',0,.2,0,.17,.14,.22,inner,.015);head.position.set(0,.36,.17);M(GS,'#2e9e4f',0,0,0,.09,.09,.09,head,.012);M(GS,'#ff9a2a',0,-.015,.1,.06,.03,.07,head);E(-.05,.03,.06);E(.05,.03,.06);
+    for(const s of[-1,1])M(GS,'#f2e2a8',s*.15,.22,-.02,.04,.1,.14,inner);M(GC,'#f2e2a8',0,.28,-.22,.06,.1,.04,inner).rotation.x=-.9;for(const s of[-1,1])leg(s*.05,.08,0,.08,.011,'#ff9a2a');break;
+  case'rabbit':body=M(GS,'#f3efe8',0,.22,0,.15,.14,.2,inner,.015);head.position.set(0,.34,.18);M(GS,'#f3efe8',0,0,0,.1,.09,.1,head,.012);for(const s of[-1,1]){M(GS,'#f3efe8',s*.04,.15,-.01,.03,.12,.025,head);M(GS,'#ffc6d6',s*.04,.15,.0,.015,.09,.015,head)}E(-.05,.02,.08,'#d02a4a');E(.05,.02,.08,'#d02a4a');
+    M(GS,'#ffffff',0,.24,-.2,.06,.06,.06,inner);for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.08,.08,sz*.1,.08,.026,'#e8e2d8');break;
+  case'goat':body=M(GS,'#d8c9a8',0,.5,0,.2,.2,.34,inner,.02);head.position.set(0,.62,.36);M(GS,'#d8c9a8',0,0,.03,.1,.11,.14,head,.014);for(const s of[-1,1])M(GC,'#6a5a40',s*.05,.1,-.02,.03,.12,.03,head);M(GS,'#f2ead8',0,-.1,.08,.03,.07,.03,head);E(-.06,.02,.14);E(.06,.02,.14);
+    M(GC,'#d8c9a8',0,.6,-.3,.05,.1,.05,inner).rotation.x=-.8;for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.1,.28,sz*.18,.28,.03,'#8a7a5a');break;
+  case'pig':body=M(GS,'#ffb3c7',0,.32,0,.24,.22,.32,inner,.02);head.position.set(0,.36,.34);M(GS,'#ffb3c7',0,0,.02,.15,.14,.14,head,.016);M(GS,'#ff8fae',0,-.02,.14,.08,.06,.05,head);E(-.07,.04,.12);E(.07,.04,.12);for(const s of[-1,1])M(GS,'#ff9db8',s*.1,.1,-.02,.05,.07,.02,head);
+    M(GS,'#ff9db8',0,.38,-.32,.03,.03,.05,inner);for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.12,.17,sz*.16,.17,.04,'#ff9db8');break;
+  case'alpaca':body=M(GS,'#f3e7d0',0,.55,0,.2,.22,.34,inner,.02);M(GS,'#fff7e6',0,.66,0,.24,.15,.3,inner);M(GCY,'#f3e7d0',0,.85,.28,.06,.4,.06,inner).rotation.x=.3;head.position.set(0,1.08,.36);M(GS,'#f3e7d0',0,0,.04,.09,.1,.13,head,.014);M(GS,'#fffaf0',0,.1,-.02,.1,.07,.09,head);E(-.05,.03,.14);E(.05,.03,.14);
+    for(const s of[-1,1])M(GC,'#f3e7d0',s*.06,.12,-.02,.025,.09,.025,head);for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.1,.34,sz*.16,.34,.03,'#e8d8b8');break;
+  case'horse':body=M(GS,'#8a5a35',0,.75,0,.28,.3,.55,inner,.025);M(GS,'#c0392b',0,1.02,0,.25,.04,.28,inner);M(GCY,'#8a5a35',0,1.05,.5,.11,.55,.11,inner).rotation.x=.55;head.position.set(0,1.35,.72);M(GS,'#8a5a35',0,0,.08,.12,.13,.24,head,.016);M(GS,'#6a4426',0,-.05,.3,.08,.08,.08,head);E(-.07,.05,.14);E(.07,.05,.14);for(const s of[-1,1])M(GC,'#6a4426',s*.07,.13,-.05,.03,.1,.03,head);
+    M(GS,'#2a1a10',0,1.2,.36,.05,.28,.1,inner);M(GCY,'#2a1a10',0,.8,-.66,.04,.5,.04,inner).rotation.x=.4;for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.17,.5,sz*.4,.5,.05,'#6a4426');break;
+  case'dog':body=M(GS,'#d9a066',0,.3,0,.15,.15,.28,inner,.015);head.position.set(0,.42,.3);M(GS,'#d9a066',0,0,.03,.11,.11,.12,head,.014);M(GS,'#c88a50',0,-.03,.12,.06,.05,.07,head);M(GSL,'#1d1b3a',0,-.01,.18,.02,.02,.02,head);E(-.05,.03,.1);E(.05,.03,.1);for(const s of[-1,1])M(GS,'#8a5a35',s*.1,0,-.03,.04,.08,.03,head);
+    M(GCY,'#d9a066',0,.4,-.3,.025,.2,.025,inner).rotation.x=-.6;for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.08,.15,sz*.16,.15,.03,'#c88a50');break;
+  default:body=M(GS,'#ffa23f',0,.24,0,.12,.12,.22,inner,.015);head.position.set(0,.36,.22);M(GS,'#ffa23f',0,0,.02,.1,.09,.09,head,.012);for(const s of[-1,1])M(GC,'#ffa23f',s*.06,.1,0,.035,.07,.03,head);E(-.04,.02,.09);E(.04,.02,.09);M(GCY,'#ffa23f',0,.34,-.26,.02,.3,.02,inner).rotation.x=-1.0;for(const sx of[-1,1])for(const sz of[-1,1])leg(sx*.06,.12,sz*.12,.12,.025,'#e88a2a')}
+  return{body,head}}
+/* ---- animals panel (hearts, happiness, breeding) ---- */
+function openAnimals(){openP(()=>{const now=nowMs();const rows=W.animals.map(a=>{const d=ANIMALS[a.t]||ANIMALS.chicken,ready=animalReady(a,now),baby=isBaby(a,now),fed=animalFed(a,now),left=fed&&!ready&&d.prod?Math.ceil((a.fed+d.cyc-now)/60000):0;
+    const st=baby?`<span class="pill">👶 ${Math.ceil((a.b+BABY_MS-now)/60000)} min</span>`:ready?`<span class="pill g">${ITEMS[d.prod].e} Ready!</span>`:fed?(d.prod?`<span class="pill">${left} min</span>`:'<span class="pill g">Fed</span>'):`<span class="pill r">Hungry</span>`;
+    const hp=animalHappy(a,now);return lrow(d.e,`${esc(a.nm||d.n)} <small style="display:inline">· ${d.n}</small> ${st}`,`<span class="hearts">${'♥'.repeat(hearts(a))}${'♡'.repeat(5-hearts(a))}</span> · Happiness ${hp}%<div class="bar" style="height:8px"><i style="width:${hp}%;background:${hp>70?'var(--green)':hp>40?'var(--yellow)':'var(--pink)'}"></i></div>`)}).join('');
+  const br=Object.keys(ANIMALS).filter(t=>!ANIMALS[t].pet&&!ANIMALS[t].ride&&W.animals.filter(x=>x.t===t&&hearts(x)>=3&&!isBaby(x,now)).length>=2).map(t=>btnS('breed',`${ANIMALS[t].e} Breed (2 🌾)`,`data-t="${t}" data-q="1"`,'pink')).join(' ');
+  return{title:'YOUR ANIMALS',sub:'Feed hay, pet daily, collect goods. Happy animals give better quality!',wide:1,html:(br?`<div class="lr"><div class="ico">💞</div><div class="tx">Happy pairs can have a baby<small>Needs 2 adults with 3+ hearts and room in the barn.</small><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">${br}</div></div></div>`:'')+(rows||'<div class="note">No animals yet! Visit the General Store to adopt some.</div>')}},
+ {breed:async d=>{if(invN('hay')<2){SFX.no();toast('Breeding needs 2 hay');return}invTake('hay',2);const r=await act('breed',{type:d.t});if(!r.ok){invAdd('hay',2);toast(r.msg||'Not now')}else{applyResult(r);SFX.lvl();toast(`${ANIMALS[d.t].e} A baby ${ANIMALS[d.t].n.toLowerCase()} named ${r.name} was born!`,3200);stat('breed')}rePaint()}})}
+/* ---- riding ---- */
+function mountMesh(type){const m=makeAnimal(type);scene.remove(m.g);m.g.position.set(0,-.55,0);return m}
+function startRide(an){if(G.ride||G.inside)return;G.ride=an.id;stat('ride');const o=animalObjs.get(an.id);if(o)o.g.visible=false;ME.mount=mountMesh(an.t);ME.av.yaw.add(ME.mount.g);ME.av.yaw.position.y=.6;SFX.pet();toast('🐴 Giddy up! Faster travel. Press the button again to hop off.',2800)}
+function stopRide(){if(!G.ride)return;const o=animalObjs.get(G.ride);if(o){o.g.visible=true;const rt=animRT.get(G.ride);if(rt){rt.x=rt.rx=rt.tx=clamp(ME.x,PA.x0,PA.x1);rt.z=rt.rz=rt.tz=clamp(ME.z,PA.z0,PA.z1)}}
+  if(ME.mount){ME.av.yaw.remove(ME.mount.g);ME.mount=null}ME.av.yaw.position.y=0;G.ride=0}
+function updRide(dt,t){if(!ME.mount)return;const mv=ME.moving,ph=t*10;ME.mount.legs.forEach((l,i)=>l.rotation.x=mv?Math.sin(ph+(i%2||(i>>1&1)?Math.PI:0))*.6:0);ME.mount.inner.position.y=mv?Math.abs(Math.sin(ph))*.05:0}
+/* ---- misc helpers for the upgrade ---- */
+let SHOP_SEASON=true;
+SFX.thunder=()=>{noise(1.3,.35,380);beep(70,1,'sawtooth',.05,-35)};
+const sellMul=it=>1+(perkOn('farm10a')&&(it.cat==='crop'||it.cat==='animal'||it.cat==='artisan')?.1:0)+(perkOn('cook5b')&&it.cat==='meal'?.15:0)+(perkOn('fish5b')&&it.cat==='fish'?.15:0)+(SAVE.role==='angler'&&it.cat==='fish'?.05:0)+(perkOn('forage10a')&&it.forage?.25:0);
+const cropHave=id=>{let n=invN(id);for(let q=1;q<=3;q++)n+=invN(id+'~'+q);return n};
+function takeAnyQ(id,n){if(cropHave(id)<n)return false;for(const v of[id,id+'~1',id+'~2',id+'~3']){const h=invN(v);const t=Math.min(h,n);if(t>0){invTake(v,t);n-=t}if(n<=0)break}return true}
+function refreshDyn(){if(!W)return;if(builtGroups.festG)builtGroups.festG.visible=festState(nowMs()).on;for(const k in W.trees)visTree(k);for(const k in W.mach)visMach(k)}
+function remoteRideSync(p){if(p.ride&&!p.mount){p.mount=mountMesh('horse');p.av.yaw.add(p.mount.g);p.av.yaw.position.y=.6}else if(!p.ride&&p.mount){p.av.yaw.remove(p.mount.g);p.mount=null;p.av.yaw.position.y=0}if(p.mount&&p.mount.legs)p.mount.legs.forEach((l,i)=>l.rotation.x=p.moving?Math.sin(G.t*10+(i%2||(i>>1&1)?Math.PI:0))*.6:0)}
+function shopList(ids){return ids.map(id=>{const it=ITEMS[id],lk=(it.lvl||1)>SAVE.lvl;return lrow(iconHTML(id),esc(it.n),(lk?`Unlocks at level ${it.lvl} · `:'')+(it.desc||'')+` · you have ${invN(id)}`,lk?'<span class="pill">🔒</span>':`<div style="display:flex;gap:6px"><button class="btn sm green" data-a="buy" data-id="${id}" data-n="1" data-q="1">${it.buy} 💰</button>${it.cat==='misc'||id==='wood'?`<button class="btn sm" data-a="buy" data-id="${id}" data-n="5" data-q="1">×5</button>`:''}</div>`)}).join('')}
+Object.assign(LVL_UNLOCK,{2:'Scythe, Cabbage, Ducks, Basic Fertilizer & more seeds',3:'Sprinkler, Sheep, Dogs & Cats, Preserves Jar, Corn & Strawberries',4:'Pickaxe, Cows, Goats, Cheese Press, Quality Fertilizer',5:'Watermelon, Rabbits, Keg, Oil Press & Peach trees',6:'Pigs, Quality Sprinkler, Fish Pond & Pineapple',7:'Alpacas',8:'Horses (need a Stable), Pomegranates & Piano'});
+function buildDeepProps(){
+  {const g=new THREE.Group(),b=new Bld();b.cyl(.07,1.3,0,.65,0,'#8a5a35');bldMeshes(b,.02,g,true,null);const s=signMesh('NORTH FIELD',1.9,.42,'#fff6d8','#1d1b3a','');s.position.set(0,1.25,.08);g.add(s);g.position.set(16.5,0,6.4);scene.add(g);builtGroups.fieldLot=g;
+   const f=new THREE.Mesh(new THREE.PlaneGeometry(9,5),new THREE.MeshToonMaterial({color:'#9bd05e',gradientMap:grad}));f.rotation.x=-Math.PI/2;f.position.set(16.5,.012,3.5);f.receiveShadow=true;f.visible=false;scene.add(f);builtGroups.fieldG=f}}
+/* ---- skills panel ---- */
+function openSkills(){stat('skills');openP(()=>{let h='';for(const s in SKILLS){const d=SKILLS[s],l=skLv(s),x=SAVE.sk[s]||0,nx=l>=10?null:SK_XP[l],pv=SK_XP[l-1]||0;
+  h+=lrow(d.e,`${d.n} <span class="pill g">Lv ${l}${l>=10?' MAX':''}</span>`,`${nx?`${x-pv}/${nx-pv} XP`:'Maxed out!'}<div class="bar"><i style="width:${nx?(x-pv)/(nx-pv)*100:100}%"></i></div>`);
+  for(const lv of[5,10]){if(l<lv)continue;const ks=[s+lv+'a',s+lv+'b'],ch=ks.find(k=>SAVE.perk[k]);
+   if(ch)h+=`<div class="lr done"><div class="ico">✅</div><div class="tx"><b>${PERKS[ch][0]}</b><small>${PERKS[ch][1]}</small></div></div>`;
+   else h+=`<div class="note" style="text-align:left"><b>Pick a level-${lv} ${d.n} perk:</b></div>`+ks.map(k=>`<div class="lr cur"><div class="tx"><b>${PERKS[k][0]}</b><small>${PERKS[k][1]}</small></div>${btnS('perk','Pick',`data-k="${k}" data-q="1"`,'green')}</div>`).join('')}}
+  return{title:'SKILLS',sub:'Skills grow as you play. Perks unlock at level 5 and 10!',wide:1,html:h}},
+ {perk:d=>{const pre=d.k.slice(0,-1);if(Object.keys(SAVE.perk).some(k=>k.startsWith(pre)))return;SAVE.perk[d.k]=1;SFX.lvl();toast('Perk learned: '+PERKS[d.k][0]);rePaint()}})}
+/* ================= DEEP UPGRADE 2: forage, crafting, deep mine, festivals, friends, achievements ================= */
+/* ---- forage ---- */
+const FORAGE=[[['f_daffodil','Daffodil','🌼',30],['f_leek','Wild Leek','🌱',35]],[['f_berry','Wild Berries','🫐',45],['f_herb','Sun Herb','🌿',40]],[['f_mushroom','Mushroom','🍄',60],['f_nut','Hazelnut','🌰',50]],[['f_snowdrop','Snowdrop','❄️',55],['f_crystal','Winter Crystal','💠',80]]];
+for(const se of FORAGE)for(const[id,n,e,p] of se)reg(id,{n,e,cat:'misc',price:p,forage:1,desc:'Foraged in the meadow.'});
+reg('bouquet',{n:'Bouquet',e:'💐',cat:'misc',price:150,buy:300,lvl:3,desc:'A romantic gift. Gives a villager at 8+ hearts the chance to become your partner.'});
+reg('sword',{n:'Sword',tool:1,cat:'tool',e:'⚔️',buy:350,lvl:4,price:0,desc:'Fight monsters in the Deep Mine'});
+TOOLFN.sword=b=>{b.cyl(.026,.3,0,0,.15,'#8a5a35',Math.PI/2);b.box(.2,.04,.05,0,0,.32,'#c0a040');b.box(.06,.02,.7,0,0,.7,'#dfe6f2');b.cone(.03,.15,0,0,1.1,'#dfe6f2',Math.PI/2)};
+SWING_KIND.sword='chop';
+const forageReg=new Set();
+const fgT=tpl('forage_dot',b=>{b.sph(.16,0,.12,0,'#ffffff',.75);b.sph(.07,.05,.24,.04,'#ffffff')},.02);
+const forageSet=new InstSet(fgT.geo,matVC,fgT.hull,80,false,true);
+function visForage(k){const f=W&&W.forage[k],has=forageReg.has(k);if(f&&!has){const[x,z]=kxz(k);const it=FORAGE.flat().find(q=>q[0]===f.i);forageSet.set(k,mat4(x+.5,0,z+.5,hash(k)%6,1),_dc.set(f.i==='wood'?'#c98a4b':f.i==='fiber'?'#9ad06a':['#ffd23f','#ff6fb5','#ff9a3d','#9fe0ff'][FORAGE.findIndex(se=>se.some(q=>q[0]===f.i))]||'#fff'));forageReg.add(k)}else if(!f&&has){forageSet.del(k);forageReg.delete(k)}}
+function setForage(k,u){if(u)W.forage[k]=u;else delete W.forage[k];visForage(k);if(NET.role==='host')bcast({t:'op',o:['f',k,u]})}
+function forageTick(now){const dk=dayKey(now);if(W.fday===dk)return;W.fday=dk;for(const k of Object.keys(W.forage))setForage(k,null);const se=seasonAt(now),pool=FORAGE[se].map(q=>q[0]).concat(['wood','fiber']);let n=0,tries=0;
+  while(n<14&&tries++<400){const x=1+Math.floor(Math.random()*44),z=1+Math.floor(Math.random()*23),k=key(x,z);if(blockedTile(x,z)||FARMZ[I_(x,z)]||W.forage[k]||TYPE[I_(x,z)]!==0||STATION.has(k))continue;setForage(k,{i:pool[Math.random()*pool.length|0]});n++}}
+/* ---- more host ops ---- */
+const hostExec2old=hostExec2;
+hostExec2=function(kind,a,pid,now){const r=hostExec2old(kind,a,pid,now);if(r)return r;
+  switch(kind){
+  case'gather':{const k=key(a.x,a.z),f=W.forage[k];if(!f)return{ok:0,msg:'Nothing here'};setForage(k,null);let n=1+(a.p?1:0)+(a.b?1:0);return{ok:1,give:[[f.i,n]],xp:3,sk:[['forage',8]],n}}
+  case'cput':{const id=String(a.id);if(!ITEMS[id]||ITEMS[id].tool)return{ok:0};const n=clamp(a.n|0,1,999);W.chest[id]=(W.chest[id]||0)+n;if(NET.role==='host')bcast({t:'op',o:['c',id,W.chest[id]]});return{ok:1}}
+  case'ctake':{const id=String(a.id),n=clamp(a.n|0,1,999);const h=W.chest[id]||0;if(h<n)return{ok:0,msg:'Not enough in the chest'};W.chest[id]=h-n;if(!W.chest[id])delete W.chest[id];if(NET.role==='host')bcast({t:'op',o:['c',id,W.chest[id]||0]});return{ok:1,give:[[id,n]]}}
+  }return null};
+function visFestive(){}
+/* ---- crafting ---- */
+const CRAFT=[{id:'fert_b',m:{hay:3,fiber:2}},{id:'fert_s',m:{hay:4,copper:1}},{id:'fert_q',m:{fert_b:2,egg:1}},{id:'sprinkler',m:{copper:2,iron:1}},{id:'sprinkler2',m:{iron:2,gold:1,sprinkler:1}},{id:'scarecrow',m:{wood:8,fiber:6,hay:2}},
+ {id:'fence',m:{wood:3},n:3},{id:'path_stone',m:{stone:2},n:4},{id:'path_wood',m:{wood:2},n:3},{id:'lamp',m:{wood:4,copper:1}},{id:'bench',m:{wood:10,iron:1}},{id:'haybale',m:{hay:6}},{id:'hedge',m:{fiber:4,wood:1}}].concat(Object.keys(MACH).map(k=>({id:'m_'+k,m:MACH[k].mats})));
+function openCraft(){openP(()=>{const rows=CRAFT.map(c=>{const it=ITEMS[c.id],ok=Object.entries(c.m).every(([i,n])=>invN(i)>=n),need=Object.entries(c.m).map(([i,n])=>`<span class="pill ${invN(i)>=n?'g':'r'}">${n}× ${ITEMS[i].n} (${invN(i)})</span>`).join('');
+   return lrow(iconHTML(c.id),`${esc(it.n)}${c.n?' ×'+c.n:''}`,`${need}`,btnS('craft','Craft',`data-id="${c.id}" data-q="1"`,ok?'green':'dis'))}).join('');
+  return{title:'CRAFTING',sub:'Wood from foraging or the General Store. Ore from the mine.',wide:1,html:rows}},
+ {craft:d=>{const c=CRAFT.find(x=>x.id===d.id);if(!c||!Object.entries(c.m).every(([i,n])=>invN(i)>=n)){SFX.no();return}for(const[i,n] of Object.entries(c.m))invTake(i,n);invAdd(c.id,c.n||1);SFX.build();stat('craft');addXp(4);skillXp('cook',1);toast(`🔨 Crafted ${ITEMS[c.id].n}!`);rePaint()}})}
+/* ---- tool upgrades ---- */
+const UPG={hoe:[[500,{copper:5}],[1500,{iron:5}],[4000,{gold:5}]],can:[[500,{copper:5}],[1500,{iron:5}],[4000,{gold:5}]],pickaxe:[[600,{copper:5}],[1800,{iron:6}],[4500,{gold:6}]],rod:[[500,{copper:4}],[1500,{iron:4}],[4000,{gold:4}]],sword:[[700,{copper:6}],[2000,{iron:6}],[5000,{gold:6}]]};
+const TIERN=['Basic','Copper','Iron','Gold'];
+const toolTier=id=>(SAVE.tl&&SAVE.tl[id])|0;
+function upgradeRows(){return Object.keys(UPG).filter(id=>invN(id)>0).map(id=>{const t=toolTier(id),it=ITEMS[id];if(t>=3)return lrow(iconHTML(id),`${it.n} <span class="pill g">Gold</span>`,'Fully upgraded!');const[cost,mats]=UPG[id][t],ok=SAVE.coins>=cost&&Object.entries(mats).every(([i,n])=>invN(i)>=n);
+  const eff={hoe:'Tills a longer line',can:'Waters a longer line',pickaxe:'+1 ore from every swing',rod:'Fish bite faster',sword:'More damage in the deep mine'}[id];
+  return lrow(iconHTML(id),`${it.n} <span class="pill">${TIERN[t]}</span> ➜ ${TIERN[t+1]}`,`${eff} · ${cost} 💰 ${Object.entries(mats).map(([i,n])=>`<span class="pill ${invN(i)>=n?'g':'r'}">${n}× ${ITEMS[i].n}</span>`).join('')}`,btnS('upg','Upgrade',`data-id="${id}" data-q="1"`,ok?'green':'dis'))}).join('')}
+/* ---- deep mine (turn-based descent: monsters, ores, floors) ---- */
+const MONST=[['Green Slime','🟢'],['Cave Bat','🦇'],['Rock Crab','🦀'],['Dust Sprite','👻'],['Stone Golem','🗿'],['Magma Slug','🔥']];
+function openDeepMine(){let fl=1,mon=null,log='You step into the dark mine…',dead=false;const mx=()=>60+skLv('combat')*8+toolTier('sword')*10+(perkOn('mine10b')?30:0)+(perkOn('combat5b')?25:0);let hp=mx();
+  const dmg=()=>Math.round((invN('sword')?7+toolTier('sword')*3:3)*(1+skLv('combat')*.06)*(perkOn('combat5a')?1.25:1)*(perkOn('combat10a')?1.5:1));
+  const mk=()=>{const t=MONST[Math.min(MONST.length-1,Math.floor(Math.random()*Math.min(MONST.length,1+fl/3)))],h=12+fl*7;return{n:t[0],e:t[1],hp:h,mh:h,at:2+fl*1.3}};
+  const ore=()=>{const p=['stone','stone','coal'];if(fl>=1)p.push('copper');if(fl>=5)p.push('iron');if(fl>=10||perkOn('mine5b'))p.push('gold');if(fl>=15||perkOn('mine5b'))p.push('gem');return rpick(p)};
+  const hit=()=>{if(!mon)return;const a=Math.max(1,Math.round(mon.at*(buffOn('def')?.7:1)*(.7+Math.random()*.6)));hp-=a;return a};
+  const lose=()=>{if(hp>0)return;dead=true;const lost=Math.floor(SAVE.coins*.1);SAVE.coins-=lost;updHud();mon=null;log=`You passed out on floor ${fl}! A kind blob carried you home. (-${lost} 💰)`;SAVE.cave.best=Math.max(SAVE.cave.best|0,fl)};
+  openP(()=>{const m=mon;const bars=`<div style="font-size:40px;text-align:center;line-height:1.1;margin-bottom:2px">${m?m.e:(dead?'😵':'⛏️🪨💎')}</div><div style="display:flex;gap:10px"><div style="flex:1"><b>❤️ ${Math.max(0,hp)}/${mx()}</b><div class="bar"><i style="width:${Math.max(0,hp)/mx()*100}%;background:var(--pink)"></i></div></div>${m?`<div style="flex:1"><b>${m.e} ${m.n} ${Math.max(0,m.hp)}/${m.mh}</b><div class="bar"><i style="width:${Math.max(0,m.hp)/m.mh*100}%;background:#9a6bd8"></i></div></div>`:''}</div>`;
+   const meals=Object.keys(SAVE.inv).find(id=>ITEMS[id]&&ITEMS[id].cat==='meal'&&SAVE.inv[id]>0);
+   let acts='';if(dead)acts='<button class="btn" data-a="close">GO HOME</button>';else if(m)acts=`${btnS('fight','⚔️ Attack ('+dmg()+')','','pink')}${btnS('flee','🏃 Run away','','ghost')}`;else acts=`${btnS('mine','⛏️ Mine rocks','',invN('pickaxe')?'green':'dis')}${btnS('search','🔦 Look for the ladder','','blue')}${btnS('heal',meals?'🍽️ Eat '+ITEMS[meals].n:'🍽️ No food','',meals?'':'dis')}`;
+   return{title:'DEEP MINE · FLOOR '+fl,sub:`Deepest floor: ${Math.max(SAVE.cave.best|0,fl)} · ${invN('sword')?'Sword '+TIERN[toolTier('sword')]:'No sword! (General Store)'}`,wide:1,foot:dead?'':'<button class="btn ghost" data-a="close">🚪 LEAVE THE MINE</button>',html:`${bars}<div class="speech" style="margin-top:8px">${esc(log)}</div><div class="row2" style="flex-wrap:wrap;margin-top:6px">${acts}</div>`}},
+  {mine:()=>{if(mon||dead)return;if(!invN('pickaxe')){toast('Buy a pickaxe first');return}SFX.mine();const o=ore(),n=1+(perkOn('mine5a')?1:0)+toolTier('pickaxe')+(buffOn('mine')?1:0)+(SAVE.role==='miner'?1:0)+(Math.random()<.4?1:0);invAdd(o,n);skillXp('mine',4+fl);stat('mine');addXp(3);log=`You mined ${n}× ${ITEMS[o].n}.`;
+    if(Math.random()<.28){mon=mk();log+=` A ${mon.n} ambushes you!`}rePaint()},
+   search:()=>{if(mon||dead)return;if(Math.random()<.45){fl++;SAVE.cave.best=Math.max(SAVE.cave.best|0,fl);SFX.lvl();log=`You found the ladder! Welcome to floor ${fl}.`;if(fl%5===0)log+=' A sparkling vein glints nearby…';stat('floor');addXp(5+fl)}else{SFX.click();log='Dark tunnels… no ladder yet.';if(Math.random()<.4){mon=mk();log+=` A ${mon.n} appears!`}}rePaint()},
+   fight:()=>{if(!mon||dead)return;SFX.swing();const d=dmg();mon.hp-=d;log=`You hit the ${mon.n} for ${d}.`;if(mon.hp<=0){const c=6*fl+Math.floor(Math.random()*10);addCoins(c);skillXp('combat',6+fl*2);addXp(4+fl);stat('kills');log=`The ${mon.n} is defeated! +${c} 💰`;if(Math.random()<.3){const o=ore();invAdd(o,1);log+=` It dropped ${ITEMS[o].n}.`}if(perkOn('combat10b'))hp=Math.min(mx(),hp+6);mon=null;SFX.coin()}else{const a=hit();log+=` It hits back for ${a}!`;SFX.no();lose()}rePaint()},
+   flee:()=>{if(!mon||dead)return;if(Math.random()<.65){mon=null;log='You escaped!'}else{const a=hit();log=`You couldn’t get away! -${a}`;lose()}rePaint()},
+   heal:()=>{const id=Object.keys(SAVE.inv).find(i=>ITEMS[i]&&ITEMS[i].cat==='meal'&&SAVE.inv[i]>0);if(!id||dead)return;invTake(id);hp=Math.min(mx(),hp+Math.round(mx()*.5));SFX.eat();log=`You ate ${ITEMS[id].n} and feel better.`;rePaint()}})}
+/* ---- festivals ---- */
+const FEST=[{n:'Egg Hunt',e:'🥚',d:'Find hidden eggs around the plaza.'},{n:'Flower Dance',e:'🌸',d:'Follow the dance steps in order.'},{n:'Harvest Fair',e:'🎃',d:'Show your best produce to the judges.'},{n:'Ice Festival',e:'🧊',d:'Ice-fishing contest: stop the line in the green zone.'}];
+function festState(t){const se=seasonAt(t),dn=Math.floor((t-W.epoch)/864e5)%3+1,yr=Math.floor(Math.floor((t-W.epoch)/SEASON_MS)/4);return{se,on:dn===2,yr,f:FEST[se],id:'f'+se+'_'+yr}}
+function openFestival(){const fs=festState(nowMs());openP(()=>{const done=SAVE.fest[fs.id];
+  if(!fs.on)return{title:'FESTIVAL SQUARE',sub:'Every season has a festival on day 2.',html:`<div class="lr"><div class="ico">${fs.f.e}</div><div class="tx"><b>${fs.f.n}</b> — ${SEASONS[fs.se]} day 2<small>${fs.f.d} Come back then!</small></div></div><div class="note">Today is day ${Math.floor((nowMs()-W.epoch)/864e5)%3+1} of 3.</div>`};
+  return{title:fs.f.n.toUpperCase(),sub:'🎉 It’s festival day!',wide:1,html:`<div class="lr cur"><div class="ico">${fs.f.e}</div><div class="tx"><b>${fs.f.n}</b><small>${fs.f.d}${done?' · You already won this year’s prize!':''}</small></div>${btnS('play','Play!','data-q="1"',done?'ghost':'green')}</div><div class="note">Best result earns coins, XP and a seasonal treasure. Once per festival.</div>`}},
+ {play:()=>festGame(fs)})}
+function festReward(fs,score,max){const k=score/max;SAVE.fest[fs.id]=Math.max(SAVE.fest[fs.id]||0,1);const base=Math.round((120+k*480)*(1+skLv('farm')*.04));addCoins(base);addXp(Math.round(20+k*40));stat('festival');const pr=[['honey',1],['cheese',1],['wine_grapes',1],['gem',1]][fs.se];if(k>=.6)invAdd(pr[0],pr[1]);SFX.lvl();return`🏆 Score ${score}/${max}: +${base} 💰${k>=.6?' + '+ITEMS[pr[0]].n:''}`}
+function festGame(fs){const R=Math.random;
+  if(fs.se===0){const eggs=new Set();while(eggs.size<5)eggs.add(R()*12|0);const seen=new Set();let tries=9,found=0;openP(()=>{const done=tries<=0;let g='<div class="grid" style="grid-template-columns:repeat(4,1fr)">';for(let i=0;i<12;i++){const f=seen.has(i);g+=`<div class="cell ${f?'dim':''}" data-a="dig" data-i="${i}" data-q="1" style="min-height:62px"><div class="ci">${f?(eggs.has(i)?'🥚':'🌿'):'🧺'}</div></div>`}g+='</div>';
+     if(done&&!P.rw)P.rw=festReward(fs,found,5);return{title:'EGG HUNT',sub:`Eggs found ${found}/5 · Baskets left ${Math.max(0,tries)}`,wide:1,html:g+(done?`<div class="speech">${P.rw}</div>`:'<div class="note">Tap baskets to look underneath!</div>')}},{dig:d=>{const i=+d.i;if(tries<=0||seen.has(i))return;seen.add(i);tries--;if(eggs.has(i)){found++;SFX.coin()}else SFX.click();rePaint()}});return}
+  if(fs.se===1){const seq=[];for(let i=0;i<5;i++)seq.push(R()*4|0);let step=0,showing=true,score=0,lit=-1;const fl=['🌷','🌼','🌸','🌺'];
+    const run=()=>{showing=true;let i=0;const iv=setInterval(()=>{if(!P||P.dance!==true){clearInterval(iv);return}if(i>=seq.length){clearInterval(iv);lit=-1;showing=false;rePaint();return}lit=seq[i++];rePaint();setTimeout(()=>{if(P&&P.dance){lit=-1;rePaint()}},350)},650)};
+    openP(()=>{let g='<div class="grid" style="grid-template-columns:repeat(4,1fr)">'+fl.map((f,i)=>`<div class="cell ${lit===i?'sel':''}" data-a="step" data-i="${i}" data-q="1" style="min-height:70px"><div class="ci" style="font-size:36px;height:50px">${f}</div></div>`).join('')+'</div>';
+      if(step>=seq.length&&!P.rw)P.rw=festReward(fs,seq.length,5);return{title:'FLOWER DANCE',sub:showing?'Watch the dance…':`Repeat the steps! ${step}/${seq.length}`,wide:1,html:g+(P.rw?`<div class="speech">${P.rw}</div>`:'')}},{step:d=>{if(showing||step>=seq.length||P.rw)return;if(+d.i===seq[step]){step++;SFX.coin();rePaint()}else{SFX.no();P.rw=festReward(fs,step,5);rePaint()}}});P.dance=true;run();return}
+  if(fs.se===2){const picks=[];const ids=()=>Object.keys(SAVE.inv).filter(id=>SAVE.inv[id]>0&&ITEMS[id]&&['crop','artisan','animal','fish'].includes(ITEMS[id].cat)).sort((a,b)=>ITEMS[b].price-ITEMS[a].price).slice(0,18);
+    openP(()=>{const l=ids();const sc=()=>{let v=0;const cats=new Set();for(const id of picks){v+=ITEMS[id].price/12+(ITEMS[id].q||0)*6;cats.add(ITEMS[id].cat)}return Math.min(40,Math.round(v+cats.size*3))};
+     if(P.rw)return{title:'HARVEST FAIR',wide:1,html:`<div class="speech">${P.rw}</div>`};
+     return{title:'HARVEST FAIR',sub:`Pick up to 5 items · Judges’ score ${sc()}/40`,wide:1,foot:`<button class="btn green" data-a="show">SHOW THEM!</button>`,html:`<div class="grid">${l.map(id=>cell(id,picks.includes(id)?'sel':'')).join('')||'<div class="note">Bring crops, goods or fish to show off!</div>'}</div>`}},
+     {item:d=>{const i=picks.indexOf(d.id);if(i>=0)picks.splice(i,1);else if(picks.length<5)picks.push(d.id);rePaint()},show:()=>{if(!picks.length){toast('Pick something to show first');return}for(const id of picks)invTake(id);let v=0;const cats=new Set();for(const id of picks){v+=ITEMS[id].price/12+(ITEMS[id].q||0)*6;cats.add(ITEMS[id].cat)}P.rw=festReward(fs,Math.min(40,Math.round(v+cats.size*3)),40);rePaint()}});return}
+  let casts=5,total=0,pos=0,dir=1,iv=null,zone=[R()*.5+.15,.22];openP(()=>({title:'ICE FESTIVAL',sub:`Casts left ${casts} · Points ${total}`,wide:1,onClose:0,html:`<div style="position:relative;height:40px;border:3px solid var(--ink);border-radius:12px;background:#bfe9ff;overflow:hidden;margin:8px 0"><div style="position:absolute;left:${zone[0]*100}%;width:${zone[1]*100}%;top:0;bottom:0;background:rgba(126,227,106,.85)"></div><div id="icepos" style="position:absolute;left:${pos*100}%;top:0;bottom:0;width:10px;background:var(--pink);border:2px solid var(--ink)"></div></div>${P.rw?`<div class="speech">${P.rw}</div>`:`<button class="btn pink" data-a="stop" data-q="1">🎣 REEL!</button>`}`}),
+   {stop:()=>{if(casts<=0)return;const hitp=pos>=zone[0]&&pos<=zone[0]+zone[1];total+=hitp?(Math.abs(pos-(zone[0]+zone[1]/2))<.04?3:2):0;hitp?SFX.catchf():SFX.no();casts--;zone=[R()*.55+.1,Math.max(.1,.22-(5-casts)*.02)];if(casts<=0){clearInterval(iv);P.rw=festReward(fs,total,15)}rePaint()}});
+  P.onClose=()=>clearInterval(iv);iv=setInterval(()=>{if(!P||casts<=0){clearInterval(iv);return}pos+=dir*.045;if(pos>=.95){pos=.95;dir=-1}if(pos<=0){pos=0;dir=1}const e=$('icepos');if(e)e.style.left=(pos*100)+'%'},50)}
+/* ---- extra decor models ---- */
+function decoDefX(type,v){switch(type){
+ case'hedge':return['hedge',b=>{b.box(.95,.8,.7,0,.4,0,'#4fae45');b.sph(.2,-.3,.82,0,'#5fc055',.8);b.sph(.2,.3,.82,.05,'#5fc055',.8);b.sph(.07,.2,.7,.35,['#ff6fb5','#ffd23f'][v%2])},{}];
+ case'arch':return['arch',b=>{for(const s of[-1,1])b.cyl(.07,1.8,s*.5,.9,0,'#c98a4b');b.add(b.m,GTOR,'#c98a4b',0,1.7,0,.5,.5,.12,0,0,0);for(let i=0;i<7;i++){const a=i/6*Math.PI;b.sph(.09,Math.cos(a)*.52,1.7+Math.sin(a)*.5,0,FLC[i%6])}},{}];
+ case'statue':return['statue',b=>{b.box(.8,.4,.8,0,.2,0,'#b9bfcb');b.sph(.34,0,.75,0,'#cfd5e2',1.1,1);b.sph(.05,-.1,.85,.3,'#1d1b3a');b.sph(.05,.1,.85,.3,'#1d1b3a')},{}];
+ case'birdbath':return['birdbath',b=>{b.cyl(.14,.8,0,.4,0,'#cfd3e8');b.cyl(.45,.14,0,.85,0,'#e8ecff');b.cyl(.36,.05,0,.93,0,'#6fd3ff');b.sph(.07,.1,1.0,0,'#ffd23f')},{}];
+ case'mailbox':return['mailbox',b=>{b.cyl(.05,1.0,0,.5,0,'#8a5a35');b.box(.5,.3,.3,0,1.1,0,'#e0523d');b.box(.05,.2,.05,.28,1.2,0,'#ffd23f')},{}];
+ case'haybale':return['haybale',b=>{b.cyl(.42,.7,0,.42,0,'#e8c860',0,0,Math.PI/2);b.cyl(.43,.06,0,.42,.2,'#8a5a35',0,0,Math.PI/2)},{}]}return null}
+/* ---- achievements ---- */
+const colN=k=>Object.keys(SAVE.col[k]||{}).length,maxSk=()=>Math.max(...Object.keys(SKILLS).map(skLv)),stN=k=>SAVE.st[k]||0;
+const ACH=[['a_h100','Green Thumb: harvest 100 crops',()=>stN('harvest')>=100,200],['a_h500','Farming Legend: harvest 500 crops',()=>stN('harvest')>=500,800],['a_c20','Seed Collector: grow 20 different crops',()=>colN('crop')>=20,600],['a_c42','Master Gardener: grow every crop',()=>colN('crop')>=Object.keys(CROPS).length,3000],
+ ['a_f25','Angler: catch 25 fish',()=>stN('fish')>=25,300],['a_f100','Reel Deal: catch 100 fish',()=>stN('fish')>=100,1000],['a_ar10','Artisan: make 10 artisan goods',()=>stN('artisan')>=10,400],['a_ar50','Master Artisan: 50 artisan goods',()=>stN('artisan')>=50,1500],
+ ['a_an5','Rancher: own 5 kinds of animals',()=>colN('anim')>=5,700],['a_an10','Ranch Valley: own 10 kinds',()=>colN('anim')>=10,2500],['a_br','New Arrival: breed an animal',()=>stN('breed')>=1,300],['a_ride','Giddy up: ride a horse',()=>stN('ride')>=1,300],
+ ['a_h10','Best Friends: 10 hearts with someone',()=>VK.some(k=>(SAVE.fr[k]||0)>=1000),800],['a_h5','Popular: 5 hearts with 5 villagers',()=>VK.filter(k=>(SAVE.fr[k]||0)>=500).length>=5,1200],['a_pt','Sweetheart: find a partner',()=>!!SAVE.partner,1000],
+ ['a_l10','Level 10',()=>SAVE.lvl>=10,500],['a_l20','Level 20',()=>SAVE.lvl>=20,1500],['a_s5','Skilled: any skill at level 5',()=>maxSk()>=5,500],['a_s10','Mastery: any skill at level 10',()=>maxSk()>=10,2000],
+ ['a_m5','Delver: reach mine floor 5',()=>(SAVE.cave.best|0)>=5,400],['a_m15','Deep Delver: reach floor 15',()=>(SAVE.cave.best|0)>=15,1500],['a_fe','Party Animal: win a festival',()=>stN('festival')>=1,500],['a_fe4','Festival King: 4 festivals',()=>stN('festival')>=4,2000],
+ ['a_fo','Forager: gather 30 forage',()=>stN('gather')>=30,400],['a_cr','Crafty: craft 20 things',()=>stN('craft')>=20,400],['a_rich','Tycoon: earn 20,000 coins',()=>stN('earned')>=20000,1500],['a_pest','Pest Control: shoo 25 pests',()=>stN('shoo')>=25,300]];
+let achT=0;
+function checkAch(){if(!SAVE||!SAVE.ach)return;for(const[id,t,f,r] of ACH){if(!SAVE.ach[id]&&f()){SAVE.ach[id]=1;SAVE.coins+=r;SFX.lvl();toast(`🏅 Achievement: ${t.split(':')[0]}  +${r} 💰`,3600);updHud()}}}
+function openAch(){openP(()=>{const n=ACH.filter(a=>SAVE.ach[a[0]]).length;return{title:'ACHIEVEMENTS',sub:`${n}/${ACH.length} unlocked`,wide:1,html:ACH.map(([id,t,f,r])=>lrow(SAVE.ach[id]?'🏅':'🔒',t.replace(':',' —'),`Reward ${r} 💰`,'',SAVE.ach[id]?'done':'')).join('')}})}
+/* ---- shared chest ---- */
+function openChest(){openP(()=>{const ch=Object.keys(W.chest).filter(id=>W.chest[id]>0&&ITEMS[id]),bag=Object.keys(SAVE.inv).filter(id=>SAVE.inv[id]>0&&ITEMS[id]&&!ITEMS[id].tool);
+  const row=(id,n,a,lab)=>lrow(iconHTML(id),`${esc(ITEMS[id].n)} ×${n}`,'',`<div style="display:flex;gap:6px">${btnS(a,lab+' 1',`data-id="${id}" data-n="1" data-q="1"`,'green')}${n>1?btnS(a,'All',`data-id="${id}" data-n="${n}" data-q="1"`):''}</div>`);
+  return{title:'SHARED CHEST',sub:NET.role?'Everyone on this farm shares it':'Store things safely (shared with friends online)',wide:1,html:`<div class="note" style="text-align:left"><b>In the chest</b></div>${ch.map(id=>row(id,W.chest[id],'ctake','Take')).join('')||'<div class="note">Empty.</div>'}<div class="note" style="text-align:left"><b>Your backpack</b></div>${bag.map(id=>row(id,SAVE.inv[id],'cput','Put')).join('')||'<div class="note">Empty.</div>'}`}},
+ {ctake:async d=>{const r=await act('ctake',{id:d.id,n:+d.n});if(r.ok){applyResult(r);SFX.click()}else toast(r.msg||'Can’t');rePaint()},cput:async d=>{const n=Math.min(+d.n,invN(d.id));if(!invTake(d.id,n))return;const r=await act('cput',{id:d.id,n});if(!r.ok)invAdd(d.id,n);else SFX.click();rePaint()}})}
+/* ---- settings ---- */
+const CFG=(()=>{let c={};try{c=JSON.parse(localStorage.getItem('bf_cfg')||'{}')}catch(e){}return Object.assign({music:true,sfx:true,left:false,drift:true},c)})();
+function applyCfg(){document.body.classList.toggle('lefty',!!CFG.left);window.__musicOn=window.__musicOn&&CFG.music;try{localStorage.setItem('bf_cfg',JSON.stringify(CFG))}catch(e){}}
+function openSettings(){openP(()=>{const row=(k,t,d)=>`<button class="lr" data-a="cfg" data-k="${k}" style="width:100%;text-align:left;cursor:pointer"><div class="ico">${CFG[k]?'✅':'⬜'}</div><div class="tx"><b>${t}</b><small>${d}</small></div></button>`;
+  return{title:'SETTINGS',wide:1,html:row('music','Music','Background tunes')+row('sfx','Sound effects','Taps, chops, coins')+row('left','Left-handed layout','Moves the action button and hotbar')+row('drift','Seasonal particles','Petals, leaves and fireflies (turn off for speed)')+`<div class="lr"><div class="ico">🧑‍🤝‍🧑</div><div class="tx"><b>Co-op role</b><small>A small perk for working together. Current: ${SAVE.role||'none'}</small><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">${['farmer','rancher','miner','angler','cook'].map(r=>btnS('role',r,`data-r="${r}" data-q="1"`,SAVE.role===r?'green':'ghost')).join('')}</div></div></div>`}},
+ {cfg:d=>{CFG[d.k]=!CFG[d.k];if(d.k==='music')window.__musicOn=CFG.music;if(d.k==='sfx')muted=!CFG.sfx;applyCfg();rePaint()},role:d=>{SAVE.role=SAVE.role===d.r?'':d.r;toast(SAVE.role?`Role: ${SAVE.role}`:'Role cleared');rePaint()}})}
+/* ---- friendship events & partner ---- */
+function nextEvent(vk){const h=Math.min(10,Math.floor((SAVE.fr[vk]||0)/100));for(const lv of[2,4,6,8])if(h>=lv&&!SAVE.ev[vk+lv])return lv;return 0}
+function openEvent(vk,lv){const v=VILL[vk],lover=ITEMS[v.loves.find(i=>ITEMS[i])]||ITEMS.honey;
+  const T={2:[`${v.n} waves you over. “I’ve been meaning to say — being the valley’s ${v.role.toLowerCase()} is wonderful, but it gets lonely.”`,'“You have a friend now!”','Share a snack'],
+   4:[`${v.n} tells you a story about the old days in the valley, and how ${lover.n.toLowerCase()} once saved the harvest festival.`,'Listen closely','Laugh and share your own story'],
+   6:[`${v.n} hands you a small wrapped gift. “You always make time for me. Thank you.”`,'Accept gratefully','Offer a gift back'],
+   8:[`${v.n} blushes. “I look forward to seeing you every day. You’re one of my best friends.”`,'“Me too!”','Give a big hug']}[lv];
+  openP(()=>({title:v.n.toUpperCase(),sub:`Heart event · ${lv} hearts`,wide:1,html:`<div style="display:flex;gap:12px;align-items:center"><img src="${blobPortrait(v.col,v.hat,'v_'+vk)}" width="84" height="84" alt=""><div class="speech" style="flex:1;margin:0">${T[0]}</div></div><div class="row2" style="margin-top:8px">${btnS('a',T[1],'data-q="1"','blue')}${btnS('b',T[2],'data-q="1"','pink')}</div>`,foot:''}),
+   {a:()=>evDone(vk,lv,50),b:()=>evDone(vk,lv,80)})}
+function evDone(vk,lv,fr){SAVE.ev[vk+lv]=1;SAVE.fr[vk]=clamp((SAVE.fr[vk]||0)+fr*(buffOn('charm')?2:1),0,1000);SFX.lvl();const v=VILL[vk];if(lv===6||lv===4){const gift=lv===6?(v.loves.find(i=>ITEMS[i]&&!ITEMS[i].tool)||'honey'):'';if(gift){invAdd(gift,1);toast(`${v.n} gave you ${ITEMS[gift].e} ${ITEMS[gift].n}!`,3000)}}toast(`💖 ${v.n} likes you more! (+${fr})`);closeP();setTimeout(()=>{G.talk=vk;openVillager(vk)},120)}
+/* ---- seasonal drifting particles ---- */
+const DN=160,driftGeo=new THREE.BufferGeometry(),driftPos=new Float32Array(DN*3),driftSeed=[];driftGeo.setAttribute('position',new THREE.BufferAttribute(driftPos,3));
+const drift=new THREE.Points(driftGeo,new THREE.PointsMaterial({color:0xff9ec8,size:.2,transparent:true,opacity:.9,fog:false,depthWrite:false}));drift.frustumCulled=false;drift.visible=false;scene.add(drift);
+for(let i=0;i<DN;i++)driftSeed.push([Math.random()*36-18,Math.random()*9,Math.random()*36-18,.3+Math.random()*.5,Math.random()*6]);
+function updDrift(dt){const se=ENV.season,wx=ENV.wx;const on=CFG.drift&&G.mode!=='title'&&!G.inside&&!isRainW(wx)&&wx!=='snow'&&(se===0||se===2||(se===1&&ENV.night>.5));drift.visible=on;if(!on)return;
+  drift.material.color.set(se===0?'#ffb3d1':se===2?'#ff9a3d':'#fff27a');drift.material.size=se===1?.16:.22;
+  for(let i=0;i<DN;i++){const s=driftSeed[i];s[4]+=dt;if(se===1){s[1]+=Math.sin(s[4]*.7+i)*dt*.3;if(s[1]<.4)s[1]=.4;if(s[1]>3.5)s[1]=3.5}else{s[1]-=dt*s[3];if(s[1]<0)s[1]+=9}
+    driftPos[i*3]=camTarget.x+s[0]+Math.sin(s[4]*(se===1?.4:1)+i)*(se===1?.8:.9);driftPos[i*3+1]=s[1];driftPos[i*3+2]=camTarget.z+s[2]+Math.cos(s[4]*.8+i)*.6}driftGeo.attributes.position.needsUpdate=true}
+
+function buildDeepProps2(){
+ {const g=new THREE.Group(),b=new Bld();b.box(.9,.55,.6,0,.28,0,'#c98a4b');b.box(.96,.14,.66,0,.6,0,'#8a5a35');b.box(.12,.2,.05,0,.45,.32,'#ffd23f');bldMeshes(b,.03,g,true,null);g.position.set(12.5,0,8.5);scene.add(g);BLK[I_(12,8)]=1;STATION.set(key(12,8),{id:'chest'});const s=signMesh('CHEST',.9,.28,'#fff6d8','#1d1b3a','');s.position.set(12.5,1.15,8.9);scene.add(s)}
+ {const g=new THREE.Group(),b=new Bld();for(const x of[-1.2,1.2])b.cyl(.07,2.3,x,1.15,0,'#8a5a35');b.box(2.6,.08,.08,0,2.2,0,'#c98a4b');
+  const cols=['#ff6fb5','#ffd23f','#4cc9ff','#7ee36a','#ff8a5a','#b583ff'];for(let i=0;i<7;i++){b.add(b.m,GHIP,cols[i%6],-1.0+i*.33,2.0-Math.sin(i/6*Math.PI)*-.0,0,.14,.3,.04,Math.PI,0,0)}
+  bldMeshes(b,.02,g,true,null);const s=signMesh('FESTIVAL',1.5,.4,'#fff6d8','#d03a7a','🎉');s.position.set(0,2.65,.05);g.add(s);g.position.set(35.5,0,27.3);g.visible=false;scene.add(g);builtGroups.festG=g;BLK[I_(35,27)]=1;STATION.set(key(35,27),{id:'fest'})}}
 /* ================= main loop ================= */
 let tkT=0,hudT=0,wetT=0,netT=0,anT=0,sprT=0;
 function update(dt){G.t+=dt;const t=G.t;G.lock=Math.max(0,G.lock-dt);
@@ -1528,13 +1979,13 @@ function update(dt){G.t+=dt;const t=G.t;G.lock=Math.max(0,G.lock-dt);
     if(G.inside&&ME.grace<=0&&!G.trans){const r=roomRect();if(ME.tile[0]===ROOM_X&&ME.tile[1]===r.z0+r.d)exitHouse()}
     animAvatar(ME.av,t,dt,ME.moving);ME.av.g.position.set(ME.x,0,ME.z);
     if(G.fish)fishUpdate(dt,t);if(G.fish&&ME.moving&&G.fish.phase!=='reel')cancelFishing('You stopped fishing.');
-    tkT+=dt;if(tkT>=1){tkT=0;hostTick()}wetT+=dt;if(wetT>=2){wetT=0;refreshWet();if(!isClient()){}for(const k of ORENODES.keys())visOre(k);for(const k of GRASSN)visGrass(k)}
+    tkT+=dt;if(tkT>=1){tkT=0;hostTick()}wetT+=dt;if(wetT>=2){wetT=0;refreshWet();if(!isClient()){}for(const k of ORENODES.keys())visOre(k);for(const k of GRASSN)visGrass(k);refreshDyn()}
     if(!isClient()){simAnimals(dt)}anT+=dt;if(NET.role==='host'&&NET.conns.length&&anT>=.2){anT=0;bcast({t:'an',a:W.animals.map(a=>{const rt=animRT.get(a.id);return rt?[a.id,+rt.x.toFixed(2),+rt.z.toFixed(2),+rt.yaw.toFixed(2),rt.mv]:null}).filter(Boolean)})}
-    netT+=dt;if(NET.role&&netT>=.1){netT=0;netSend({t:'pos',id:NET.id,x:+ME.x.toFixed(2),z:+ME.z.toFixed(2),y:+ME.av.yawNow.toFixed(2),m:ME.moving?1:0})}
-    updRemote(dt,t);updAnimalVis(dt,t);
+    netT+=dt;if(NET.role&&netT>=.1){netT=0;netSend({t:'pos',id:NET.id,x:+ME.x.toFixed(2),z:+ME.z.toFixed(2),y:+ME.av.yawNow.toFixed(2),m:ME.moving?1:0,r:G.ride?1:0})}
+    updRemote(dt,t);updAnimalVis(dt,t);updRide(dt,t);
     sprT+=dt;if(sprT>=.14){sprT=0;for(const[k,g] of sprReg){const[x,z]=kxz(k);if(Math.abs(x-ME.x)>16||Math.abs(z-ME.z)>16)continue;for(let i=0;i<2;i++){const a=Math.random()*6.28,s=1.6+Math.random()*.8;dropAt(x+.5,.78,z+.5,Math.cos(a)*s,2.2,Math.sin(a)*s,'#9fe3ff',.55,.05)}}}
     for(const[k,g] of sprReg)g.userData.head.rotation.y+=dt*6;
-    hudT+=dt;if(hudT>=.35){hudT=0;updHud()}updAct();
+    hudT+=dt;if(hudT>=.35){hudT=0;updHud();if(++achT>8){achT=0;checkAch()}}updAct();
   }
   updVillagers(dt,t);
   if(G.mode==='title'){camYaw=t*.04;camTarget.set(30+Math.sin(t*.07)*10,0,16);camDist=30}
@@ -1542,7 +1993,7 @@ function update(dt){G.t+=dt;const t=G.t;G.lock=Math.max(0,G.lock-dt);
   if(G.mode==='title')camera.position.set(camTarget.x+Math.sin(camYaw)*camDist*.56,camDist*.62,camTarget.z+Math.cos(camYaw)*camDist*.56),camera.lookAt(camTarget.x,0,camTarget.z);
   if(builtGroups.pot){builtGroups.pot.userData.fire.children.forEach((f,i)=>{f.scale.y=(.3+i*.05)*(1+Math.sin(t*14+i*2)*.18);f.scale.x=(.14-i*.03)*(1+Math.sin(t*11+i)*.1)});if(Math.random()<dt*2&&Math.hypot(ME.x-10.5,ME.z-5.5)<14)burstAt(10.5,1.15,5.5,'#ffffff',1,.5,1,.08,-1,2)}
   if(builtGroups.fountain&&Math.random()<dt*14&&Math.hypot(ME.x-36,ME.z-30)<16)dropAt(36,1.55,30,(Math.random()-.5)*1.2,3,(Math.random()-.5)*1.2,'#bfeaff',.7,.06);
-  updateEnv(dt);updateParticles(dt);updFades(dt);updHighlight(t);if(G.mode==='play')updTags();flushDirty();
+  updateEnv(dt);updDrift(dt);updateParticles(dt);updFades(dt);updHighlight(t);if(G.mode==='play')updTags();flushDirty();
   sun.shadow.camera.updateProjectionMatrix();
   /* snap the shadow map to texel grid to avoid shimmer */
 }
@@ -1551,12 +2002,12 @@ let last=performance.now();function loop(now){requestAnimationFrame(loop);const 
 function resize(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(prCap());renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<1?55:42;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 /* ================= boot ================= */
-{W=newWorld();W.epoch=Date.now()-SEASON_MS*.4;initStatic();updateEnv(.016);loadWorldVisuals();initVillagers();makeIcons();
+{muted=!CFG.sfx;$('bMute').textContent=muted?'🔇':'🔊';applyCfg();W=newWorld();W.epoch=Date.now()-SEASON_MS*.4;initStatic();updateEnv(.016);loadWorldVisuals();initVillagers();makeIcons();
   try{$('name').value=localStorage.getItem('bf_name')||''}catch(e){}
   const h=location.hash.replace('#','').toUpperCase();if(/^[A-Z]{4}$/.test(h)){inviteCode=h;$('invite').style.display='block';$('invCode').textContent=h;$('btnInvite').style.display='block';$('btnPlay').style.display='none';$('joinCode').value=h}
   let first=-1;for(let i=0;i<3;i++)if(readSlot(i)){first=i;break}if(first>=0){selSlot=first;$('name').value=readSlot(first).name}renderSlots();
   camera.position.set(30,18,34);camera.lookAt(30,0,16);requestAnimationFrame(loop)}
-window.__game={get S(){return SAVE},get W(){return W},ME,G,NET,ENV,inp,KEYS,update,render,doAction,getCtx,hostExec,act,startGame,begin,hostGame,joinGame,advanceWorld,blockedTile,TYPE,FARMZ,STATION,ORENODES,GRASSN,villObjs,animalObjs,animRT,avatars,scene,camera,renderer,THREE,fadeList,builtGroups,sprReg,cropReg,SETS,hostTick,stat,addXp,addCoins,invAdd,selectSlot,openInventory,openShop,openMarket,openBoard,openCook,openGoals,openMenu,openWardrobe,openFriends,openCollection,openSave,openVillager,closeP,enterHouse,exitHouse,encodeSave,decodeSave,saveNow,readSlot,startFishing,hookFish,pickFish,swingFor,requestFor,villPos,hourOf,seasonAt,weatherAt,nowMs,CROPS,ITEMS,FISH,tillable,cropStage,wetNow,roomRect,refreshBuilt,setHeld,DIM:()=>({GW,GH}),setClock:o=>{clockOff=o},get clockOff(){return clockOff},get P(){return P},get ctxNow(){return ctxNow},get camTarget(){return camTarget},set camYawV(v){camYaw=v},get camYaw(){return camYaw},tileBounds:()=>0,slotSel:v=>{selSlot=v;renderSlots()},rebuildMe,quitToTitle,netLeave,dropAt,burstAt}
+window.__game={get S(){return SAVE},get W(){return W},ME,G,NET,ENV,inp,KEYS,update,render,doAction,getCtx,hostExec,act,startGame,begin,hostGame,joinGame,advanceWorld,blockedTile,TYPE,FARMZ,STATION,ORENODES,GRASSN,villObjs,animalObjs,animRT,avatars,scene,camera,renderer,THREE,fadeList,builtGroups,sprReg,cropReg,SETS,hostTick,stat,addXp,addCoins,invAdd,selectSlot,openInventory,openShop,openMarket,openBoard,openCook,openGoals,openMenu,openWardrobe,openFriends,openCollection,openSave,openVillager,closeP,enterHouse,exitHouse,encodeSave,decodeSave,saveNow,readSlot,startFishing,hookFish,pickFish,swingFor,requestFor,villPos,hourOf,seasonAt,weatherAt,nowMs,CROPS,ITEMS,FISH,tillable,cropStage,wetNow,roomRect,refreshBuilt,setHeld,DIM:()=>({GW,GH}),setClock:o=>{clockOff=o},get clockOff(){return clockOff},get P(){return P},get ctxNow(){return ctxNow},get camTarget(){return camTarget},set camYawV(v){camYaw=v},get camYaw(){return camYaw},tileBounds:()=>0,slotSel:v=>{selSlot=v;renderSlots()},rebuildMe,quitToTitle,netLeave,dropAt,burstAt,openCraft,openSkills,openAch,openSettings,openDeepMine,openFestival,openChest,openMachine,openAnimals,openEvent,festState,checkAch,forageTick,envTick,skillXp,skLv,festGame,startRide,stopRide,hostExec2,ANIMALS,TREEF,MACH,VILL,rePaint:()=>rePaint()}
 </script>
 </body>
 </html>
